@@ -2,16 +2,25 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<title>설문지.md → 구글폼</title>
+<title>설문지 → 구글폼</title>
 <style>
-  body { width: 340px; margin: 0; padding: 16px; font: 14px/1.5 "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; color: #1d2b33; }
-  h1 { font-size: 16px; margin: 0 0 4px; color: #0c5360; }
+  body { width: 350px; margin: 0; padding: 16px; font: 14px/1.5 "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; color: #1d2b33; }
+  h1 { font-size: 16px; margin: 0 0 4px; color: #0c5360; display: flex; align-items: baseline; justify-content: space-between; }
+  h1 .ver { font-size: 11px; font-weight: 400; color: #5d6b72; }
   p.sub { margin: 0 0 12px; color: #5d6b72; font-size: 12.5px; }
+
+  .step { font-size: 12px; font-weight: 700; color: #0c5360; margin: 12px 0 6px; }
+  .dl { display: flex; gap: 6px; }
+  .dl a { flex: 1; text-align: center; text-decoration: none; font-size: 12.5px; font-weight: 700; color: #0c5360; background: #e3f3f5; border-radius: 10px; padding: 9px 6px; }
+  .dl a:hover { background: #cfe9ed; }
+  .dl a.sample { background: #fde9d6; color: #7a3604; }
+  .dl a.sample:hover { background: #fbdcc0; }
+
   label.file { display: block; border: 2px dashed #9db2b7; border-radius: 12px; padding: 14px; text-align: center; cursor: pointer; background: #f4fafb; }
   label.file:hover { border-color: #137a8a; }
   input[type=file] { display: none; }
-  #summary { margin: 12px 0; font-size: 13px; }
-  #summary ol { margin: 6px 0 0; padding-left: 20px; max-height: 150px; overflow: auto; }
+  #summary { margin: 12px 0 4px; font-size: 13px; }
+  #summary ol { margin: 6px 0 0; padding-left: 20px; max-height: 140px; overflow: auto; }
   #summary li { margin: 1px 0; }
   .tag { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 999px; background: #e3f3f5; color: #0c5360; margin-left: 4px; }
   .opt { display: flex; gap: 6px; align-items: center; font-size: 13px; margin: 8px 0; }
@@ -24,22 +33,31 @@
 </style>
 </head>
 <body>
-  <h1>🍊 설문지.md → 구글폼</h1>
-  <p class="sub">구글폼 <b>편집 화면</b>을 연 상태에서, 설문지 파일을 올리면 문항이 자동으로 입력됩니다.</p>
+  <h1><span>🍊 설문지 → 구글폼</span><span class="ver" id="ver"></span></h1>
+  <p class="sub">엑셀 양식에 문항을 적어 올리면, 열려 있는 구글폼 <b>편집 화면</b>에 자동으로 입력됩니다.</p>
 
+  <div class="step">① 엑셀 양식 내려받기</div>
+  <div class="dl">
+    <a href="templates/설문지_양식.xlsx" download="설문지_양식.xlsx">📄 빈 양식</a>
+    <a class="sample" href="templates/제주설문지.xlsx" download="제주설문지.xlsx">📝 작성 예시 (10문항)</a>
+  </div>
+
+  <div class="step">② 작성한 파일 올리기</div>
   <label class="file" id="drop">
-    <span id="fileLabel">여기를 눌러 설문지.md 선택</span>
-    <input type="file" id="file" accept=".md,.markdown,.txt">
+    <span id="fileLabel">여기를 눌러 엑셀(.xlsx) 파일 선택</span>
+    <input type="file" id="file" accept=".xlsx,.md,.markdown,.txt">
   </label>
 
   <div id="summary" hidden></div>
 
+  <div class="step">③ 구글폼에 입력</div>
   <label class="opt"><input type="checkbox" id="header" checked> 폼 제목·설명도 함께 입력</label>
   <button id="go" disabled>폼에 입력하기</button>
   <div id="status" role="status"></div>
   <div class="warn">입력 중에는 구글폼 탭을 건드리지 말고 기다려 주세요. 기존 문항 뒤에 이어서 추가됩니다.</div>
 
   <script src="parse.js"></script>
+  <script src="xlsx.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
