@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>설문지.md → 구글폼</title>
+<style>
+  body { width: 340px; margin: 0; padding: 16px; font: 14px/1.5 "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; color: #1d2b33; }
+  h1 { font-size: 16px; margin: 0 0 4px; color: #0c5360; }
+  p.sub { margin: 0 0 12px; color: #5d6b72; font-size: 12.5px; }
+  label.file { display: block; border: 2px dashed #9db2b7; border-radius: 12px; padding: 14px; text-align: center; cursor: pointer; background: #f4fafb; }
+  label.file:hover { border-color: #137a8a; }
+  input[type=file] { display: none; }
+  #summary { margin: 12px 0; font-size: 13px; }
+  #summary ol { margin: 6px 0 0; padding-left: 20px; max-height: 150px; overflow: auto; }
+  #summary li { margin: 1px 0; }
+  .tag { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 999px; background: #e3f3f5; color: #0c5360; margin-left: 4px; }
+  .opt { display: flex; gap: 6px; align-items: center; font-size: 13px; margin: 8px 0; }
+  button { width: 100%; padding: 11px; border: 0; border-radius: 10px; font: inherit; font-weight: 700; color: #fff; background: #137a8a; cursor: pointer; }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  #status { margin-top: 10px; font-size: 13px; min-height: 1.4em; word-break: keep-all; }
+  #status.err { color: #b3261e; }
+  #status.ok { color: #1b7a3a; font-weight: 700; }
+  .warn { font-size: 12px; color: #7a3604; background: #fde9d6; border-radius: 8px; padding: 6px 8px; margin-top: 10px; }
+</style>
+</head>
+<body>
+  <h1>🍊 설문지.md → 구글폼</h1>
+  <p class="sub">구글폼 <b>편집 화면</b>을 연 상태에서, 설문지 파일을 올리면 문항이 자동으로 입력됩니다.</p>
+
+  <label class="file" id="drop">
+    <span id="fileLabel">여기를 눌러 설문지.md 선택</span>
+    <input type="file" id="file" accept=".md,.markdown,.txt">
+  </label>
+
+  <div id="summary" hidden></div>
+
+  <label class="opt"><input type="checkbox" id="header" checked> 폼 제목·설명도 함께 입력</label>
+  <button id="go" disabled>폼에 입력하기</button>
+  <div id="status" role="status"></div>
+  <div class="warn">입력 중에는 구글폼 탭을 건드리지 말고 기다려 주세요. 기존 문항 뒤에 이어서 추가됩니다.</div>
+
+  <script src="parse.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
