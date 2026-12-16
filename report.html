@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주 여행자 불편 사항 설문 리포트</title>
+<style>
+  :root{
+    --sea:#137a8a; --sea-d:#0d5a67; --citrus:#c75a0b; --canola:#e9b824;
+    --basalt:#2b2f33; --mist:#f4f7f6; --line:#dfe6e4; --ink:#1f2a2e; --sub:#5b6a6f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--mist);color:var(--ink);
+    font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;line-height:1.6}
+  header{background:linear-gradient(135deg,var(--sea-d),var(--sea));color:#fff;padding:40px 20px 56px}
+  .wrap{max-width:880px;margin:0 auto}
+  header h1{margin:0 0 6px;font-size:28px;letter-spacing:-.02em}
+  header p{margin:0;opacity:.9}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:-32px auto 0;max-width:880px;padding:0 20px}
+  .kpi{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  .kpi b{display:block;font-size:26px;color:var(--sea-d)}
+  .kpi span{font-size:13px;color:var(--sub)}
+  .notice{max-width:880px;margin:20px auto 0;padding:0 20px}
+  .notice div{background:#fff7e0;border:1px solid #f0d98a;border-radius:12px;padding:12px 16px;font-size:14px;color:#6b5300}
+  main{max-width:880px;margin:0 auto;padding:8px 20px 60px}
+  section.card{background:#fff;border-radius:16px;padding:22px 24px;margin-top:18px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .card h2{margin:0 0 2px;font-size:18px;letter-spacing:-.01em}
+  .card .meta{font-size:12.5px;color:var(--sub);margin-bottom:14px}
+  .analysis{margin:16px 0 0;padding:12px 14px;background:#eef6f6;border-left:4px solid var(--sea);border-radius:6px;font-size:14.5px}
+  .analysis b{color:var(--sea-d)}
+
+  /* horizontal bars */
+  .hbar{display:grid;grid-template-columns:minmax(120px,38%) 1fr 78px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+  .hbar .lab{word-break:keep-all}
+  .hbar .track{background:#edf1f0;border-radius:7px;height:20px;overflow:hidden}
+  .hbar .fill{height:100%;border-radius:7px;background:var(--sea);width:0;transition:width .8s ease}
+  .hbar.top .fill{background:var(--citrus)}
+  .hbar .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--sub);font-size:13px}
+  .hbar .val b{color:var(--ink)}
+
+  /* column chart */
+  .cols{display:flex;align-items:flex-end;gap:14px;height:190px;padding:0 6px;border-bottom:1px solid var(--line)}
+  .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+  .col .bar{width:100%;max-width:70px;background:var(--sea);border-radius:8px 8px 0 0;height:0;transition:height .8s ease;position:relative}
+  .col.top .bar{background:var(--citrus)}
+  .col .n{font-size:13px;margin-bottom:4px;font-variant-numeric:tabular-nums}
+  .collabs{display:flex;gap:14px;padding:6px 6px 0}
+  .collabs div{flex:1;text-align:center;font-size:13px;color:var(--sub)}
+
+  /* donut */
+  .donutbox{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+  .donutbox svg{width:190px;height:190px;flex:none}
+  .legend{flex:1;min-width:210px;font-size:14px}
+  .legend div{display:flex;align-items:center;gap:8px;margin:5px 0}
+  .legend i{width:12px;height:12px;border-radius:3px;flex:none}
+  .legend span.v{margin-left:auto;color:var(--sub);font-variant-numeric:tabular-nums}
+
+  /* PDF 저장 버튼 */
+  .toolbar{background:var(--sea-d);padding:10px 20px;text-align:right;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px}
+  .toolbar button,.toolbar a.dl{background:#fff;color:var(--sea-d);border:0;border-radius:8px;padding:8px 16px;font-size:14px;font-weight:600;line-height:1.4;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+  .toolbar button:hover,.toolbar a.dl:hover{background:var(--canola)}
+
+  /* 인쇄(PDF) */
+  @page{size:A4;margin:12mm}
+  @media print{
+    .no-print{display:none !important}
+    html,body{background:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    header{padding:18px 16px 34px;border-radius:0}
+    .kpis{margin-top:-20px}
+    .card,.ins,.grp,.seg,.per,.segbar,#bt-table,.kpi,.notice div,.analysis,.hbar,.cols,.donutbox{break-inside:avoid;page-break-inside:avoid}
+    #q10{break-inside:auto;page-break-inside:auto}   /* 주관식은 길어서 묶음(.grp) 단위로만 보호 */
+    .card h2,.card .meta{break-after:avoid;page-break-after:avoid}
+    section.card,.ins{box-shadow:none;border:1px solid var(--line)}
+    .fill,.col .bar{transition:none !important}
+    .insights,main,.notice,.kpis,footer{max-width:none}
+  }
+
+
+  /* 유형별 비교 */
+  .bytype{max-width:880px;margin:0 auto;padding:0 20px}
+  .bytype .card{background:#fff;border-radius:16px;padding:22px 24px;margin-top:18px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+  .tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:600 13px inherit;font-family:inherit;color:var(--sub);cursor:pointer}
+  .tabs button.on{background:var(--sea);border-color:var(--sea);color:#fff}
+  .tblwrap{overflow-x:auto}
+  #bt-table{border-collapse:separate;border-spacing:3px;width:100%;min-width:560px;font-size:13px}
+  #bt-table th{font-weight:600;color:var(--sub);padding:4px 2px;text-align:center;line-height:1.3}
+  #bt-table th small{display:block;font-weight:400;font-size:11px}
+  #bt-table th.rl,#bt-table td.rl{text-align:left;padding-right:8px;color:var(--ink);font-weight:500;white-space:nowrap}
+  #bt-table td.c{text-align:center;padding:9px 2px;border-radius:6px;font-variant-numeric:tabular-nums;border:2px solid transparent}
+  #bt-table td.c.top{border-color:var(--citrus);font-weight:800}
+  #bt-table td.c small{display:block;font-size:10.5px;opacity:.8;font-weight:400}
+  .btnote{margin:10px 0 0;font-size:12px;color:var(--sub)}
+
+
+  /* 대표 그룹 */
+  .segwrap{max-width:880px;margin:20px auto 0;padding:0 20px}
+  .segwrap>h2{margin:0;font-size:21px}
+  .segwrap .isub{margin:2px 0 10px;color:var(--sub);font-size:13.5px}
+  .segbar{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:8px 0 6px}
+  .segbar div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px}
+  .seglegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--sub);margin-bottom:6px}
+  .seglegend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .seggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px;margin-top:10px}
+  .seg{background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 2px 10px rgba(0,0,0,.05);border-top:6px solid var(--c)}
+  .seg .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .seg h3{margin:0;font-size:17px;letter-spacing:-.01em}
+  .seg .rule{margin:2px 0 0;font-size:12px;color:var(--sub)}
+  .seg .big{text-align:right;flex:none}
+  .seg .big b{display:block;font-size:28px;line-height:1;color:var(--c)}
+  .seg .big span{font-size:12px;color:var(--sub)}
+  .seg dl{margin:12px 0 0;font-size:13.5px}
+  .seg dt{font-weight:700;color:var(--sea-d);margin-top:8px;font-size:12.5px}
+  .seg dd{margin:1px 0 0}
+  .seg .hl{background:#eef6f6;border-radius:8px;padding:7px 10px;margin-top:4px}
+  .seg .hl.pain{background:#fdf0e6}
+  .seg .hl b{color:var(--ink)}
+  @media (max-width:560px){.seggrid{grid-template-columns:1fr}}
+
+
+  /* 페르소나 */
+  .perwrap{max-width:880px;margin:20px auto 0;padding:0 20px}
+  .perwrap>h2{margin:0;font-size:21px}
+  .perwrap .isub{margin:2px 0 10px;color:var(--sub);font-size:13.5px}
+  .pergrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px}
+  .per{background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .per .head{display:flex;gap:12px;align-items:center}
+  .per .av{flex:none;width:46px;height:46px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+  .per h3{margin:0;font-size:17px}
+  .per .tag{margin:0;font-size:12.5px;color:var(--sub)}
+  .per .grp-of{font-size:11.5px;color:var(--c);font-weight:700}
+  .per dl{margin:10px 0 0;font-size:13.5px}
+  .per dt{font-weight:700;color:var(--sea-d);margin-top:8px;font-size:12.5px}
+  .per dd{margin:1px 0 0}
+  .per .quote{background:#f4f7f6;border-radius:8px;padding:8px 10px;margin-top:10px;font-size:13.5px}
+  @media (max-width:560px){.pergrid{grid-template-columns:1fr}}
+
+  /* insights */
+  .insights{max-width:880px;margin:20px auto 0;padding:0 20px}
+  .insights>h2{margin:0;font-size:21px}
+  .insights .isub{margin:2px 0 10px;color:var(--sub);font-size:13.5px}
+  .ins{display:flex;gap:14px;background:#fff;border-radius:16px;padding:18px 20px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .ins .no{flex:none;width:34px;height:34px;border-radius:50%;background:var(--citrus);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .ins h3{margin:3px 0 8px;font-size:16.5px;letter-spacing:-.01em}
+  .ins p{margin:5px 0;font-size:14px}
+  .ins .ev{color:#39474b}
+  .ins .act{background:#eef6f6;border-left:4px solid var(--sea);border-radius:6px;padding:8px 12px}
+  .ins b{color:var(--sea-d)}
+
+  /* comments */
+  .grp{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+  .grp h3{margin:0 0 4px;font-size:15px;display:flex;align-items:center;gap:8px}
+  .grp h3 .rank{background:var(--sea);color:#fff;border-radius:50%;width:22px;height:22px;font-size:12px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .grp h3 .cnt{margin-left:auto;font-weight:600;color:var(--citrus);font-size:14px}
+  .grp ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:#39474b}
+  .grp li{margin:2px 0}
+  footer{max-width:880px;margin:0 auto;padding:0 20px 40px;font-size:12.5px;color:var(--sub)}
+  @media (max-width:560px){
+    .hbar{grid-template-columns:1fr 64px}
+    .hbar .lab{grid-column:1/3}
+    .hbar .track{grid-column:1}
+    header h1{font-size:23px}
+  }
+</style>
+</head>
+<body>
+<div class="toolbar no-print">
+  <a class="dl" id="getDocx" href="report.docx" download="report.docx">Word로 받기</a>
+  <a class="dl" id="getXlsx" href="report.xlsx" download="report.xlsx">Excel로 받기</a>
+  <button type="button" id="savePdf" onclick="window.print()">PDF로 저장</button>
+</div>
+<header>
+  <div class="wrap">
+    <h1>제주 여행자 불편 사항 설문 리포트</h1>
+    <p>제주 여행 앱 기획을 위한 설문 · 응답 50건 · 2026-12-15 수집</p>
+  </div>
+</header>
+
+<div class="kpis" id="kpis"></div>
+
+<div class="notice"><div><b>시험용 데이터 안내</b> — 이 응답 50건은 화면과 집계를 시험하려고 스크립트로 만든 가상 응답입니다(주관식 앞에 [테스트] 표시). 실제 여행자의 의견이 아니므로 기획의 근거로 쓰지 마세요.</div></div>
+
+<section class="insights" id="insights">
+  <h2>핵심 인사이트 5가지</h2>
+  <p class="isub">아래 문항별 결과와 응답자 유형별 교차 집계에서 뽑았습니다.</p>
+
+  <div class="ins">
+    <div class="no">1</div>
+    <div class="body">
+      <h3>가장 큰 병목은 "이동과 동선"이다</h3>
+      <p class="ev"><b>근거</b> 가장 불편한 점 1위가 이동(22%), 일정 짤 때 어려운 점은 동선(34%)+이동 시간(18%)=52%, 원하는 기능 2위가 이동 시간·교통 안내(50%).</p>
+      <p class="act"><b>앱 반영</b> 숙소 위치를 입력하면 권역별로 하루 동선을 자동으로 짜고, 장소마다 이동 시간을 함께 보여 준다.</p>
+    </div>
+  </div>
+
+  <div class="ins">
+    <div class="no">2</div>
+    <div class="body">
+      <h3>날씨에 따라 바뀌는 코스 추천이 가장 원하는 기능이다</h3>
+      <p class="ev"><b>근거</b> 원하는 기능 1위가 날씨 맞춤 코스(29명, 58%). 날씨 때문에 일정 바꾸기 어렵다 14%, 비 오는 날 대체 코스를 모른다 12%.</p>
+      <p class="act"><b>앱 반영</b> 비·바람·안개 예보가 뜨면 실내·야외 코스를 자동으로 바꿔 제안하는 기능을 첫 번째 개발 후보로 둔다.</p>
+    </div>
+  </div>
+
+  <div class="ins">
+    <div class="no">3</div>
+    <div class="body">
+      <h3>렌터카 여행자에겐 주차 정보가, 비운전자에겐 이동 수단 안내가 필요하다</h3>
+      <p class="ev"><b>근거</b> 렌터카 50%(택시 포함 74%). 주차 정보를 원한 비율은 렌터카 이용자 52%(13/25명), 그 외 24%(6/25명). 대중교통·도보·자전거 이용자 11명 중 4명(36%)이 이동을 가장 불편했다고 답함.</p>
+      <p class="act"><b>앱 반영</b> 목적지 카드에 주차장 위치와 혼잡도를 기본으로 표시하고, "렌터카 없이" 모드에서는 버스·택시 연계 코스를 보여 준다.</p>
+    </div>
+  </div>
+
+  <div class="ins">
+    <div class="no">4</div>
+    <div class="body">
+      <h3>정보는 넘치고, 필요한 건 "골라 주는" 일이다</h3>
+      <p class="ev"><b>근거</b> 정보 얻는 곳이 블로그 48%·지도 46%·SNS 46%로 분산, 일정이 어려운 이유 2위가 정보 과다(22%), 문제 해결은 지도 앱·검색이 68%. 맛집 정보 고르기도 불편 14%.</p>
+      <p class="act"><b>앱 반영</b> 후기를 길게 나열하지 않고, 동행·날씨·시간대에 맞는 추천 3곳만 지도 위에 보여 준다.</p>
+    </div>
+  </div>
+
+  <div class="ins">
+    <div class="no">5</div>
+    <div class="body">
+      <h3>동행·언어에 따라 꼭 필요한 기능이 극명하게 갈린다</h3>
+      <p class="ev"><b>근거</b> 화장실·편의시설 지도를 고른 비율이 아이·부모님 동반 87%(13/15명), 그 외 11%(4/35명). 번역 기능은 해외 응답자 6명 전원(100%)이 골랐고 국내 응답자는 0명. 자유 의견 1위도 편의시설(9명).</p>
+      <p class="act"><b>앱 반영</b> 첫 실행 때 동행(아이·부모님 등)과 언어를 고르게 해서, 편의시설 지도와 번역 기능을 필요한 사람에게만 기본으로 켠다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="segwrap" id="segments">
+  <h2>대표 응답자 그룹 4개</h2>
+  <p class="isub" id="seg-sub"></p>
+  <div class="segbar" id="seg-bar" role="img" aria-label="그룹별 비율"></div>
+  <div class="seglegend" id="seg-legend"></div>
+  <div class="seggrid" id="seg-grid"></div>
+  <p class="btnote">그룹은 동행·거주지 기준으로 나눈 것이라 서로 겹치지 않고 합이 50명입니다. 통계적 군집 분석이 아니라 설명하기 쉽게 정한 구분입니다. 응답이 가상 데이터라는 점도 그대로입니다.</p>
+</section>
+
+<section class="perwrap" id="personas">
+  <h2>페르소나 4명</h2>
+  <p class="isub">위 대표 그룹마다 가장 흔한 특징을 모아 만든 가상 인물입니다. 이름과 이야기는 이해를 돕기 위한 가상 설정이고, 불편과 기대 기능은 그룹 집계 값입니다.</p>
+  <div class="pergrid" id="per-grid"></div>
+</section>
+
+<main id="main"></main>
+
+<section class="bytype" id="bytype">
+  <div class="card">
+    <h2>여행자 유형별 비교</h2>
+    <div class="meta">동행 유형(Q3) 5개 + 해외 여행자(Q2) · 각 유형 응답자 중 그 항목을 고른 비율 · 칸이 진할수록 많이 고른 항목, 굵은 테두리는 그 유형의 1위</div>
+    <div class="tabs no-print" id="bt-tabs"></div>
+    <div class="tblwrap"><table id="bt-table"></table></div>
+    <p class="analysis" id="bt-text"></p>
+    <p class="btnote">유형별 응답자가 5~15명뿐이라 비율이 크게 흔들립니다. 참고용으로 보세요. 해외 여행자 6명은 동행 유형에도 속해 있어 다른 열과 겹칩니다.</p>
+  </div>
+</section>
+
+<footer>
+  비율은 응답자 50명 기준이며, 여러 개를 고르는 문항(Q5·Q9)은 합이 100%를 넘습니다.
+  Q6은 제목에 "최대 3개"라고 되어 있지만 폼에서는 하나만 고르는 객관식으로 설정되어 있어, 응답자당 1개씩 집계되었습니다.
+  원본: docs/설문결과.xlsx
+</footer>
+
+<script>
+const N = 50;
+const Q = [
+ {id:1, type:'cols', title:'Q1. 연령대', meta:'단일 선택 · 50명',
+  data:[['10대',0],['20대',15],['30대',19],['40대',13],['50대',2],['60대 이상',1]],
+  text:'<b>30대(38%)</b>가 가장 많고 20대 30%, 40대 26%가 뒤를 이어 <b>20~40대가 94%</b>를 차지했습니다. 50대 이상은 3명(6%)뿐이라, 이 결과는 젊은 층 중심의 의견으로 읽어야 합니다.'},
+ {id:2, type:'donut', title:'Q2. 거주지', meta:'단일 선택 · 50명',
+  data:[['수도권',26],['그 외 국내 지역',18],['해외',6]],
+  text:'<b>수도권 여행자가 52%</b>로 절반을 넘고, 그 외 국내 지역이 36%입니다. 해외 응답자도 6명(12%) 있어, 외국어 안내가 필요한 사용자가 무시할 수 없는 비중입니다.'},
+ {id:3, type:'donut', title:'Q3. 동행', meta:'단일 선택 · 50명',
+  data:[['연인·부부',15],['혼자',11],['아이 동반 가족',10],['친구',9],['부모님 동반 가족',5]],
+  text:'<b>연인·부부(30%)</b>와 혼자(22%)가 상위이고, 아이 동반 가족이 20%로 뒤따릅니다. 동행 유형이 고르게 퍼져 있어 한 가지 유형에만 맞춘 기능보다 동행별 맞춤 코스가 필요해 보입니다.'},
+ {id:4, type:'hbar', title:'Q4. 주로 이용한 이동 수단', meta:'단일 선택 · 50명',
+  data:[['렌터카',25],['택시',12],['버스 등 대중교통',5],['주로 걸어서 이동',3],['자전거·전동 킥보드',3],['투어 버스·단체 차량',2]],
+  text:'<b>렌터카가 50%</b>로 가장 많고 택시까지 합치면 74%입니다. 대중교통은 10%에 그쳐, 앱의 교통 기능은 운전자용 주차·경로 정보와 대중교통 보완 정보를 함께 다뤄야 합니다.'},
+ {id:5, type:'hbar', title:'Q5. 여행 정보를 얻는 곳', meta:'복수 선택(최대 2개) · 응답자 기준',
+  data:[['블로그·후기',24],['지도 앱 (네이버·카카오·구글 등)',23],['인스타그램·유튜브 등 SNS',23],['지인 추천',12],['관광 안내소·공식 관광 사이트',10],['여행 플랫폼·예약 앱',8]],
+  text:'<b>블로그·후기, 지도 앱, SNS가 모두 46~48%</b>로 비슷하게 상위를 차지했습니다. 공식 사이트(20%)와 예약 앱(16%)은 낮아, 정보는 후기와 지도 중심으로 얻고 있습니다.'},
+ {id:6, type:'hbar', title:'Q6. 가장 불편했던 점', meta:'단일 선택 · 50명',
+  data:[['이동이 불편함 (대중교통 배차, 노선 이해 등)',11],['가격이 비싸거나 바가지 걱정',8],['대기 시간이 길고 혼잡을 미리 알기 어려움',8],['믿을 만한 맛집·카페 정보 고르기 어려움',7],['날씨에 따라 일정 바꾸기 어려움',7],['화장실·쉼터·충전소 위치를 모름',4],['주차 공간 부족, 주차 정보 찾기 어려움',2],['불편한 점이 없었음',2],['언어 소통이 어려움',1]],
+  text:'<b>이동 불편이 22%</b>로 1위이고, 가격 걱정과 대기·혼잡이 각 16%로 뒤를 잇습니다. 불편이 없었다는 응답은 4%뿐이라 대부분이 어떤 형태로든 불편을 겪었습니다.'},
+ {id:7, type:'hbar', title:'Q7. 일정 짤 때 가장 어려운 점', meta:'단일 선택 · 50명',
+  data:[['제주가 넓어 동선을 짜기 어려움',17],['정보가 너무 많아 고르기 어려움',11],['장소 간 이동 시간을 가늠하기 어려움',9],['예약이 필요한 곳과 시간을 챙기기 어려움',7],['비 오는 날 갈 만한 곳(대체 코스)을 모름',6]],
+  text:'<b>동선 짜기(34%)</b>가 가장 큰 어려움이며, 이동 시간 가늠(18%)까지 더하면 <b>절반(52%)이 이동 계획</b>에서 막힙니다. 정보 과다(22%)도 두 번째로 커서 "골라 주는" 기능의 필요가 큽니다.'},
+ {id:8, type:'hbar', title:'Q8. 불편한 일이 생겼을 때 해결 방법', meta:'단일 선택 · 50명',
+  data:[['지도 앱·여행 앱 확인',18],['검색 (포털·SNS)',16],['현지 주민·가게·숙소 직원에게 문의',10],['지인에게 문의',4],['그냥 넘어감',1],['관광 안내소·고객센터 문의',1]],
+  text:'<b>지도·여행 앱(36%)과 검색(32%)</b>이 68%로 대부분을 차지합니다. 현지인에게 묻는 경우도 20%로 적지 않고, 관광 안내소를 찾는 사람은 2%뿐이라 문제 해결이 앱 안에서 이뤄져야 합니다.'},
+ {id:9, type:'hbar', title:'Q9. 앱에 있으면 도움이 될 기능', meta:'복수 선택(최대 3개) · 응답자 기준',
+  data:[['실시간 날씨에 맞춘 일정·코스 추천',29],['동선에 맞춘 이동 시간·교통 안내',25],['주차장 위치와 혼잡도 정보',19],['맛집·명소의 실시간 대기·혼잡 현황',17],['화장실·편의시설 지도',17],['여행 경비 기록과 정산',12],['오름·해변 등 탐방 안내와 안전 정보',6],['외국어 번역·소통 지원',6]],
+  text:'<b>날씨 맞춤 코스 추천(58%)</b>과 <b>이동 시간·교통 안내(50%)</b>가 절반 안팎의 선택을 받아 우선 개발 후보입니다. 주차 정보(38%)와 실시간 대기 현황(34%)이 그 뒤를 잇고, 번역 기능(12%)은 해외 응답자 비중과 비슷합니다.'}
+];
+
+const COMMENT_GROUPS = [
+ {name:'화장실·쉼터 등 편의시설 정보', count:9, quotes:[
+   '아이가 있어서 화장실, 수유실, 기저귀 교환대 위치를 지도에서 바로 볼 수 있으면 정말 좋겠어요. (3명)',
+   '화장실이 가까운 곳 위주로 일정을 짜 주면 편하겠어요. (2명)',
+   '부모님이 오래 걷기 힘드셔서 계단이 적고 앉아서 쉴 곳이 있는 코스를 알려 주면 좋겠어요. (2명)',
+   '유모차가 들어가는지, 계단이 많은지 같은 정보가 있으면 좋겠습니다.',
+   'It was hard to find public toilets and rest areas on the map.']},
+ {name:'대중교통·이동 시간 안내', count:7, quotes:[
+   '렌터카 없이 다니는 사람을 위한 버스·택시 연계 코스가 있으면 좋겠습니다. (2명)',
+   '숙소 위치에서 어디까지 얼마나 걸리는지 한눈에 보고 싶어요. (2명)',
+   '버스 배차 간격이 길어서 놓치면 한 시간을 기다려요. 실시간 도착 정보가 정확했으면 좋겠어요.',
+   '해가 일찍 지는 계절에는 마지막 버스 시간 알림이 필요해요.',
+   '이동 시간이 길면 아이가 차에서 힘들어해서 동선을 짧게 짜 주는 기능이 있으면 좋겠어요.']},
+ {name:'비용 정산·가격 정보', count:5, quotes:[
+   '친구들이랑 비용을 나눠 정산하는 기능이 있으면 좋겠어요. 매번 계산하기 귀찮았어요. (2명)',
+   '둘이 다니면서 예산을 나눠 정산하는 기능이 있으면 편할 것 같아요. (2명)',
+   '관광지 근처 식당이 가격이 너무 비싼 것 같은데 적정 가격인지 알 방법이 없었어요.']},
+ {name:'날씨·시간대에 맞춘 코스 추천', count:4, quotes:[
+   '비 오는 날 갈 만한 감성 카페나 실내 코스를 알려 주는 기능이 있으면 좋겠어요. (2명)',
+   '일몰 시간에 맞춰 코스를 짜 주면 좋겠어요. (2명)']},
+ {name:'외국어 안내·번역', count:4, quotes:[
+   'Taxi drivers did not understand my destination. A button to show the address in Korean would be useful. (2명)',
+   'Many restaurants have no English menu. A translation feature for menus would be great. (2명)']},
+ {name:'주차 정보', count:3, quotes:[
+   '주차장이 꽉 차서 한참 돌았어요. 가게별로 주차 정보가 바로 보였으면 해요. (3명)']},
+ {name:'대기·예약 정보', count:3, quotes:[
+   '인스타에서 본 맛집이 가 보니 줄이 한 시간이라 포기했어요. 지금 대기가 얼마나 되는지 알고 싶어요.',
+   '체험 프로그램은 예약이 필요한 곳이 많아서 일정 짜기가 힘들었어요.',
+   '인원이 많으면 예약이 필수인 곳이 많아서 미리 알려 주면 좋겠어요.']},
+ {name:'기타 (정보 과다, 오름 안전)', count:2, quotes:[
+   '후기가 너무 많아서 오히려 어디가 진짜 좋은지 고르기 어려웠어요.',
+   '오름은 혼자 가면 길을 잃을까 걱정돼요. 탐방로와 안전 정보가 있으면 안심이 될 것 같아요.']}
+];
+// 위 그룹 합계 37 = 서술 응답 수 (13명은 빈 응답)
+const WRITTEN = COMMENT_GROUPS.reduce((a,g)=>a+g.count,0);
+
+const PALETTE = ['#137a8a','#c75a0b','#e9b824','#6f8f3a','#7a5ea8','#b23a48'];
+const pct = n => Math.round(n/N*100);
+const main = document.getElementById('main');
+
+// KPI
+document.getElementById('kpis').innerHTML = [
+  ['50명','총 응답'],
+  ['94%','20~40대 비중'],
+  ['50%','렌터카 이용(가장 많은 이동 수단)'],
+  ['58%','날씨 맞춤 코스 추천 희망(1위 기능)']
+].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+
+function chartHTML(q){
+  const max = Math.max(...q.data.map(d=>d[1]));
+  if(q.type==='hbar'){
+    return q.data.map(([l,v],i)=>`
+      <div class="hbar ${v===max?'top':''}">
+        <div class="lab">${l}</div>
+        <div class="track"><div class="fill" data-w="${v/max*100}"></div></div>
+        <div class="val"><b>${v}명</b> ${pct(v)}%</div>
+      </div>`).join('');
+  }
+  if(q.type==='cols'){
+    const bars = q.data.map(([l,v])=>`
+      <div class="col ${v===max?'top':''}"><div class="n">${v}명<br><small>${pct(v)}%</small></div>
+      <div class="bar" data-h="${max?v/max*100:0}"></div></div>`).join('');
+    const labs = q.data.map(([l])=>`<div>${l}</div>`).join('');
+    return `<div class="cols">${bars}</div><div class="collabs">${labs}</div>`;
+  }
+  if(q.type==='donut'){
+    const R=70, C=2*Math.PI*R; let off=0, arcs='', leg='';
+    q.data.forEach(([l,v],i)=>{
+      const len=v/N*C, col=PALETTE[i%PALETTE.length];
+      arcs+=`<circle r="${R}" cx="95" cy="95" fill="none" stroke="${col}" stroke-width="34"
+        stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 95 95)"></circle>`;
+      off+=len;
+      leg+=`<div><i style="background:${col}"></i>${l}<span class="v">${v}명 · ${pct(v)}%</span></div>`;
+    });
+    return `<div class="donutbox"><svg viewBox="0 0 190 190" role="img" aria-label="${q.title}">${arcs}
+      <text x="95" y="92" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2a2e">${N}</text>
+      <text x="95" y="112" text-anchor="middle" font-size="12" fill="#5b6a6f">응답</text></svg>
+      <div class="legend">${leg}</div></div>`;
+  }
+}
+
+Q.forEach(q=>{
+  const sec=document.createElement('section'); sec.className='card'; sec.id='q'+q.id;
+  sec.innerHTML=`<h2>${q.title}</h2><div class="meta">${q.meta}</div>${chartHTML(q)}<p class="analysis">${q.text}</p>`;
+  main.appendChild(sec);
+});
+
+// Q10
+const sec=document.createElement('section'); sec.className='card'; sec.id='q10';
+const maxC=Math.max(...COMMENT_GROUPS.map(g=>g.count));
+sec.innerHTML=`<h2>Q10. 자유 의견 (주관식)</h2>
+  <div class="meta">50명 중 ${WRITTEN}명이 작성 · 13명은 빈 응답 · 비슷한 내용끼리 묶어 많은 순으로 정리</div>`+
+  COMMENT_GROUPS.map((g,i)=>`
+   <div class="grp">
+     <h3><span class="rank">${i+1}</span>${g.name}<span class="cnt">${g.count}명 (${Math.round(g.count/WRITTEN*100)}%)</span></h3>
+     <div class="hbar" style="grid-template-columns:1fr;margin:4px 0 6px"><div class="track"><div class="fill" data-w="${g.count/maxC*100}"></div></div></div>
+     <ul>${g.quotes.map(t=>`<li>${t}</li>`).join('')}</ul>
+   </div>`).join('')+
+  `<p class="analysis"><b>편의시설 정보(9명)</b>와 <b>대중교통·이동 시간 안내(7명)</b>가 서술 응답의 43%를 차지했습니다. 아이·부모님 동반 여행자는 화장실과 쉼터를, 렌터카 없는 여행자는 버스·택시 연계를 특히 많이 언급했습니다. 정산(5명)과 외국어 안내(4명)는 객관식에서 낮게 나온 기능이지만 구체적인 요구로 이어졌습니다.</p>`;
+main.appendChild(sec);
+
+requestAnimationFrame(()=>setTimeout(()=>{
+  document.querySelectorAll('.fill').forEach(e=>e.style.width=e.dataset.w+'%');
+  document.querySelectorAll('.bar').forEach(e=>e.style.height=e.dataset.h+'%');
+},60));
+
+// ---- 여행자 유형별 비교 ----
+const BYTYPE = {"types": [{"name": "혼자", "n": 11}, {"name": "연인·부부", "n": 15}, {"name": "친구", "n": 9}, {"name": "아이 동반 가족", "n": 10}, {"name": "부모님 동반 가족", "n": 5}, {"name": "해외 여행자", "n": 6}], "q": {"4": {"title": "Q4. 이동 수단", "items": [{"label": "렌터카", "full": "렌터카", "counts": [0, 12, 2, 9, 2, 1]}, {"label": "택시", "full": "택시", "counts": [1, 2, 5, 1, 3, 1]}, {"label": "대중교통", "full": "버스 등 대중교통", "counts": [2, 1, 2, 0, 0, 2]}, {"label": "자전거·킥보드", "full": "자전거·전동 킥보드", "counts": [3, 0, 0, 0, 0, 0]}, {"label": "투어 버스", "full": "투어 버스·단체 차량", "counts": [2, 0, 0, 0, 0, 2]}, {"label": "도보", "full": "주로 걸어서 이동", "counts": [3, 0, 0, 0, 0, 0]}]}, "6": {"title": "Q6. 가장 불편했던 점", "items": [{"label": "이동 불편", "full": "이동이 불편함 (대중교통 배차 간격, 노선 이해 어려움 등)", "counts": [4, 3, 2, 0, 2, 3]}, {"label": "가격·바가지", "full": "가격이 비싸거나 바가지를 걱정함", "counts": [1, 3, 2, 2, 0, 1]}, {"label": "대기·혼잡", "full": "대기 시간이 길고 혼잡 상황을 미리 알기 어려움", "counts": [0, 5, 0, 3, 0, 0]}, {"label": "맛집 정보", "full": "믿을 만한 맛집·카페 정보를 고르기 어려움", "counts": [2, 1, 3, 0, 1, 1]}, {"label": "날씨 변수", "full": "날씨(비·바람·안개)에 따라 일정을 바꾸기 어려움", "counts": [3, 1, 1, 1, 1, 0]}, {"label": "편의시설 위치", "full": "화장실·쉼터·충전소 등 편의시설 위치를 모름", "counts": [1, 0, 0, 2, 1, 0]}, {"label": "주차", "full": "주차 공간 부족, 주차 정보 찾기 어려움", "counts": [0, 1, 1, 0, 0, 0]}, {"label": "언어 소통", "full": "언어 소통이 어려움", "counts": [0, 1, 0, 0, 0, 1]}, {"label": "불편 없음", "full": "불편한 점이 없었음", "counts": [0, 0, 0, 2, 0, 0]}]}, "7": {"title": "Q7. 일정 짤 때 어려운 점", "items": [{"label": "동선 짜기", "full": "제주의 동서남북이 넓어 동선을 짜기 어려움", "counts": [4, 6, 4, 1, 2, 3]}, {"label": "정보 과다", "full": "정보가 너무 많아 고르기 어려움", "counts": [4, 2, 2, 2, 1, 2]}, {"label": "이동 시간 가늠", "full": "장소 간 이동 시간을 가늠하기 어려움", "counts": [3, 2, 1, 3, 0, 0]}, {"label": "예약 챙기기", "full": "예약이 필요한 곳과 시간을 챙기기 어려움", "counts": [0, 2, 1, 2, 2, 1]}, {"label": "비 오는 날 코스", "full": "비 오는 날 갈 만한 곳(대체 코스)을 모름", "counts": [0, 3, 1, 2, 0, 0]}, {"label": "어려움 없음", "full": "일정을 짜는 데 어려움이 없음", "counts": [0, 0, 0, 0, 0, 0]}]}, "9": {"title": "Q9. 원하는 기능(복수)", "items": [{"label": "날씨 맞춤 코스", "full": "실시간 날씨에 맞춘 일정·코스 추천", "counts": [5, 10, 4, 7, 3, 3]}, {"label": "이동 시간·교통", "full": "동선에 맞춘 이동 시간·교통 안내", "counts": [6, 9, 4, 3, 3, 5]}, {"label": "주차 정보", "full": "주차장 위치와 혼잡도 정보", "counts": [0, 7, 4, 6, 2, 0]}, {"label": "대기·혼잡 현황", "full": "맛집·명소의 실시간 대기·혼잡 현황", "counts": [0, 8, 6, 3, 0, 0]}, {"label": "편의시설 지도", "full": "화장실·편의시설 지도", "counts": [3, 0, 1, 9, 4, 2]}, {"label": "경비 정산", "full": "여행 경비 기록과 정산", "counts": [7, 2, 3, 0, 0, 1]}, {"label": "탐방·안전", "full": "오름·해변 등 탐방 안내와 안전 정보", "counts": [5, 0, 0, 0, 1, 0]}, {"label": "번역", "full": "외국어 번역·소통 지원", "counts": [2, 3, 1, 0, 0, 6]}]}}};
+const BT_TEXT = {
+  9:'필요한 기능이 유형마다 뚜렷이 갈립니다. <b>아이·부모님 동반은 편의시설 지도(90%·80%)</b>, <b>혼자는 경비 정산(64%)</b>, <b>친구는 대기·혼잡 현황(67%)</b>, <b>해외 여행자는 번역(100%)</b>이 1위입니다. 날씨 맞춤 코스는 모든 유형에서 44~70%로 고르게 높아 공통 핵심 기능입니다.',
+  6:'연인·부부(33%)와 아이 동반 가족(30%)은 <b>대기·혼잡</b>이, 혼자·부모님 동반·해외 여행자는 <b>이동 불편(36%·40%·50%)</b>이 가장 큽니다. 아이 동반 가족은 렌터카 이용이 90%라 이동 불편을 꼽은 사람이 0명입니다.',
+  4:'연인·부부(80%)와 아이 동반 가족(90%)은 렌터카 중심이고, <b>혼자는 렌터카 0명</b>으로 자전거·킥보드, 도보(각 27%)와 대중교통(18%)을 씁니다. 친구(56%)와 부모님 동반(60%)은 택시가 가장 많습니다.',
+  7:'동선 짜기는 아이 동반 가족을 뺀 모든 유형에서 1위(공동 포함, 36~50%)입니다. 아이 동반 가족은 <b>이동 시간 가늠(30%)</b>이, 부모님 동반은 <b>예약 챙기기(40%)</b>가 동선 짜기와 같은 비중으로 큽니다.'
+};
+const BT_ORDER = [9,6,4,7], BT_NAME = {9:'원하는 기능',6:'불편한 점',4:'이동 수단',7:'일정 어려움'};
+function renderBT(q){
+  const d = BYTYPE.q[q], T = BYTYPE.types;
+  document.querySelectorAll('#bt-tabs button').forEach(b=>b.classList.toggle('on', +b.dataset.q===q));
+  const colMax = T.map((_,j)=>Math.max(...d.items.map(it=>it.counts[j])));
+  let h = '<tr><th class="rl">'+d.title+'</th>'+T.map(t=>`<th>${t.name}<small>${t.n}명</small></th>`).join('')+'</tr>';
+  d.items.forEach(it=>{
+    h += `<tr><td class="rl" title="${it.full}">${it.label}</td>`+it.counts.map((c,j)=>{
+      const p = c/T[j].n, bg = `rgba(19,122,138,${(p*0.9).toFixed(2)})`, fg = p>=0.5?'#fff':'#1f2a2e';
+      const top = c>0 && c===colMax[j];
+      return `<td class="c${top?' top':''}" style="background:${p===0?'#f3f6f5':bg};color:${p===0?'#9aa7a9':fg}">${Math.round(p*100)}%<small>${c}명</small></td>`;
+    }).join('')+'</tr>';
+  });
+  document.getElementById('bt-table').innerHTML = h;
+  document.getElementById('bt-text').innerHTML = BT_TEXT[q];
+}
+document.getElementById('bt-tabs').innerHTML = BT_ORDER.map(q=>`<button type="button" data-q="${q}">${BT_NAME[q]}</button>`).join('');
+document.querySelectorAll('#bt-tabs button').forEach(b=>b.onclick=()=>renderBT(+b.dataset.q));
+renderBT(9);
+
+// ---- 대표 응답자 그룹 ----
+const SEGMENTS = [{"key": "pair", "name": "커플·친구 드라이브 여행자", "rule": "연인·부부 또는 친구와 함께 오고, 국내(수도권·그 외)에서 온 응답자", "n": 20, "with": [["연인·부부", 12], ["친구", 8]], "age": [["20대", 12], ["30대", 8]], "move": [["렌터카", 13], ["택시", 6], ["버스 등 대중교통", 1]], "pain": [["가격·바가지 걱정", 5], ["대기가 길고 혼잡을 미리 알기 어려움", 5]], "want1": [["맛집·명소 실시간 대기·혼잡 현황", 14]], "want2": [["날씨 맞춤 일정·코스 추천", 11], ["주차장 위치·혼잡도", 11]]}, {"key": "family", "name": "가족 동반 여행자", "rule": "아이 또는 부모님과 함께 온 응답자(국내)", "n": 15, "with": [["아이 동반 가족", 10], ["부모님 동반 가족", 5]], "age": [["40대", 8], ["30대", 4], ["50대", 2], ["60대 이상", 1]], "move": [["렌터카", 11], ["택시", 4]], "pain": [["대기가 길고 혼잡을 미리 알기 어려움", 3], ["화장실·쉼터 등 편의시설 위치를 모름", 3]], "want1": [["화장실·편의시설 지도", 13]], "want2": [["날씨 맞춤 일정·코스 추천", 10]]}, {"key": "solo", "name": "혼자 뚜벅이 여행자", "rule": "혼자 온 응답자(국내)", "n": 9, "with": [["혼자", 9]], "age": [["30대", 4], ["40대", 3], ["20대", 2]], "move": [["주로 걸어서 이동", 3], ["자전거·전동 킥보드", 3], ["버스 등 대중교통", 2], ["택시", 1]], "pain": [["날씨에 따라 일정 바꾸기 어려움", 3], ["이동이 불편함 (배차·노선 이해)", 3]], "want1": [["여행 경비 기록·정산", 6]], "want2": [["날씨 맞춤 일정·코스 추천", 5], ["오름·해변 탐방 안내·안전 정보", 5]]}, {"key": "foreign", "name": "해외에서 온 여행자", "rule": "거주지를 \"해외\"로 답한 응답자(동행 유형과 무관)", "n": 6, "with": [["연인·부부", 3], ["혼자", 2], ["친구", 1]], "age": [["30대", 3], ["40대", 2], ["20대", 1]], "move": [["투어 버스·단체 차량", 2], ["버스 등 대중교통", 2], ["렌터카", 1], ["택시", 1]], "pain": [["이동이 불편함 (배차·노선 이해)", 3]], "want1": [["외국어 번역·소통 지원", 6]], "want2": [["동선 맞춤 이동 시간·교통 안내", 5]]}];
+const SEG_COLORS = ['#137a8a','#c75a0b','#6f8f3a','#7a5ea8'];
+(function(){
+  const total = SEGMENTS.reduce((a,s)=>a+s.n,0);
+  const P = (c,n)=>Math.round(c/n*100)+'%';
+  const lst = (arr,n)=>arr.map(([l,c])=>`${l} ${c}명(${P(c,n)})`).join(' · ');
+  document.getElementById('seg-sub').textContent = `응답자 ${total}명을 동행·거주지가 비슷한 사람끼리 묶은 대표 그룹입니다. 그룹마다 인원 비율, 주요 특징, 가장 큰 불편, 가장 원하는 기능을 정리했습니다.`;
+  document.getElementById('seg-bar').innerHTML = SEGMENTS.map((s,i)=>`<div style="width:${s.n/total*100}%;background:${SEG_COLORS[i]}" title="${s.name}">${P(s.n,total)}</div>`).join('');
+  document.getElementById('seg-legend').innerHTML = SEGMENTS.map((s,i)=>`<span><i style="background:${SEG_COLORS[i]}"></i>${s.name} ${s.n}명</span>`).join('');
+  document.getElementById('seg-grid').innerHTML = SEGMENTS.map((s,i)=>{
+    const pain = s.pain.map(([l,c])=>`<b>${l}</b>`).join(' / ') + ` — ${s.pain[0][1]}명(${P(s.pain[0][1],s.n)})` + (s.pain.length>1?' 동률':'');
+    const w1 = s.want1.map(([l])=>`<b>${l}</b>`).join(' / ') + ` — ${s.want1[0][1]}명(${P(s.want1[0][1],s.n)})`;
+    const w2 = s.want2.length ? `<div style="margin-top:3px;font-size:12.5px;color:var(--sub)">그다음: ${s.want2.map(([l])=>l).join(', ')} (${P(s.want2[0][1],s.n)})</div>` : '';
+    return `<article class="seg" style="--c:${SEG_COLORS[i]}">
+      <div class="top"><div><h3>${s.name}</h3><p class="rule">${s.rule}</p></div>
+        <div class="big"><b>${P(s.n,total)}</b><span>${s.n}명</span></div></div>
+      <dl>
+        <dt>동행</dt><dd>${lst(s.with,s.n)}</dd>
+        <dt>연령</dt><dd>${lst(s.age,s.n)}</dd>
+        <dt>이동 수단</dt><dd>${lst(s.move,s.n)}</dd>
+        <dt>가장 큰 불편</dt><dd class="hl pain">${pain}</dd>
+        <dt>가장 원하는 기능</dt><dd class="hl">${w1}${w2}</dd>
+      </dl></article>`;
+  }).join('');
+})();
+
+// ---- 페르소나 ----
+const PERSONAS = [{"key": "pair", "name": "서연", "tag": "20대 후반 · 연인과 떠난 렌터카 여행", "story": "연인과 렌터카로 맛집과 카페를 도는 일정이다. SNS에서 본 곳에 가 보면 줄이 길거나 가격이 부담스러워 아쉬울 때가 있다.", "goal": "줄 서는 시간을 줄이고, 가격 걱정 없이 만족스러운 곳만 골라 다니고 싶다.", "help": "가려는 가게의 지금 대기 시간과 혼잡도를 보여 주고, 주차 상황과 날씨까지 함께 알려 준다."}, {"key": "family", "name": "지훈", "tag": "40대 · 아이와 함께한 가족 여행", "story": "렌터카로 아이와 이동하며, 아이가 지치기 전에 쉴 곳과 화장실을 찾아야 한다. 식당 대기와 갑작스러운 날씨 변화가 일정을 흔드는 가장 큰 변수다.", "goal": "아이가 힘들어하기 전에 화장실·쉼터를 미리 알고, 오래 기다리지 않고 움직이고 싶다.", "help": "지도에 화장실·수유실·쉼터를 기본으로 보여 주고, 비가 오면 실내 코스로 바꿔 제안한다."}, {"key": "solo", "name": "하은", "tag": "30대 · 혼자 떠난 뚜벅이 여행", "story": "렌터카 없이 걷거나 자전거·버스로 다닌다. 날씨가 바뀌면 일정을 다시 짜야 하고, 쓴 돈은 직접 적어 둔다.", "goal": "날씨와 대중교통에 맞춰 하루 동선을 쉽게 짜고, 쓴 돈을 간편하게 정리하고 싶다.", "help": "버스·도보 기준으로 하루 동선을 짜 주고, 날씨가 바뀌면 코스를 바꿔 주며, 경비를 자동으로 정리한다."}, {"key": "foreign", "name": "Emma", "tag": "30대 · 해외에서 온 여행자", "story": "투어 버스나 대중교통을 이용하는데, 노선 안내가 한국어 중심이라 어디서 타고 내릴지 헷갈린다. 식당 메뉴와 택시 기사와의 대화도 막힌다.", "goal": "한국어를 몰라도 이동과 식사를 막힘없이 해결하고 싶다.", "help": "영어 노선 안내와 이동 시간을 보여 주고, 목적지 주소를 한국어로 보여 주는 버튼과 메뉴 번역을 제공한다."}];
+(function(){
+  const P=(c,n)=>Math.round(c/n*100)+'%';
+  document.getElementById('per-grid').innerHTML = PERSONAS.map(pp=>{
+    const i = SEGMENTS.findIndex(s=>s.key===pp.key), s = SEGMENTS[i];
+    const pain = s.pain.map(([l])=>l).join(' / ') + ` (${P(s.pain[0][1],s.n)}` + (s.pain.length>1?', 동률':'') + ')';
+    const want = s.want1.map(([l])=>l).join(' / ') + ` (${P(s.want1[0][1],s.n)})`;
+    return `<article class="per" style="--c:${SEG_COLORS[i]}">
+      <div class="head"><div class="av">${pp.name.charAt(0)}</div>
+        <div><span class="grp-of">${s.name} · ${P(s.n,50)}</span><h3>${pp.name}</h3><p class="tag">${pp.tag}</p></div></div>
+      <div class="quote">${pp.story}</div>
+      <dl>
+        <dt>목표</dt><dd>${pp.goal}</dd>
+        <dt>가장 큰 불편</dt><dd>${pain}</dd>
+        <dt>가장 원하는 기능</dt><dd>${want}</dd>
+        <dt>앱이 해 줄 일</dt><dd>${pp.help}</dd>
+      </dl></article>`;
+  }).join('');
+})();
+</script>
+</body>
+</html>
