@@ -170,7 +170,6 @@ input[type=time]{font:inherit;font-weight:900;color:var(--teal);border:2px solid
   <header><button class="hb" id="back" data-act="back" hidden>‹</button><h1 id="ttl">제주 길잡이</h1>
     <div class="seg" id="langseg"><button data-act="lang" data-v="ko">한국어</button><button data-act="lang" data-v="en">EN</button></div></header>
   <main id="main"></main>
-  <div class="proto" id="proto"></div>
   <nav class="tabs" id="tabs"></nav>
 </div>
 <div id="toast"></div>
@@ -542,7 +541,6 @@ function render(){
   if(!S.lang&&CUR!=='lang'){CUR='lang';STACK=['lang']}
   const [n,a]=CUR.split('/');
   document.documentElement.lang=lang();
-  $('#proto').textContent=t('proto');
   const tt=TITLES[n];$('#ttl').textContent=typeof tt==='string'?tt:(tt?tt[lang()]:'');
   $('#back').hidden=(n==='home'||n==='lang'||n==='plan'); $('#back').setAttribute('aria-label',t('back'));
   document.querySelectorAll('#langseg button').forEach(b=>b.classList.toggle('on',b.dataset.v===lang()));
