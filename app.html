@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>제주 길잡이 · 프로토타입</title>
+<style>
+  :root{--teal:#0f5c66;--teal2:#1b7480;--soft:#e8f3f4;--ink:#1f2a30;--sub:#5b6b73;--line:#dbe5e8;--bg:#eef3f4;
+        --wait:#e8742a;--weather:#2a8bd6;--route:#2f9e6b;--park:#8a5cc7;--red:#d62d2d;--ok:#2f9e6b;--warn:#d99a1d}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Malgun Gothic","Apple SD Gothic Neo","Segoe UI",system-ui,sans-serif;line-height:1.5;font-size:15px}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .frame{max-width:460px;min-height:100vh;margin:0 auto;background:#f7fafa;position:relative;display:flex;flex-direction:column}
+  @media(min-width:760px){
+    body{padding:24px 0}
+    .frame{min-height:calc(100vh - 48px);max-height:calc(100vh - 48px);border-radius:26px;box-shadow:0 10px 40px rgba(15,92,102,.22);overflow:hidden;border:1px solid var(--line)}
+    #view{overflow-y:auto}
+  }
+  .top{background:var(--teal);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;min-height:54px;position:sticky;top:0;z-index:5}
+  .top h1{margin:0;font-size:17px;flex:1;line-height:1.2}
+  .back{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:10px;width:34px;height:34px;font-size:18px}
+  .seg{display:inline-flex;background:rgba(255,255,255,.18);border-radius:999px;padding:3px}
+  .seg button{border:0;background:transparent;color:#fff;border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700}
+  .seg button.on{background:#fff;color:var(--teal)}
+  .proto{background:#fff8e6;color:#8a6410;font-size:11.5px;text-align:center;padding:3px 8px;border-bottom:1px solid #f1e2b6}
+  #view{flex:1;padding:14px 14px 90px}
+  .tabs{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:5}
+  .tabs button{flex:1;border:0;background:#fff;padding:9px 0 11px;font-size:12.5px;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:1px}
+  .tabs button .i{font-size:19px}
+  .tabs button.on{color:var(--teal);font-weight:700}
+  .tabs button.dis{opacity:.45}
+  h2{font-size:15.5px;margin:18px 2px 8px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px}
+  .card.click{cursor:pointer}
+  .card.click:active{background:#f2f8f8}
+  .row{display:flex;align-items:center;gap:10px}
+  .grow{flex:1;min-width:0}
+  .sub{color:var(--sub);font-size:12.5px}
+  .banner{border-radius:14px;padding:14px;color:#fff;background:linear-gradient(135deg,#2a8bd6,#1c68a8)}
+  .banner b{font-size:16px}
+  .btn{border:0;border-radius:12px;padding:11px 14px;font-weight:700;font-size:15px}
+  .btn.pri{background:var(--teal);color:#fff}
+  .btn.white{background:#fff;color:#1c68a8}
+  .btn.ghost{background:#fff;border:1.5px solid var(--teal);color:var(--teal)}
+  .btn.block{display:block;width:100%}
+  .chip{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
+  .c-wait-g{background:var(--ok)}.c-wait-y{background:var(--warn)}.c-wait-r{background:var(--red)}
+  .c-route{background:var(--route)}.c-park{background:var(--park)}.c-weather{background:var(--weather)}
+  .tag-red{background:#fff0f0;color:var(--red);border:1px solid #f3c2c2;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}
+  .tag-new{background:#e6f6ee;color:#1d6b47;border:1px solid #b9e2cd;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}
+  .stripe{border-left:6px solid var(--line)}
+  .s-wait{border-left-color:var(--wait)}.s-route{border-left-color:var(--route)}.s-park{border-left-color:var(--park)}.s-weather{border-left-color:var(--weather)}
+  .segc{display:flex;background:#e3ecee;border-radius:12px;padding:3px;margin:6px 0 10px}
+  .segc button{flex:1;border:0;background:transparent;border-radius:10px;padding:8px 4px;font-weight:700;font-size:13.5px;color:var(--sub)}
+  .segc button.on{background:#fff;color:var(--teal);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .lang-btn{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px;font-size:22px;font-weight:800}
+  .lang-btn small{display:block;font-size:13px;font-weight:400;color:var(--sub)}
+  .lang-btn.on{border-color:var(--teal);background:var(--soft)}
+  .tchip{display:inline-block;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;margin:0 6px 6px 0;font-weight:700;font-size:14px}
+  .tchip.on{border-color:var(--teal);background:var(--soft);color:var(--teal)}
+  .hero{text-align:center;padding:26px 6px 10px}
+  .hero .logo{font-size:44px}
+  .hero h2{font-size:24px;margin:6px 0 4px}
+  .stop{position:relative}
+  .time{font-weight:800;font-size:17px;min-width:52px;color:var(--teal)}
+  .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#1f2a30;color:#fff;padding:9px 16px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90vw;text-align:center}
+  .toast.show{opacity:.95}
+  .modal{position:fixed;inset:0;background:#000d;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px}
+  .modal .box{background:#fff;border-radius:20px;padding:22px;max-width:420px;width:100%;text-align:center}
+  .modal .big{font-size:26px;font-weight:800;line-height:1.35;margin:10px 0}
+  .link{background:none;border:0;color:var(--teal);text-decoration:underline;padding:6px 0;font-size:13.5px}
+  .warn{background:#fff8e6;border:1px solid #f1e2b6;border-radius:12px;padding:9px 12px;font-size:13px;color:#7a5a0e;margin:6px 0}
+  .photo{height:120px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:44px;margin-bottom:10px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .kv{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .kv .k{font-size:12px;color:var(--sub)}.kv .v{font-weight:800;font-size:16px}
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+  <header class="top" id="top"></header>
+  <div class="proto" id="proto"></div>
+  <main id="view"></main>
+  <nav class="tabs" id="tabs"></nav>
+</div>
+<div class="toast" id="toast"></div>
+<div id="modal"></div>
+
+<script>
+/* ===== 문구 (언어별) — 모든 화면 문구는 여기서만 가져온다 ===== */
+const I18N={
+ ko:{
+  proto:'프로토타입 · 장소, 시간, 대기, 버스 정보는 모두 예시입니다',
+  appName:'제주 길잡이', tagline:'오늘 어디로 갈지 골라 주는 제주 여행 도우미',
+  pickLang:'언어를 골라 주세요', langHint:'나중에 위쪽 언어 버튼에서 언제든 바꿀 수 있어요.',
+  askTransport:'주로 어떻게 이동하세요? (건너뛰어도 돼요)', car:'렌터카', transit:'대중교통', taxi:'택시',
+  start:'시작하기', skip:'건너뛰기',
+  home:'홈', plan:'일정', map:'지도', soon:'준비 중이에요 (다음 버전)',
+  weatherToday:'오늘 오전 비 · 오후 갬', weatherRain:'비 오는 시간대 일정이 있어요', changePlan:'코스 바꾸기',
+  goodNow:'지금 가기 좋은 곳', todayPlan:'오늘 일정', next:'다음',
+  rainAffects:'비 영향', parkNear:'가까운 주차장', stopNear:'가까운 정류장',
+  quiet:'한산', normal:'보통', busy:'혼잡', min:'분', wait:'대기', travel:'이동', arrive:'도착',
+  nextBus:'다음 버스', inMin:'분 뒤',
+  swapTitle:'코스 바꾸기', swapScope:'바꿀 범위', scopeRain:'비 오는 시간만', scopeAll:'하루 전체', recommended:'추천',
+  rainSlot:'오전 비 · 오후 갬', indoorPicks:'실내 후보 3곳', tapToApply:'누르면 바로 일정에 반영돼요',
+  keepOrig:'원래 일정 그대로 두기', keepWarn:'비 영향을 받는 야외 일정이 남아 있어요',
+  planTitle:'오늘 일정', changed:'바뀜', applied:'일정을 바꿨어요', byCar:'렌터카', byTransit:'대중교통', byTaxi:'택시',
+  bus:'버스', stop:'정류장', fromPrev:'이전 장소에서', openCard:'장소 카드 보기',
+  placeTitle:'장소 카드', updated:'갱신', parking:'주차', parkOk:'여유 · 3분 거리', stopTaxi:'정류장 · 택시',
+  taxiAbout:'택시 약', weather:'날씨', noRainWorry:'실내라 비 걱정 없음', rainAM:'오전 비 · 오후 갬',
+  showKo:'한국어 주소 보여 주기', navStart:'길 안내 시작', navToast:'지도 앱으로 연결됩니다 (프로토타입)',
+  showTaxi:'이 화면을 택시 기사님께 보여 주세요', close:'닫기',
+  reset:'처음부터 다시 보기', back:'뒤로', demo:'비 오는 날 아침 예시 · 둘째 날 08:00',
+  okKeep:'원래 일정을 그대로 두었어요', outdoor:'야외', indoor:'실내', openPlace:'자세히',
+  titles:{lang:'제주 길잡이',home:'제주 길잡이',swap:'코스 바꾸기',plan:'오늘 일정',place:'장소 카드'}
+ },
+ en:{
+  proto:'Prototype · places, times, queues and buses are sample data',
+  appName:'Jeju Compass', tagline:'A Jeju trip helper that picks where to go today',
+  pickLang:'Choose your language', langHint:'You can change it anytime with the language button at the top.',
+  askTransport:'How do you usually get around? (optional)', car:'Rental car', transit:'Public transit', taxi:'Taxi',
+  start:'Get started', skip:'Skip',
+  home:'Home', plan:'Plan', map:'Map', soon:'Coming soon (next version)',
+  weatherToday:'Rain this morning · clearing in the afternoon', weatherRain:'Some of today\'s stops are affected by rain', changePlan:'Change plan',
+  goodNow:'Good places right now', todayPlan:'Today\'s plan', next:'Next',
+  rainAffects:'Rain risk', parkNear:'Nearest parking', stopNear:'Nearest bus stop',
+  quiet:'Quiet', normal:'Normal', busy:'Busy', min:'min', wait:'Wait', travel:'Travel', arrive:'Arrive',
+  nextBus:'Next bus', inMin:'min',
+  swapTitle:'Change plan', swapScope:'What to change', scopeRain:'Rainy hours only', scopeAll:'Whole day', recommended:'Recommended',
+  rainSlot:'Rain in the morning · clear later', indoorPicks:'3 indoor options', tapToApply:'Tap one to update your plan right away',
+  keepOrig:'Keep my original plan', keepWarn:'Outdoor stops affected by rain are still in your plan',
+  planTitle:'Today\'s plan', changed:'Changed', applied:'Plan updated', byCar:'Rental car', byTransit:'Transit', byTaxi:'Taxi',
+  bus:'Bus', stop:'Stop', fromPrev:'From previous stop', openCard:'Open place card',
+  placeTitle:'Place card', updated:'Updated', parking:'Parking', parkOk:'Spaces left · 3 min away', stopTaxi:'Bus stop · taxi',
+  taxiAbout:'Taxi about', weather:'Weather', noRainWorry:'Indoors, so rain is no problem', rainAM:'Rain in the morning · clear later',
+  showKo:'Show address in Korean', navStart:'Start navigation', navToast:'Opens your map app (prototype)',
+  showTaxi:'Please show this screen to your taxi driver', close:'Close',
+  reset:'Start over', back:'Back', demo:'Rainy-morning example · Day 2, 08:00',
+  okKeep:'Kept your original plan', outdoor:'Outdoor', indoor:'Indoor', openPlace:'Details',
+  titles:{lang:'Jeju Compass',home:'Jeju Compass',swap:'Change plan',plan:'Today\'s plan',place:'Place card'}
+ }
+};
+/* ===== 예시 데이터 (실제 값 아님) ===== */
+const P={
+ seongsan:{ko:'성산일출봉',en:'Seongsan Ilchulbong',dKo:'바다 위로 솟은 화산 분화구, 일출 명소',dEn:'A volcanic crater rising from the sea, famous for sunrise',
+   addr:'제주특별자치도 서귀포시 성산읍 일출로 284-12',out:true,emoji:'🌋',bg:'#dff0e3',wait:8,upd:'08:05',travel:{car:18,transit:36,taxi:18},
+   bus:{line:'201',stopKo:'성산일출봉 정류장',stopEn:'Seongsan Ilchulbong Stop',next:12}},
+ seopji:{ko:'섭지코지',en:'Seopjikoji',dKo:'해안 산책로와 등대가 있는 곶',dEn:'A coastal headland with a walking trail and a lighthouse',
+   addr:'제주특별자치도 서귀포시 성산읍 섭지코지로 107',out:true,emoji:'🌊',bg:'#dcecf7',wait:5,upd:'08:05',travel:{car:12,transit:28,taxi:12},
+   bus:{line:'201',stopKo:'섭지코지 정류장',stopEn:'Seopjikoji Stop',next:20}},
+ aqua:{ko:'아쿠아플라넷 제주',en:'Aquaplanet Jeju',dKo:'비 오는 날 가기 좋은 대형 수족관',dEn:'A large aquarium, a good pick on rainy days',
+   addr:'제주특별자치도 서귀포시 성산읍 섭지코지로 95',out:false,emoji:'🐠',bg:'#d8eef6',wait:25,upd:'08:02',travel:{car:10,transit:25,taxi:10},
+   bus:{line:'201',stopKo:'섭지코지 정류장',stopEn:'Seopjikoji Stop',next:20}},
+ bunker:{ko:'빛의 벙커',en:'Bunker de Lumières',dKo:'벙커 안에서 보는 몰입형 미디어 아트',dEn:'Immersive media art inside a former bunker',
+   addr:'제주특별자치도 서귀포시 성산읍 고성리 2039-22',out:false,emoji:'🎨',bg:'#ece3f6',wait:15,upd:'08:03',travel:{car:14,transit:30,taxi:14},
+   bus:{line:'201',stopKo:'고성리 정류장',stopEn:'Goseong-ri Stop',next:15}},
+ haenyeo:{ko:'해녀박물관',en:'Haenyeo Museum',dKo:'제주 해녀의 삶을 소개하는 박물관',dEn:'A museum about the lives of Jeju\'s women divers',
+   addr:'제주특별자치도 제주시 구좌읍 해녀박물관길 26',out:false,emoji:'🐚',bg:'#fbebd9',wait:5,upd:'08:01',travel:{car:30,transit:55,taxi:30},
+   bus:{line:'710',stopKo:'해녀박물관 정류장',stopEn:'Haenyeo Museum Stop',next:18}}
+};
+const CANDS=['aqua','bunker','haenyeo'];
+const RAIN_UNTIL='12:00';
+
+/* ===== 상태 ===== */
+const defaults=()=>({lang:null,transport:null,mode:'car',scope:'rain',stops:[{id:'seongsan',time:'10:00'},{id:'seopji',time:'14:00'}],changed:[]});
+let S=defaults(), pendingLang=null, pendingTransport=null;
+function load(){try{const j=JSON.parse(localStorage.getItem('jeju-proto')||'null');if(j)S=Object.assign(defaults(),j)}catch(e){}}
+function save(){try{localStorage.setItem('jeju-proto',JSON.stringify(S))}catch(e){}}
+load();
+const T=k=>(I18N[S.lang||pendingLang||'ko'][k]);
+const lang=()=>S.lang||pendingLang||'ko';
+const nm=id=>lang()==='ko'?P[id].ko:P[id].en;
+const nm2=id=>lang()==='ko'?'':P[id].ko;
+const dsc=id=>lang()==='ko'?P[id].dKo:P[id].dEn;
+const affected=st=>P[st.id].out && st.time<RAIN_UNTIL;
+const waitChip=m=>{const c=m<=10?'g':m<=20?'y':'r',l=m<=10?T('quiet'):m<=20?T('normal'):T('busy');return `<span class="chip c-wait-${c}">${T('wait')} ${m}${T('min')} · ${l}</span>`};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ===== 화면 ===== */
+const V={};
+V.lang=()=>{
+  const sel=(navigator.language||'ko').toLowerCase().startsWith('ko')?'ko':'en';
+  const cur=pendingLang||sel;
+  return `<div class="hero"><div class="logo">🧭</div><h2>제주 길잡이 · Jeju Compass</h2>
+   <div class="sub">오늘 어디로 갈지 골라 주는 제주 여행 도우미<br>A Jeju trip helper that picks where to go today</div></div>
+   <h2 style="text-align:center">언어를 골라 주세요 · Choose your language</h2>
+   <button class="lang-btn ${cur==='ko'?'on':''}" data-act="pickLang" data-v="ko">한국어<small>Korean</small></button>
+   <button class="lang-btn ${cur==='en'?'on':''}" data-act="pickLang" data-v="en">English<small>영어</small></button>
+   <div class="card"><div style="font-weight:700;margin-bottom:6px">${I18N[cur].askTransport}</div>
+     <span class="tchip ${pendingTransport==='car'?'on':''}" data-act="pickTransport" data-v="car">🚗 ${I18N[cur].car}</span><span class="tchip ${pendingTransport==='transit'?'on':''}" data-act="pickTransport" data-v="transit">🚌 ${I18N[cur].transit}</span></div>
+   <button class="btn pri block" data-act="start" data-v="${cur}">${I18N[cur].start}</button>
+   <div class="sub" style="text-align:center;margin-top:10px">${I18N[cur].langHint}</div>`;
+};
+V.home=()=>{
+  const st=S.stops[0], p=P[st.id], aff=S.stops.some(affected);
+  const goods=Object.keys(P).sort((a,b)=>(P[a].out?1:0)-(P[b].out?1:0)||P[a].wait-P[b].wait).slice(0,4);
+  const modeTxt=S.mode==='transit'?`${T('bus')} ${p.bus.line} · ${T('travel')} ${p.travel.transit}${T('min')}`:`${S.mode==='taxi'?T('byTaxi'):T('byCar')} ${p.travel.car}${T('min')}`;
+  const near=S.mode==='transit'?
+    `<span class="chip c-park">${T('stopNear')}</span> ${lang()==='ko'?p.bus.stopKo:p.bus.stopEn} · ${T('nextBus')} ${p.bus.next}${T('inMin')}`:
+    `<span class="chip c-park">${T('parkNear')}</span> P ${T('parkOk')}`;
+  return `<div class="banner"><div class="row"><div style="font-size:34px">☔</div><div class="grow"><b>${T('weatherToday')}</b>
+     <div style="font-size:13px;opacity:.95">${aff?T('weatherRain'):T('okKeep')}</div></div></div>
+     ${aff?`<button class="btn white block" style="margin-top:10px" data-act="go" data-v="#/swap">${T('changePlan')} →</button>`:''}</div>
+   <h2>${T('goodNow')}</h2>
+   ${goods.map(id=>`<div class="card click stripe s-wait" data-act="go" data-v="#/place/${id}"><div class="row"><div style="font-size:28px">${P[id].emoji}</div>
+      <div class="grow"><b>${esc(nm(id))}</b><div class="sub">${esc(nm2(id))}${nm2(id)&&!P[id].out?' · ':''}${P[id].out?'':T('indoor')}</div><div style="margin-top:4px">${waitChip(P[id].wait)}</div></div></div></div>`).join('')}
+   <h2>${T('todayPlan')}</h2>
+   <div class="card click stripe s-route" data-act="go" data-v="#/plan"><div class="row"><div class="time">${st.time}</div>
+     <div class="grow"><b>${T('next')}: ${esc(nm(st.id))}</b><div class="sub">${modeTxt}</div></div>
+     ${affected(st)?`<span class="tag-red">☔ ${T('rainAffects')}</span>`:''}</div></div>
+   <div class="card click stripe s-park" data-act="go" data-v="#/place/${st.id}">${near}</div>
+   <div style="text-align:center;margin-top:14px"><button class="link" data-act="reset">${T('reset')}</button></div>`;
+};
+V.swap=()=>{
+  return `<div class="card stripe s-weather"><div class="row"><div style="font-size:28px">☔</div><div class="grow"><b>${T('rainSlot')}</b><div class="sub">${T('keepWarn')}</div></div></div></div>
+   <h2>${T('swapScope')}</h2>
+   <div class="segc"><button class="${S.scope==='rain'?'on':''}" data-act="scope" data-v="rain">${T('scopeRain')} ★${T('recommended')}</button><button class="${S.scope==='all'?'on':''}" data-act="scope" data-v="all">${T('scopeAll')}</button></div>
+   <h2>${T('indoorPicks')}</h2><div class="sub" style="margin:-4px 2px 8px">${T('tapToApply')}</div>
+   ${CANDS.map(id=>`<div class="card click" data-act="pick" data-v="${id}"><div class="photo" style="background:${P[id].bg};height:78px">${P[id].emoji}</div>
+      <div class="row"><div class="grow"><b>${esc(nm(id))}</b><div class="sub">${esc(nm2(id))}${nm2(id)?' · ':''}${esc(dsc(id))}</div></div></div>
+      <div style="margin-top:8px"><span class="chip c-route">${T('travel')} ${P[id].travel[S.mode==='transit'?'transit':'car']}${T('min')}</span> ${waitChip(P[id].wait)}</div></div>`).join('')}
+   <div style="text-align:center"><button class="link" data-act="keep">${T('keepOrig')}</button></div>`;
+};
+V.plan=()=>{
+  const m=S.mode, aff=S.stops.some(affected);
+  return `<div class="segc"><button class="${m==='car'?'on':''}" data-act="mode" data-v="car">🚗 ${T('byCar')}</button><button class="${m==='transit'?'on':''}" data-act="mode" data-v="transit">🚌 ${T('byTransit')}</button><button class="${m==='taxi'?'on':''}" data-act="mode" data-v="taxi">🚕 ${T('byTaxi')}</button></div>
+   ${aff?`<div class="warn">☔ ${T('keepWarn')} <button class="link" data-act="go" data-v="#/swap">${T('changePlan')}</button></div>`:''}
+   ${S.stops.map((st,i)=>{const p=P[st.id],tv=p.travel[m==='transit'?'transit':m==='taxi'?'taxi':'car'];
+     return `<div class="card click stop stripe s-route" data-act="go" data-v="#/place/${st.id}">
+      <div class="row"><div class="time">${st.time}</div><div class="grow"><b>${esc(nm(st.id))}</b>
+       <div class="sub">${esc(nm2(st.id))}</div></div>
+       <div style="text-align:right">${S.changed.includes(i)?`<span class="tag-new">${T('changed')}</span>`:''}${affected(st)?`<span class="tag-red">☔ ${T('rainAffects')}</span>`:''}</div></div>
+      <div style="margin-top:8px"><span class="chip c-route">${T('travel')} ${tv}${T('min')}</span> ${waitChip(p.wait)}</div>
+      ${m==='transit'?`<div class="sub" style="margin-top:6px">🚌 ${T('bus')} ${p.bus.line} → ${esc(lang()==='ko'?p.bus.stopKo:p.bus.stopEn)} · ${T('nextBus')} ${p.bus.next}${T('inMin')}</div>`:''}</div>`}).join('')}`;
+};
+V.place=id=>{
+  const p=P[id]; if(!p) return '';
+  const m=S.mode, tv=p.travel[m==='transit'?'transit':m==='taxi'?'taxi':'car'];
+  const transport=m==='transit'?
+    `<div class="card stripe s-park"><span class="chip c-park">${T('stopTaxi')}</span><div style="margin-top:6px">🚌 ${T('bus')} ${p.bus.line} · ${esc(lang()==='ko'?p.bus.stopKo:p.bus.stopEn)}<div class="sub">${T('nextBus')} ${p.bus.next}${T('inMin')} · ${T('taxiAbout')} ${p.travel.taxi}${T('min')}</div></div></div>`:
+    `<div class="card stripe s-park"><span class="chip c-park">${T('parking')}</span><div style="margin-top:6px"><b>P ${T('parkOk')}</b><div class="sub">${T('updated')} ${p.upd}</div></div></div>`;
+  return `<div class="photo" style="background:${p.bg}">${p.emoji}</div>
+   <div class="row"><div class="grow"><div style="font-size:20px;font-weight:800">${esc(nm(id))}</div><div class="sub">${esc(nm2(id))}${nm2(id)?' · ':''}${esc(dsc(id))}</div></div></div>
+   <div class="card stripe s-wait" style="margin-top:12px"><div class="row"><div class="grow">${waitChip(p.wait)}<div class="sub" style="margin-top:4px">${T('updated')} ${p.upd}</div></div></div></div>
+   ${transport}
+   <div class="grid2"><div class="kv"><div class="k">${T('travel')} (${m==='transit'?T('byTransit'):m==='taxi'?T('byTaxi'):T('byCar')})</div><div class="v">${tv}${T('min')}</div></div>
+     <div class="kv"><div class="k">${T('weather')}</div><div class="v" style="font-size:13.5px">${p.out?'☔ '+T('rainAM'):'✅ '+T('noRainWorry')}</div></div></div>
+   <div style="margin-top:14px;display:grid;gap:8px"><button class="btn pri block" data-act="addr" data-v="${id}">🇰🇷 ${T('showKo')}</button>
+     <button class="btn ghost block" data-act="nav">${T('navStart')}</button></div>`;
+};
+
+/* ===== 라우팅 · 렌더 ===== */
+/* 화면 이동: 자체 이동 기록 + (가능하면) 브라우저 뒤로 가기 연동 */
+let CUR='#/lang', STACK=[], PUSHED=false;
+function route(){const m=CUR.match(/^#\/(\w+)(?:\/(\w+))?/);return m?{n:m[1],a:m[2]}:{n:null}}
+function go(h,replace){
+  if(replace&&STACK.length) STACK[STACK.length-1]=h; else STACK.push(h);
+  CUR=h;
+  try{ if(replace) history.replaceState({},'',h); else {history.pushState({},'',h);PUSHED=true} }catch(e){}
+  render();
+}
+function goBack(){
+  if(STACK.length<=1){go('#/home',true);return}
+  if(PUSHED){ try{history.back();return}catch(e){} }
+  STACK.pop(); CUR=STACK[STACK.length-1]; render();
+}
+window.addEventListener('popstate',()=>{ if(STACK.length>1){STACK.pop();CUR=STACK[STACK.length-1];render()} });
+let last=null;
+function render(){
+  let r=route();
+  if(!S.lang && r.n!=='lang'){go('#/lang',true);return}
+  if(S.lang && !r.n){go('#/home',true);return}
+  const y=window.scrollY, same=last===(r.n+(r.a||''));
+  document.documentElement.lang=lang();
+  $('#proto').textContent=T('proto');
+  const view=V[r.n]||V.home;
+  const showTabs=r.n!=='lang';
+  // 헤더
+  const title=I18N[lang()].titles[r.n]||I18N[lang()].titles.home;
+  $('#top').innerHTML=`${(r.n==='home'||r.n==='lang')?'':`<button class="back" data-act="back" aria-label="${T('back')}">←</button>`}<h1>${r.n==='lang'?'🧭 Jeju Compass':'🧭 '+title}</h1>
+    ${r.n==='lang'?'':`<div class="seg" role="group" aria-label="language"><button class="${lang()==='ko'?'on':''}" data-act="lang" data-v="ko">한국어</button><button class="${lang()==='en'?'on':''}" data-act="lang" data-v="en">EN</button></div>`}`;
+  $('#view').innerHTML=view(r.a);
+  $('#tabs').style.display=showTabs?'flex':'none';
+  $('#tabs').innerHTML=`<button class="${['home','swap'].includes(r.n)?'on':''}" data-act="go" data-v="#/home"><span class="i">🏠</span>${T('home')}</button>
+    <button class="${['plan','place'].includes(r.n)?'on':''}" data-act="go" data-v="#/plan"><span class="i">🗓️</span>${T('plan')}</button>
+    <button class="dis" data-act="soon"><span class="i">🗺️</span>${T('map')}</button>`;
+  window.scrollTo(0,same?y:0); $('#view').scrollTop=same?$('#view').scrollTop:0;
+  last=r.n+(r.a||'');
+}
+
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),1900)}
+function openAddr(id){
+  const p=P[id];
+  $('#modal').innerHTML=`<div class="modal" data-act="closeModal"><div class="box" data-stop="1"><div style="font-size:17px;font-weight:700">기사님, 이 주소로 가 주세요.</div>
+    ${lang()==='en'?'<div class="sub">'+T('showTaxi')+'</div>':''}
+    <div class="big">${p.ko}</div><div style="font-size:22px;font-weight:700;line-height:1.5">${p.addr}</div>
+    <div style="margin-top:14px"><button class="btn pri block" data-act="closeModal">${T('close')}</button></div></div></div>`;
+}
+
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-stop]') && !e.target.closest('button')) return;
+  const a=e.target.closest('[data-act]'); if(!a) return;
+  const act=a.dataset.act, v=a.dataset.v;
+  switch(act){
+   case 'go': go(v); break;
+   case 'back': goBack(); break;
+   case 'lang': S.lang=v; save(); render(); break;                     // 언어 변경: 보던 화면에 그대로 머문다
+   case 'pickLang': pendingLang=v; render(); break;
+   case 'pickTransport': pendingTransport=pendingTransport===v?null:v; render(); break;
+   case 'start': S.lang=v; if(pendingTransport){S.transport=pendingTransport;S.mode=pendingTransport==='transit'?'transit':'car'} save(); go('#/home',true); break;
+   case 'mode': S.mode=v; save(); render(); break;
+   case 'scope': S.scope=v; save(); render(); break;
+   case 'pick': {
+     const aff=S.stops.map((s,i)=>affected(s)?i:-1).filter(i=>i>=0);
+     const idx=S.scope==='all'?S.stops.map((_,i)=>i):aff;
+     const others=CANDS.filter(c=>c!==v);
+     idx.forEach((i,k)=>{S.stops[i]={id:k===0?v:others[k-1]||others[0],time:S.stops[i].time}});
+     S.changed=idx; save(); toast('✓ '+T('applied')); go('#/plan'); break; }
+   case 'keep': toast(T('okKeep')); go('#/home'); break;
+   case 'addr': openAddr(v); break;
+   case 'closeModal': $('#modal').innerHTML=''; break;
+   case 'nav': toast(T('navToast')); break;
+   case 'soon': toast(T('soon')); break;
+   case 'reset': S=defaults(); pendingLang=null; pendingTransport=null; save(); STACK=[]; go('#/lang',true); break;
+  }
+});
+CUR=S.lang?'#/home':'#/lang'; STACK=[CUR];
+render();
+</script>
+</body>
+</html>
