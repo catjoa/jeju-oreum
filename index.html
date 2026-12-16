@@ -7,6 +7,7 @@
 <title>제주 길잡이 · Jeju Compass</title>
 <style>
 :root{--teal:#0f5c66;--ink:#1f2a30;--sub:#5b6b73;--line:#dbe5e8;--bg:#f4f9fa;--wait:#e8742a;--weather:#2a8bd6;--route:#2f9e6b;--park:#8a5cc7}
+:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{background:#d9e6e8;color:var(--ink);font-family:"Malgun Gothic","Apple SD Gothic Neo","Segoe UI",system-ui,sans-serif;line-height:1.5;font-size:15px}
@@ -107,6 +108,7 @@ h2{font-size:16px;margin:20px 2px 8px;color:var(--teal)}
 .kv div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
 .kv b{display:block;font-size:17px;color:var(--teal)}.kv span{font-size:13px;color:var(--sub)}
 input[type=time]{font:inherit;font-weight:900;color:var(--teal);border:2px solid var(--line);border-radius:10px;padding:4px 8px;min-height:44px}
+.stickyb{position:sticky;bottom:64px;padding:10px 0 6px;background:linear-gradient(180deg,rgba(244,249,250,0),var(--bg) 35%);margin-top:6px}
 .tabs{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;margin-top:auto;z-index:5}
 .tabs button{flex:1;background:none;border:0;padding:8px 0 10px;font:inherit;font-size:13px;font-weight:800;color:var(--sub);cursor:pointer}
 .tabs button .i{display:block;font-size:21px}.tabs button.on{color:var(--teal)}
@@ -344,11 +346,11 @@ en:{
  hello:"Hi, I'm Gilzabi, your Jeju guide", tagline:"Not sure where to go in Jeju today? We'll pick for you.",
  pickLang:'Which language would you like?', langHint:'You can change this anytime at the top.', start:"Let's go",
  home:'Home',plan:'Plan',map:'Map',soon:'Map is coming soon.',
- sayHome:(s,n)=>n?`It's ${s} now. ${n} oreum${n>1?'s are':' is'} at their best this season.`:`It's ${s} now. None is at its peak, so I picked an easy walk.`,
- sayAny:'I picked using the conditions below.',
+ sayHome:(s,n)=>n?`It's ${s} now. ${n} oreum${n>1?'s are at their best':' is at its best'} this season.`:`It's ${s} now. None is at its peak, so I picked an easy walk.`,
+ sayAny:'Based on the conditions below.',
  pickTag:"Today's pick", seeDetail:'See details', addPlan:'Add to my plan', added:'Added to plan',
  condTitle:'I picked using this', changeCond:'Change', others:'More to see',
- summit:'To the summit', roundTrip:'Round trip', summitS:'summit', retry:'Try again', height:'Height', min:'min', m:'m', bestSeason:'Best season', nowGood:'Good now', seasonGood:'Good this season',
+ summit:'To the summit', roundTrip:'Round trip', summitS:'summit', retry:'Try again', height:'Height', min:' min', m:' m', bestSeason:'Best season', nowGood:'Good now', seasonGood:'Good this season',
  seasonNow:s=>`Now (${s})`,
  condPageTitle:'Change what I look for', condSeason:'When are you going?', condTime:'How long can you walk?', t20:'Summit within 20 min', t30:'Summit within 30 min', tAny:'Any',
  resultN:n=>`Found ${n}`, noneFound:'Nothing fits. Want to loosen the conditions?', useThese:'Use these',
@@ -377,7 +379,7 @@ const lang=()=>S.lang||pendingLang||'ko';
 const t=(k,...a)=>{const v=L[lang()][k];return typeof v==='function'?v(...a):v};
 const isKo=()=>lang()==='ko';
 const byId=id=>DATA.oreums.find(o=>o.id==id);
-const HUE={1:['#1c68a8','#2a8bd6'],2:['#a0522d','#d98c4a'],3:['#6b4aa0','#9a74cf'],4:['#1f7a4f','#52b788'],5:['#8a6a1d','#d4a62a'],6:['#0f5c66','#2b8c98']};
+const HUE={1:['#1c68a8','#2476b8'],2:['#a0522d','#ad5a28'],3:['#6b4aa0','#7c58b4'],4:['#1f7a4f','#268556'],5:['#8a6a1d','#94701b'],6:['#0f5c66','#1b7480']};
 const grad=o=>`linear-gradient(150deg,${HUE[o.id][0]},${HUE[o.id][1]})`;
 
 /* ===== 오름 도우미 ===== */
@@ -496,12 +498,11 @@ V.cond=()=>{
   const list=ranked();
   const sOpts=SEASON_KEYS.map(k=>`<button class="opt ${S.season===k?'on':''}" data-act="season" data-v="${k}">${seasonLabel(k)}</button>`).join('');
   const tOpts=[['20',t('t20')],['30',t('t30')],['any',t('tAny')]].map(([k,l])=>`<button class="opt ${S.time===k?'on':''}" data-act="time" data-v="${k}">${l}</button>`).join('');
-  return `${say(t('condPageTitle'))}
-   <div class="groupt">${t('condSeason')}</div><div class="opts">${sOpts}</div>
+  return `<div class="groupt" style="margin-top:0">${t('condSeason')}</div><div class="opts">${sOpts}</div>
    <div class="groupt">${t('condTime')}</div><div class="opts">${tOpts}</div>
    <h2>${t('resultN',list.length)}</h2>
    ${list.length?list.map(listCard).join(''):`<div class="empty">${t('noneFound')}</div>`}
-   <button class="btn pri block" style="margin-top:8px" data-act="go" data-v="home">${t('useThese')}</button>`;
+   <div class="stickyb"><button class="btn pri block" data-act="go" data-v="home">${t('useThese')} (${list.length})</button></div>`;
 };
 V.plan=()=>{
   const items=[...S.plan].sort((a,b)=>a.time.localeCompare(b.time));
@@ -547,9 +548,10 @@ function render(){
   document.querySelectorAll('#langseg button').forEach(b=>b.classList.toggle('on',b.dataset.v===lang()));
   $('#langseg').style.display=n==='lang'?'none':'';
   $('#main').innerHTML=(V[n]||V.home)(a);
+  document.querySelectorAll('#main [data-act]').forEach(e=>{if(!['BUTTON','INPUT'].includes(e.tagName)){e.tabIndex=0;e.setAttribute('role','button')}});
   const tabs=[['home','🏠',t('home')],['plan','🗓️',t('plan')]];
   $('#tabs').style.display=n==='lang'?'none':'flex';
-  $('#tabs').innerHTML=tabs.map(([k,i,l])=>`<button class="${k===n||(k==='home'&&(n==='cond'||n==='place'))?'on':''}" data-act="tab" data-v="${k}"><span class="i">${i}</span>${l}</button>`).join('');
+  $('#tabs').innerHTML=tabs.map(([k,i,l])=>`<button class="${k===n||(k==='home'&&(n==='cond'||n==='place'))?'on':''}" data-act="tab" data-v="${k}"><span class="i" aria-hidden="true">${i}</span>${l}</button>`).join('');
 }
 function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1900)}
 document.addEventListener('click',e=>{
@@ -572,7 +574,7 @@ document.addEventListener('click',e=>{
    case 'nav': {const o=byId(v);toast(t('navToast'));window.open('https://map.naver.com/p/search/'+encodeURIComponent(o.name),'_blank','noopener');break}
    case 'addr': {const o=byId(v);const m=$('#modal');
      m.innerHTML=`<div class="box"><div style="font-size:40px">🚕</div><div class="big">${L.ko.taxiLine}</div>
-       <div style="font-size:20px;font-weight:800">${o.name}</div><div class="sub" style="margin:4px 0 14px">${o.location}</div>
+       <div style="font-size:26px;font-weight:900">${o.name}</div><div style="font-size:20px;font-weight:700;line-height:1.4;margin:6px 0 14px">${o.location}</div>
        <div class="sub" style="margin-bottom:12px">${t('taxiNote')}</div><button class="btn pri block" data-act="closeModal">${t('close')}</button></div>`;
      m.classList.add('show');break}
    case 'closeModal': $('#modal').classList.remove('show'); break;
@@ -580,6 +582,10 @@ document.addEventListener('click',e=>{
    case 'retry': loadWeather(...(W.last||[JEJU.lat,JEJU.lon,false])); break;
    case 'reset': S={lang:null,season:'now',time:'30',plan:[]}; pendingLang=null; save(); STACK=['lang']; CUR='lang'; render(); break;
   }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){$('#modal').classList.remove('show');return}
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[role=button][data-act]')){e.preventDefault();e.target.click()}
 });
 document.addEventListener('change',e=>{
   const el=e.target; if(el.dataset&&el.dataset.edit){const p=S.plan.find(x=>x.id===+el.dataset.edit);if(p&&el.value){p.time=el.value;save();const card=el.closest('.card');card.querySelector('.timeline').textContent=t('startAt',p.time,addT(p.time,rng(byId(p.id)).s))}}
