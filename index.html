@@ -40,17 +40,50 @@ h2{font-size:16px;margin:20px 2px 8px;color:var(--teal)}
 .say{background:#fff;border:1px solid var(--line);border-radius:6px 16px 16px 16px;padding:9px 13px;box-shadow:0 2px 0 #dbe5e8;font-weight:700}
 .say small{display:block;color:var(--sub);font-weight:400;font-size:12.5px}
 .hero{text-align:center;background:linear-gradient(160deg,#e3f1f2,#fff);border-radius:22px;padding:14px 12px 16px;margin-bottom:14px}
-.homehero{text-align:center;background:linear-gradient(160deg,#e3f1f2,#fff);border-radius:22px;padding:14px 12px 4px;margin-bottom:12px}
-.homehero svg{width:210px;height:280px;margin-top:-4px}
-.hsay{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:800;box-shadow:0 2px 0 #dbe5e8;position:relative;margin-bottom:10px}
-.hsay:after{content:'';position:absolute;left:50%;bottom:-8px;width:14px;height:14px;background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.wx{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-left:7px solid var(--weather);border-radius:16px;padding:10px 12px;margin-bottom:10px}
+.wx .big{font-size:34px;line-height:1}.wx b{font-size:16px}
+.wx .loc{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}
+.wx .link{padding:0;font-size:13px}
+.homehero{display:flex;align-items:center;gap:6px;background:linear-gradient(160deg,#e3f1f2,#fff);border-radius:22px;padding:8px 12px 8px 4px;margin-bottom:10px}
+.homehero svg{width:118px;height:158px;flex:none}
+.hsay{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 13px;font-weight:800;box-shadow:0 2px 0 #dbe5e8;position:relative;flex:1}
+.hsay:before{content:'';position:absolute;left:-7px;top:50%;width:13px;height:13px;margin-top:-7px;background:#fff;border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
 .hsay small{display:block;color:var(--sub);font-weight:400;font-size:12.5px}
 .hero svg{width:150px;height:200px}
 .hero h2{margin:0;color:var(--ink);font-size:21px}
-#char{transform-origin:150px 360px;animation:bob 2.6s ease-in-out infinite}
-#armR{transform-origin:199px 222px;transform:rotate(-140deg);animation:wave .6s ease-in-out infinite alternate}
-#armL{transform-origin:101px 222px;transform:rotate(10deg)}
-@keyframes bob{50%{transform:translateY(-5px)}}@keyframes wave{from{transform:rotate(-128deg)}to{transform:rotate(-158deg)}}
+  #char{transform-origin:150px 360px}
+  #head{transform-origin:150px 178px}
+  #needle{transform-origin:150px 105px}
+  #armL{transform-origin:101px 222px}#armR{transform-origin:199px 222px}
+  #legL{transform-origin:132px 290px}#legR{transform-origin:168px 290px}
+  #char,#head,#needle,#armL,#armR,#legL,#legR{transition:transform .6s cubic-bezier(.34,1.4,.5,1)}
+  /* 포즈별 반복 동작 */
+  #defs.p-idle #char{animation:bob 2.4s ease-in-out infinite}
+  #defs.p-wave #armR{animation:wave .55s ease-in-out infinite alternate}
+  #defs.p-wave #char{animation:bob 2.4s ease-in-out infinite}
+  #defs.p-cheer #char{animation:jump .9s ease-in-out infinite}
+  #defs.p-cheer #needle{animation:spin 1.3s linear infinite}
+  #defs.p-point #needle{animation:nudge .8s ease-in-out infinite alternate}
+  #defs.p-think #head{animation:tilt 1.6s ease-in-out infinite alternate}
+  #defs.p-walk #char{animation:walkbob .6s ease-in-out infinite}
+  #defs.p-walk #legL{animation:stepA .6s ease-in-out infinite alternate}
+  #defs.p-walk #legR{animation:stepB .6s ease-in-out infinite alternate}
+  #defs.p-walk #armL{animation:stepB .6s ease-in-out infinite alternate}
+  #defs.p-walk #armR{animation:stepA2 .6s ease-in-out infinite alternate}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @keyframes wave{from{transform:rotate(-128deg)}to{transform:rotate(-158deg)}}
+  @keyframes jump{0%,100%{transform:translateY(0) scale(1.02,.96)}45%{transform:translateY(-30px) scale(.98,1.03)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes nudge{from{transform:rotate(82deg)}to{transform:rotate(98deg)}}
+  @keyframes tilt{from{transform:rotate(8deg)}to{transform:rotate(16deg)}}
+  @keyframes walkbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  @keyframes stepA{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+  @keyframes stepB{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+  @keyframes stepA2{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+  #shadow{transition:transform .6s}
+  #defs.p-cheer #shadow{animation:shadowJump .9s ease-in-out infinite}
+  @keyframes shadowJump{0%,100%{transform:scale(1)}45%{transform:scale(.7)}}
+  #shadow{transform-origin:150px 368px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .lang-btn{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;font:inherit;font-size:18px;font-weight:800;cursor:pointer}
 .lang-btn small{display:block;font-size:12.5px;color:var(--sub);font-weight:400}.lang-btn.on{border-color:var(--teal);background:#e3f1f2}
@@ -279,7 +312,8 @@ const NOTE_EN='Heights and walking times differ between books and with each pers
 /* ===== 문구 (docs/스토리.md 말투) ===== */
 const L={
 ko:{
- proto:'프로토타입 · 오름 정보는 oreums.json, 날씨·대기·이동 시간은 아직 연결하지 않았어요',
+ proto:'프로토타입 · 오름 정보는 oreums.json, 날씨는 Open-Meteo 예보예요. 대기·이동 시간은 아직 연결하지 않았어요',
+ wxLoading:'날씨를 불러오는 중이에요.', wxFail:'날씨를 불러오지 못했어요.', rainChance:'비 올 확률', baseJeju:'제주시 기준', myLoc:'내 위치로 보기', locWait:'위치를 확인하고 있어요.', locDenied:'위치를 알 수 없어서 제주시 기준으로 보여 드려요.', umbrella:'우산을 챙겨 가요.', hiLo:(h,l)=>`최고 ${h}° · 최저 ${l}°`,
  hello:'안녕하세요, 길잡이예요', tagline:'오늘 어디 갈지, 길잡이가 골라 드려요',
  pickLang:'어떤 말로 안내해 드릴까요?', langHint:'나중에 위쪽 버튼에서 바꿀 수 있어요.', start:'시작할게요',
  home:'홈',plan:'일정',map:'지도',soon:'지도는 곧 만나요.',
@@ -303,7 +337,8 @@ ko:{
  sname:{겨울:'겨울',봄:'봄',여름:'여름',가을:'가을'}, rng:s=>s
 },
 en:{
- proto:'Prototype · oreum info comes from oreums.json; weather, queues and travel times are not connected yet',
+ proto:'Prototype · oreum info comes from oreums.json, weather from Open-Meteo. Queues and travel times are not connected yet',
+ wxLoading:'Loading the weather.', wxFail:'Could not load the weather.', rainChance:'Chance of rain', baseJeju:'Jeju City', myLoc:'Use my location', locWait:'Finding your location.', locDenied:"I can't find your location, so I'm showing Jeju City.", umbrella:'Bring an umbrella.', hiLo:(h,l)=>`High ${h}° · Low ${l}°`,
  hello:"Hi, I'm Gilzabi, your Jeju guide", tagline:"Not sure where to go in Jeju today? We'll pick for you.",
  pickLang:'Which language would you like?', langHint:'You can change this anytime at the top.', start:"Let's go",
  home:'Home',plan:'Plan',map:'Map',soon:'Map is coming soon.',
@@ -365,6 +400,57 @@ const say=(txt,sub)=>`<div class="bubble">${avatar()}<div class="say">${txt}${su
 const walkChips=o=>{const r=rng(o);return `<span class="chip c-route">${t('summit')} ${r.sTxt}${t('min')}</span><span class="chip c-route">${t('roundTrip')} ${r.rTxt}${t('min')}</span>`};
 const seasonChips=o=>o.bestSeasons.map(x=>`<span class="chip c-weather">${seasonTxt(x)}</span>`).join('');
 
+
+/* ===== 오늘 날씨·요일·위치 ===== */
+const WX=c=>c===0?['☀️','맑음','Clear']:c<=2?['🌤️','구름 조금','Partly cloudy']:c===3?['☁️','흐림','Overcast']:(c===45||c===48)?['🌫️','안개','Fog']:
+ (c>=51&&c<=57)?['🌦️','이슬비','Drizzle']:(c>=61&&c<=67)?['🌧️','비','Rain']:(c>=71&&c<=77)?['🌨️','눈','Snow']:(c>=80&&c<=82)?['🌦️','소나기','Showers']:(c===85||c===86)?['🌨️','눈 소나기','Snow showers']:c>=95?['⛈️','뇌우','Thunderstorm']:['🌡️','날씨','Weather'];
+const JEJU={lat:33.4996,lon:126.5312};
+let W={st:'idle',data:null,place:null,geo:false,msg:null};
+function rerenderHome(){ if(CUR==='home') render(); }
+async function loadWeather(lat,lon,geo){
+  W.st='loading'; W.geo=geo; rerenderHome();
+  try{
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1`);
+    const j=await r.json();
+    W.data={code:j.current.weather_code,temp:Math.round(j.current.temperature_2m),hi:Math.round(j.daily.temperature_2m_max[0]),lo:Math.round(j.daily.temperature_2m_min[0]),rain:j.daily.precipitation_probability_max[0]};
+    W.st='ok';
+  }catch(e){W.st='err'}
+  if(geo){
+    W.place={ko:null,en:null};
+    for(const l of ['ko','en']){
+      try{const g=await (await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=${l}`)).json();
+        W.place[l]=[g.principalSubdivision,g.city||g.locality].filter(Boolean).join(' ')||null}catch(e){}
+    }
+  }
+  rerenderHome();
+}
+function askLocation(){
+  if(!navigator.geolocation){W.msg='locDenied';loadWeather(JEJU.lat,JEJU.lon,false);return}
+  W.msg='locWait'; rerenderHome();
+  navigator.geolocation.getCurrentPosition(
+    pos=>{W.msg=null;loadWeather(pos.coords.latitude,pos.coords.longitude,true)},
+    ()=>{W.msg='locDenied';loadWeather(JEJU.lat,JEJU.lon,false)},
+    {timeout:10000,maximumAge:600000});
+}
+function initWeather(){
+  if(W.st!=='idle')return; W.st='loading';
+  const base=()=>loadWeather(JEJU.lat,JEJU.lon,false);
+  try{ navigator.permissions.query({name:'geolocation'}).then(r=>{ if(r.state==='granted')askLocation(); else base() },base) }catch(e){base()}
+}
+function weatherCard(){
+  const d=new Date(), lg=isKo()?'ko-KR':'en-US';
+  const day=d.toLocaleDateString(lg,isKo()?{month:'long',day:'numeric',weekday:'long'}:{weekday:'long',month:'short',day:'numeric'});
+  const place=W.geo?((W.place&&W.place[lang()])||''):t('baseJeju');
+  let mid;
+  if(W.st==='ok'&&W.data){const x=WX(W.data.code),n=W.data;
+    mid=`<div><b>${x[isKo()?1:2]} · ${n.temp}°</b></div><div class="sub">${t('hiLo',n.hi,n.lo)} · ${t('rainChance')} ${n.rain}%</div>${n.rain>=50?`<div class="sub" style="color:#1c68a8;font-weight:800">☔ ${t('umbrella')}</div>`:''}`;
+  } else mid=`<div class="sub">${W.st==='err'?t('wxFail'):t('wxLoading')}</div>`;
+  const icon=W.st==='ok'&&W.data?WX(W.data.code)[0]:'⏳';
+  return `<div class="wx"><div class="big">${icon}</div><div class="grow"><div class="sub" style="font-weight:800;color:var(--ink)">${day}</div>${mid}
+   <div class="loc"><span class="sub">📍 ${place||(W.msg?t(W.msg):'')}</span>${W.geo?'':`<button class="link" data-act="loc">${t('myLoc')}</button>`}</div>
+   ${W.msg&&!W.geo&&place?`<div class="sub">${t(W.msg)}</div>`:''}</div></div>`;
+}
+
 /* ===== 화면 ===== */
 const V={};
 V.lang=()=>{
@@ -387,9 +473,10 @@ V.home=()=>{
     <div class="sub">${t('seasonLine',top.ok,curName())}</div>
     <div class="acts"><button class="btn white block" data-act="go" data-v="place/${o.id}">${t('seeDetail')} →</button>
      <button class="btn line block" data-act="add" data-v="${o.id}">${inPlan?'✓ '+t('added'):t('addPlan')}</button></div></div>`;
-  } else body=`<div class="empty">${t('noneFound')}</div>`;
+  } else {body=`<div class="empty">${t('noneFound')}</div>`;charPose('think',6000)}
   const rest=list.slice(1);
-  return `<div class="homehero"><div class="hsay">${t('sayHome',curName(),n)}<small>${t('sayAny')}</small></div><svg viewBox="0 0 300 400"><use href="#char"/></svg></div>`+
+  initWeather();
+  return weatherCard()+`<div class="homehero"><svg viewBox="0 0 300 400"><use href="#char"/></svg><div class="hsay">${t('sayHome',curName(),n)}<small>${t('sayAny')}</small></div></div>`+
    `<div class="cond"><div class="grow"><div class="sub">${t('condTitle')}</div><b>${condLabel()}</b></div><button class="link" data-act="go" data-v="cond">${t('changeCond')}</button></div>
    <div style="height:12px"></div>${body}
    ${rest.length?`<h2>${t('others')}</h2>`+rest.map(x=>listCard(x)).join(''):''}
@@ -417,7 +504,7 @@ V.plan=()=>{
   return `${say(t('planSum',items.length,mins),t('moveHint'))}
    ${items.map(p=>{const o=byId(p.id),r=rng(o);return `<div class="card stripe s-route"><div class="row">
      <input type="time" value="${p.time}" data-edit="${o.id}"><div class="grow click" data-act="go" data-v="place/${o.id}"><b>${nm(o)}</b><div class="sub">${locTxt(o)}</div></div></div>
-     <div class="sub" style="margin-top:8px">${t('startAt',p.time,addT(p.time,r.s))}</div>
+     <div class="sub timeline" style="margin-top:8px">${t('startAt',p.time,addT(p.time,r.s))}</div>
      <div style="margin-top:6px;display:flex;justify-content:space-between"><button class="link" data-act="go" data-v="place/${o.id}">${t('seeDetail')}</button><button class="link" data-act="del" data-v="${o.id}">${t('removeIt')}</button></div></div>`}).join('')}
    <button class="btn ghost block" data-act="go" data-v="home">${t('pickMore')}</button>`;
 };
@@ -450,11 +537,11 @@ function render(){
   document.documentElement.lang=lang();
   $('#proto').textContent=t('proto');
   const tt=TITLES[n];$('#ttl').textContent=typeof tt==='string'?tt:(tt?tt[lang()]:'');
-  $('#back').hidden=(n==='home'||n==='lang'); $('#back').setAttribute('aria-label',t('back'));
+  $('#back').hidden=(n==='home'||n==='lang'||n==='plan'); $('#back').setAttribute('aria-label',t('back'));
   document.querySelectorAll('#langseg button').forEach(b=>b.classList.toggle('on',b.dataset.v===lang()));
   $('#langseg').style.display=n==='lang'?'none':'';
   $('#main').innerHTML=(V[n]||V.home)(a);
-  const tabs=[['home','🏠',t('home')],['plan','🗓️',t('plan')],['map','🗺️',t('map')]];
+  const tabs=[['home','🏠',t('home')],['plan','🗓️',t('plan')]];
   $('#tabs').style.display=n==='lang'?'none':'flex';
   $('#tabs').innerHTML=tabs.map(([k,i,l])=>`<button class="${k===n||(k==='home'&&(n==='cond'||n==='place'))?'on':''}" data-act="tab" data-v="${k}"><span class="i">${i}</span>${l}</button>`).join('');
 }
@@ -473,7 +560,7 @@ document.addEventListener('click',e=>{
    case 'season': S.season=v; save(); render(); break;
    case 'time': S.time=v; save(); render(); break;
    case 'add': {const id=+v,i=S.plan.findIndex(p=>p.id===id);
-     if(i>=0){S.plan.splice(i,1)} else {const last=S.plan.map(p=>p.time).sort().pop();S.plan.push({id,time:last?addT(last,120):'09:00'});toast('✓ '+t('added'))}
+     if(i>=0){S.plan.splice(i,1)} else {charPose('cheer',2200);const last=S.plan.map(p=>p.time).sort().pop();S.plan.push({id,time:last?addT(last,120):'09:00'});toast('✓ '+t('added'))}
      save(); render(); break}
    case 'del': S.plan=S.plan.filter(p=>p.id!==+v); save(); render(); break;
    case 'nav': {const o=byId(v);toast(t('navToast'));window.open('https://map.naver.com/p/search/'+encodeURIComponent(o.name),'_blank','noopener');break}
@@ -483,11 +570,12 @@ document.addEventListener('click',e=>{
        <div class="sub" style="margin-bottom:12px">${t('taxiNote')}</div><button class="btn pri block" data-act="closeModal">${t('close')}</button></div>`;
      m.classList.add('show');break}
    case 'closeModal': $('#modal').classList.remove('show'); break;
+   case 'loc': askLocation(); break;
    case 'reset': S={lang:null,season:'now',time:'30',plan:[]}; pendingLang=null; save(); STACK=['lang']; CUR='lang'; render(); break;
   }
 });
 document.addEventListener('change',e=>{
-  const el=e.target; if(el.dataset&&el.dataset.edit){const p=S.plan.find(x=>x.id===+el.dataset.edit);if(p&&el.value){p.time=el.value;save();render()}}
+  const el=e.target; if(el.dataset&&el.dataset.edit){const p=S.plan.find(x=>x.id===+el.dataset.edit);if(p&&el.value){p.time=el.value;save();const card=el.closest('.card');card.querySelector('.timeline').textContent=t('startAt',p.time,addT(p.time,rng(byId(p.id)).s))}}
 });
 (function(){
   const g=document.getElementById('ticks'),NS='http://www.w3.org/2000/svg';
@@ -495,6 +583,30 @@ document.addEventListener('change',e=>{
     l.setAttribute('x1',150+Math.sin(a)*r1);l.setAttribute('y1',105-Math.cos(a)*r1);l.setAttribute('x2',150+Math.sin(a)*r2);l.setAttribute('y2',105-Math.cos(a)*r2);
     l.setAttribute('stroke',i===0?'#ff8a55':'#fffaf0');l.setAttribute('stroke-width',major?4:2);l.setAttribute('stroke-linecap','round');l.setAttribute('opacity',major?.95:.6);g.appendChild(l)}
 })();
+
+/* ===== 캐릭터 포즈 (character.html의 포즈표) ===== */
+const POSES=[
+ {k:'idle',t:{armL:14,armR:-14,legL:0,legR:0,head:0,needle:10}},
+ {k:'wave',t:{armL:10,armR:-140,legL:0,legR:0,head:-5,needle:35}},
+ {k:'point',t:{armL:10,armR:-92,legL:0,legR:0,head:7,needle:90}},
+ {k:'cheer',t:{armL:138,armR:-138,legL:-10,legR:10,head:0,needle:0}},
+ {k:'think',t:{armL:22,armR:-42,legL:0,legR:0,head:12,needle:-25}},
+ {k:'walk',t:{armL:0,armR:0,legL:0,legR:0,head:0,needle:20}}
+];
+const poseIdx=k=>POSES.findIndex(p=>p.k===k);
+function setPose(k){
+  const p=POSES[poseIdx(k)]; if(!p)return;
+  document.getElementById('defs').className='p-'+p.k;
+  ['armL','armR','legL','legR','head','needle'].forEach(id=>{document.getElementById(id).style.transform='rotate('+p.t[id]+'deg)'});
+}
+let poseI=1,holdUntil=0;
+function charPose(k,ms){setPose(k);holdUntil=Date.now()+ms}
+setInterval(()=>{
+  const big=document.querySelector('.hero svg,.homehero svg'); if(!big||Date.now()<holdUntil)return;
+  poseI=(poseI+1)%POSES.length; if(POSES[poseI].k==='cheer'||POSES[poseI].k==='think')poseI=(poseI+1)%POSES.length;
+  setPose(POSES[poseI].k);
+},3200);
+setPose('wave');
 if(S.lang){CUR='home';STACK=['home']}
 render();
 </script>
