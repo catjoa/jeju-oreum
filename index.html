@@ -40,6 +40,11 @@ h2{font-size:16px;margin:20px 2px 8px;color:var(--teal)}
 .say{background:#fff;border:1px solid var(--line);border-radius:6px 16px 16px 16px;padding:9px 13px;box-shadow:0 2px 0 #dbe5e8;font-weight:700}
 .say small{display:block;color:var(--sub);font-weight:400;font-size:12.5px}
 .hero{text-align:center;background:linear-gradient(160deg,#e3f1f2,#fff);border-radius:22px;padding:14px 12px 16px;margin-bottom:14px}
+.homehero{text-align:center;background:linear-gradient(160deg,#e3f1f2,#fff);border-radius:22px;padding:14px 12px 4px;margin-bottom:12px}
+.homehero svg{width:210px;height:280px;margin-top:-4px}
+.hsay{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:800;box-shadow:0 2px 0 #dbe5e8;position:relative;margin-bottom:10px}
+.hsay:after{content:'';position:absolute;left:50%;bottom:-8px;width:14px;height:14px;background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.hsay small{display:block;color:var(--sub);font-weight:400;font-size:12.5px}
 .hero svg{width:150px;height:200px}
 .hero h2{margin:0;color:var(--ink);font-size:21px}
 #char{transform-origin:150px 360px;animation:bob 2.6s ease-in-out infinite}
@@ -384,7 +389,7 @@ V.home=()=>{
      <button class="btn line block" data-act="add" data-v="${o.id}">${inPlan?'✓ '+t('added'):t('addPlan')}</button></div></div>`;
   } else body=`<div class="empty">${t('noneFound')}</div>`;
   const rest=list.slice(1);
-  return say(t('sayHome',curName(),n),t('sayAny'))+
+  return `<div class="homehero"><div class="hsay">${t('sayHome',curName(),n)}<small>${t('sayAny')}</small></div><svg viewBox="0 0 300 400"><use href="#char"/></svg></div>`+
    `<div class="cond"><div class="grow"><div class="sub">${t('condTitle')}</div><b>${condLabel()}</b></div><button class="link" data-act="go" data-v="cond">${t('changeCond')}</button></div>
    <div style="height:12px"></div>${body}
    ${rest.length?`<h2>${t('others')}</h2>`+rest.map(x=>listCard(x)).join(''):''}
