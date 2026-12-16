@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제주 길잡이 메뉴 구조도 (확정)</title>
+<style>
+  :root{--ink:#1f2a30;--sub:#5b6b73;--line:#b9c6cc;--bg:#f4f8f8;--root:#0f5c66;
+        --c3:#e8742a;--c1:#2a8bd6;--c2:#2f9e6b;--c4:#8a5cc7;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.6}
+  header{background:var(--root);color:#fff;padding:22px 20px}
+  header h1{margin:0 0 4px;font-size:22px}
+  header p{margin:0;font-size:14px;opacity:.9}
+  main{max-width:1180px;margin:0 auto;padding:18px 12px 40px}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:13px;color:var(--sub);margin:4px 4px 10px}
+  .legend .it{display:flex;align-items:center;gap:6px}
+  .sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+  .box{display:inline-block;width:30px;height:16px;border:2px solid var(--root);border-radius:4px;background:#fff}
+  .box.dash{border-style:dashed;border-color:#8c9aa1}
+  .scroll{overflow-x:auto;background:#fff;border:1px solid #dbe5e8;border-radius:12px}
+  .scroll svg{display:block;min-width:1000px;width:100%;height:auto}
+  .legend svg{display:inline-block;flex:none}
+  .why{background:#fff;border:1px solid #dbe5e8;border-left:5px solid var(--root);border-radius:10px;padding:14px 18px;margin-top:16px;font-size:15px}
+  .why h2{margin:0 0 6px;font-size:16px;color:var(--root)}
+  .why p{margin:4px 0}
+  h2.ttl{font-size:18px;margin:26px 4px 10px;color:var(--root)}
+  h2.ttl small{font-size:13px;color:var(--sub);font-weight:400}
+  .tag{display:inline-block;background:var(--root);color:#fff;border-radius:6px;padding:1px 9px;font-size:14px;margin-right:6px}
+  .tag.b{background:#b8631c}
+  .why.b{border-left-color:#b8631c}.why.b h2{color:#b8631c}
+  .why.rec{border-left-color:#2f9e6b;background:#f3fbf7}.why.rec h2{color:#2f9e6b}
+  table.cmp{width:100%;border-collapse:collapse;background:#fff;border:1px solid #dbe5e8;font-size:14px}
+  table.cmp th,table.cmp td{border:1px solid #dbe5e8;padding:10px 14px;vertical-align:top;text-align:left}
+  table.cmp thead th{background:#eef4f5}
+  table.cmp tbody th{width:110px;background:#f7fafa;white-space:nowrap}
+  table.cmp ul{margin:0;padding-left:18px}table.cmp li{margin:2px 0}
+  .flowleg{margin:0 4px 8px}
+  details.old{margin-top:22px;background:#fff;border:1px solid #dbe5e8;border-radius:10px;padding:8px 14px}
+  details.old summary{cursor:pointer;font-weight:700;color:#0f5c66;padding:6px 0}
+  .note{font-size:12px;color:var(--sub);margin-top:10px}
+  text{font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+</style>
+</head>
+<body>
+<header>
+  <h1>제주 길잡이 메뉴 구조도</h1>
+  <p>'꼭 필요' 4개 기능을 중심으로 한 화면 구성(확정) · 핵심 페르소나 서연(커플·친구, 렌터카)</p>
+</header>
+<main>
+  <div class="legend">
+    <span class="it"><span class="box"></span>실선 = 꼭 필요</span>
+    <span class="it"><span class="box dash"></span>점선 = 있으면 좋음</span>
+    <span class="it"><span class="sw" style="background:var(--c3)"></span>실시간 대기·혼잡</span>
+    <span class="it"><span class="sw" style="background:var(--c1)"></span>날씨 맞춤 코스</span>
+    <span class="it"><span class="sw" style="background:var(--c2)"></span>동선·이동 시간</span>
+    <span class="it"><span class="sw" style="background:var(--c4)"></span>주차장 위치·혼잡도</span>
+  </div>
+
+  <h2 class="ttl"><span class="tag">확정</span> A안 보완형 — 홈에서 '꼭 필요' 기능이 두 번 안에 닿는 구성 <small>(나무 모양 · 깊이 = 누르는 횟수)</small></h2>
+  <div class="scroll">
+    <svg id="fig3" viewBox="0 0 1160 620" role="img" aria-label="확정 메뉴 구조도"></svg>
+  </div>
+  <section class="why">
+    <h2>왜 이렇게 구성했나</h2>
+    <p>A안의 탭 구조는 그대로 두고, <b>홈을 '허브'로 바꿨습니다.</b> 앱을 열면 꼭 필요한 네 기능의 현재 상태(날씨, 대기·혼잡, 다음 이동, 주차)가 홈에 한 번에 보이고, 눌러서 더 자세히 봅니다.</p>
+    <p>그림의 깊이가 곧 누르는 횟수입니다. 네 기능 모두 <b>홈에서 0~1번, 가장 깊어도 2번</b>이면 닿습니다. 일정·지도 탭은 "자세히 보기"용이라 이동 중에 탭을 오갈 일이 줄어듭니다.</p>
+  </section>
+
+  <h2 class="ttl">'꼭 필요' 기능은 홈에서 몇 번 눌러야 하나</h2>
+  <table class="cmp">
+    <thead><tr><th>기능</th><th>홈에서 바로 보이는 것 (0번)</th><th>눌러서 가는 곳</th><th>최대</th></tr></thead>
+    <tbody>
+      <tr><th>날씨 맞춤 코스</th><td>날씨 배너: "3시부터 비 → 코스 바꿀까요?"</td><td>코스 바꾸기 (1번) → 일정에 반영 (2번)</td><td><b>2번</b></td></tr>
+      <tr><th>실시간 대기·혼잡</th><td>지금 가기 좋은 곳 목록의 대기 시간 칩</td><td>장소 카드 (1번)</td><td><b>1번</b></td></tr>
+      <tr><th>동선·이동 시간</th><td>오늘 일정 요약: 다음 장소, 이동 시간, 도착 시각</td><td>일정 탭 · 하루 동선 (1번)</td><td><b>1번</b></td></tr>
+      <tr><th>주차장 위치·혼잡도</th><td>가까운 주차장 한 줄: "여유 · 3분 거리"</td><td>지도 탭 · 주차장 (1번)</td><td><b>1번</b></td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="ttl">A안의 단점을 이렇게 보완했다</h2>
+  <table class="cmp">
+    <thead><tr><th>A안의 단점</th><th>보완</th></tr></thead>
+    <tbody>
+      <tr><th>어느 탭을 볼지 사용자가 정해야 한다 (골라 주기가 약함)</th><td>탭을 고르기 전에 홈이 네 기능의 현재 상태를 먼저 보여 준다. 맨 위에는 "오늘 가기 좋은 3곳"(점선)을 둔다.</td></tr>
+      <tr><th>같은 정보가 여러 탭에 흩어진다</th><td>장소 정보는 <b>장소 카드 하나</b>로 통일한다. 홈·일정·지도 어디서 눌러도 같은 카드가 열린다.</td></tr>
+      <tr><th>이동 중에 탭을 오가야 한다</th><td>홈에서 모든 핵심 기능에 닿는다. 일정·지도 탭은 자세히 볼 때만 쓴다.</td></tr>
+    </tbody>
+  </table>
+  <p class="note">'지금 할 일' 카드는 B안의 아이디어를 가져온 것이지만, 단계를 앱이 판단하지 않고 홈에 네 기능의 현재 상태를 늘어놓는 방식이라 판단이 틀릴 위험이 없습니다. 홈의 날씨·대기·주차 값은 실시간 데이터가 있어야 채워집니다(기획서 7장).</p>
+
+  <h2 class="ttl">이용 흐름도 — 여행 둘째 날 아침, 비 오는 날 <small>(서연이 앱을 열어 오늘 일정을 정할 때까지)</small></h2>
+  <div class="legend flowleg">
+    <span class="it"><svg width="30" height="16"><rect x="1" y="1" width="28" height="14" rx="4" fill="#fff" stroke="#0f5c66" stroke-width="2"/></svg>화면</span>
+    <span class="it"><svg width="30" height="18"><polygon points="15,1 29,9 15,17 1,9" fill="#fff8e6" stroke="#c98a12" stroke-width="2"/></svg>선택 지점</span>
+    <span class="it"><svg width="30" height="16"><rect x="1" y="1" width="28" height="14" rx="4" fill="#fff5f5" stroke="#d62d2d" stroke-width="2.5"/></svg><b style="color:#d62d2d">빨간색 = 헤맬 만한 지점</b></span>
+    <span class="it"><svg width="30" height="16"><rect x="1" y="1" width="28" height="14" rx="7" fill="#e6f6ee" stroke="#2f9e6b" stroke-width="2"/></svg>끝</span>
+  </div>
+  <div class="scroll">
+    <svg id="fig4" viewBox="0 0 1160 900" role="img" aria-label="둘째 날 아침 비 오는 날 이용 흐름도"></svg>
+  </div>
+  <p class="note">상황 설정(제가 가정한 장면): 서연, 여행 둘째 날 아침 8시, 숙소에서. 창밖에 비가 오고, 어제 정해 둔 야외 일정(해안 드라이브·오름)이 오늘 들어 있다. 예보는 "오전 비, 오후 갬". 선택 지점과 헤맬 지점은 설문에서 나온 것이 아니라 화면 구조를 따라가며 짚은 <b>예상</b>이므로, 프로토타입 시험으로 확인해야 합니다.</p>
+  <section class="why">
+    <h2>이 흐름에서 눈여겨볼 점</h2>
+    <p>가장 빠른 경로는 <b>홈 → 코스 바꾸기(1번) → 후보 선택(2번)</b>이고, 선택하면 바로 일정에 반영됩니다. 앱을 열자마자 홈 날씨 배너에서 시작하므로 탭을 고르는 단계가 없습니다.</p>
+    <p>빨간 지점 5곳 중 ③(전부/일부 선택)은 눌러야 할 단계를 하나 늘립니다. <b>기본값을 "비 오는 시간만 교체"로 정해 선택을 건너뛰게</b> 하면 2번을 지킬 수 있습니다.</p>
+  </section>
+
+  <h2 class="ttl">외국인 여행자(Emma)가 같은 흐름을 따라가면 <small>(어디서 막히고, 어떤 메뉴를 더해야 하나)</small></h2>
+  <div class="legend flowleg">
+    <span class="it"><svg width="30" height="16"><rect x="1" y="1" width="28" height="14" rx="4" fill="#fff5f5" stroke="#d62d2d" stroke-width="2.5"/></svg><b style="color:#d62d2d">빨간색 = Emma가 막히는 지점</b></span>
+    <span class="it"><svg width="30" height="16"><rect x="1" y="1" width="28" height="14" rx="4" fill="#efeefc" stroke="#5b4fcf" stroke-width="2"/></svg><b style="color:#5b4fcf">보라색 = 추가할 메뉴</b></span>
+  </div>
+  <div class="scroll">
+    <svg id="fig5" viewBox="0 0 1160 800" role="img" aria-label="외국인 여행자 이용 흐름도와 추가 메뉴"></svg>
+  </div>
+  <p class="note">상황: Emma(32세, 싱가포르 출신, 한국어를 읽지 못함)가 같은 날 아침 숙소에서 같은 흐름으로 일정을 정합니다. 렌터카가 없어 버스·택시·투어 버스를 씁니다. 선택 지점(코스를 바꿀지, 비 오는 시간만 바꿀지, 후보 고르기)은 앞의 흐름과 같아서 생략했습니다. 막히는 지점은 화면 구조를 따라가며 짚은 <b>예상</b>입니다.</p>
+
+  <h2 class="ttl">추가할 메뉴 6개</h2>
+  <table class="cmp">
+    <thead><tr><th>#</th><th>추가 메뉴</th><th>어디에 들어가나</th><th>누르는 횟수</th><th>해결하는 막힘</th></tr></thead>
+    <tbody>
+      <tr><th>A</th><td><b>첫 실행 언어 선택 + 홈 상단 언어 칩</b></td><td>앱 처음 켤 때 한 번, 이후 홈 맨 위 칩</td><td>0번 (칩은 1번에 변경)</td><td>① 언어를 못 찾음</td></tr>
+      <tr><th>B</th><td><b>전 화면 영어 표시</b></td><td>모든 화면의 문구(날씨 배너, 버튼, 안내문)</td><td>—</td><td>② 한국어 문구를 못 읽음</td></tr>
+      <tr><th>C</th><td><b>영어 이름 + 한글 이름 병기</b></td><td>코스 바꾸기 후보 카드, 장소 카드</td><td>0번 (보이기만 함)</td><td>③ 후보가 어떤 곳인지 모름</td></tr>
+      <tr><th>D</th><td><b>대중교통으로 가기</b> (버스 번호·영어 정류장명·다음 버스·환승, 택시 선택)</td><td>홈의 일정 요약, 일정 탭 · 하루 동선. 내 상황이 '대중교통'이면 홈에서 바로 표시</td><td>홈 0~1번, 상세 1번</td><td>④ "차로 18분"이 버스에는 맞지 않음</td></tr>
+      <tr><th>E</th><td><b>이동 수단별 정보 칩</b> (렌터카면 주차, 대중교통이면 정류장·택시)</td><td>장소 카드</td><td>장소 카드 1번 안에 표시</td><td>⑤ 필요 없는 주차 칩만 있음</td></tr>
+      <tr><th>F</th><td><b>한국어 주소 보여 주기 + 메뉴 번역</b></td><td>장소 카드 안의 버튼 두 개</td><td>2번 (장소 카드 1번 → 버튼 2번)</td><td>⑥ 택시·식당에서 말이 안 통함</td></tr>
+    </tbody>
+  </table>
+  <section class="why">
+    <h2>구조에 어떻게 반영하나</h2>
+    <p>탭은 늘리지 않습니다. A는 홈 맨 위, C·E·F는 장소 카드 안, D는 일정 요약과 일정 탭 안에 들어가서 모두 <b>홈에서 2번 안</b>에 닿습니다. 앞에서 정한 구조(홈 허브 + 장소 카드 하나)를 그대로 쓰고 안에 메뉴만 더하는 방식입니다.</p>
+    <p>기능 목록에서 번역(8번)과 쉬운 대중교통 안내(10번)는 '나중에'였지만, <b>해외 여행자를 대상으로 삼는다면 A·B(언어 선택, 영어 표시)가 가장 먼저 필요</b>하고 그다음이 D·F입니다. 영어 표시가 없으면 나머지 기능이 있어도 쓸 수 없기 때문입니다. 근거: 해외 그룹 6명 중 번역 100%, 이동 시간·교통 안내 83%, 가장 큰 불편이 이동 50%(가상 응답 기준, 인원이 적어 흔들릴 수 있음).</p>
+  </section>
+
+  <details class="old">
+    <summary>이전 비교 보기 (A안 · B안 · 장단점)</summary>
+  <h2 class="ttl"><span class="tag">A안</span> 탭으로 나눈 화면 지도 <small>(나무 모양)</small></h2>
+  <div class="scroll">
+    <svg id="fig" viewBox="0 0 1160 640" role="img" aria-label="A안 메뉴 구조도"></svg>
+  </div>
+  <section class="why">
+    <h2>왜 이렇게 구성했나</h2>
+    <p>서연은 차 안에서 한 손으로 "지금 어디 가지?"를 정합니다. 그래서 하단 탭은 <b>홈·일정·지도</b> 세 개로 줄이고, 꼭 필요한 네 기능을 이 세 탭에 나눠 넣었습니다.</p>
+    <p>어느 탭에서 시작하든 장소를 누르면 <b>같은 장소 카드</b>(대기·주차·이동 시간·날씨)로 모이게 해서, 도착 직전에 필요한 정보를 한 화면에서 봅니다.</p>
+    <p>'있으면 좋음' 기능(점선)은 메뉴를 늘리지 않고 기존 화면 안의 한 줄·한 레이어·설정으로만 붙였습니다.</p>
+  </section>
+
+  <h2 class="ttl"><span class="tag b">B안</span> 하루 흐름을 따라가는 한 화면 <small>(단계 흐름도 모양)</small></h2>
+  <div class="scroll">
+    <svg id="fig2" viewBox="0 0 1160 520" role="img" aria-label="B안 메뉴 구조도"></svg>
+  </div>
+  <section class="why b">
+    <h2>왜 이렇게 구성했나</h2>
+    <p>탭 없이 <b>'지금' 화면 하나</b>만 둡니다. 시간과 위치를 보고 지금 단계(아침 → 출발 → 도착 직전 → 도착 후)에 맞는 카드를 맨 위에 올려 줍니다.</p>
+    <p>"골라 주는 앱"이라는 약속을 메뉴 구조로 그대로 옮긴 안입니다. 사용자는 메뉴를 고르지 않고, 앱이 지금 필요한 기능을 먼저 보여 줍니다.</p>
+  </section>
+
+  <h2 class="ttl">두 안 비교</h2>
+  <table class="cmp">
+    <thead><tr><th></th><th><span class="tag">A안</span> 탭 + 장소 카드</th><th><span class="tag b">B안</span> 하루 흐름 한 화면</th></tr></thead>
+    <tbody>
+      <tr><th>장점</th>
+        <td><ul>
+          <li>앱 메뉴가 익숙해서 설명 없이 쓸 수 있다.</li>
+          <li>원하는 기능으로 바로 갈 수 있다. (예: 아침에 주차장만 보기)</li>
+          <li>기능을 추가해도 구조가 흔들리지 않는다.</li>
+          <li>개발이 단순하다. 데이터가 일부 없어도 화면은 만들어진다.</li>
+        </ul></td>
+        <td><ul>
+          <li>메뉴 이동이 없어 차 안에서 한 손으로 쓰기 쉽다.</li>
+          <li>"지금 할 일만 보여 주는" 앱의 약속과 구조가 일치한다.</li>
+          <li>서연의 하루(일정 → 이동 → 도착 직전)를 그대로 따라간다.</li>
+          <li>처음 쓰는 사람도 "무엇을 눌러야 하지?"가 없다.</li>
+        </ul></td></tr>
+      <tr><th>단점</th>
+        <td><ul>
+          <li>어느 탭을 볼지는 사용자가 정해야 해서 "골라 주기"가 약해진다.</li>
+          <li>같은 정보가 홈·일정·지도에 흩어져 보인다.</li>
+          <li>이동 중에 탭을 오가야 한다.</li>
+        </ul></td>
+        <td><ul>
+          <li>앱이 지금 단계를 틀리게 판단하면 엉뚱한 카드가 올라온다.</li>
+          <li>다른 단계의 기능을 찾으려면 "하루 전체"를 열어야 한다.</li>
+          <li>위치·시간·실시간 혼잡 데이터에 크게 의존한다. 데이터가 없으면 화면이 비어 보인다.</li>
+          <li>설계와 개발이 어렵고, 단계 판단을 시험하기 어렵다.</li>
+        </ul></td></tr>
+      <tr><th>잘 맞는 경우</th>
+        <td>데이터 확보가 불확실한 초기 버전, 사용자가 직접 찾아보는 성향이 강할 때</td>
+        <td>실시간 데이터가 충분히 확보된 뒤, 여행 중 사용이 대부분일 때</td></tr>
+    </tbody>
+  </table>
+
+  <section class="why rec">
+    <h2>추천</h2>
+    <p><b>A안으로 시작하고, 홈 맨 위에 B안의 "지금 할 일" 카드 한 장을 넣는 방식</b>을 추천합니다. A안의 단순함과 B안의 "골라 주기"를 둘 다 얻고, 단계 판단이 틀려도 탭으로 바로 빠져나올 수 있습니다. 기획서 7장의 위험(실시간 데이터 확보)도 A안이 더 안전합니다.</p>
+  </section>
+  </details>
+  <p class="note">기능 근거는 <a href="docs/기능목록.md">docs/기능목록.md</a>, 숫자·예시 값은 AI가 만든 가상 응답 50건과 화면 예시입니다.</p>
+</main>
+
+<script>
+const NS='http://www.w3.org/2000/svg', svg=document.getElementById('fig');
+const COL={wait:'#e8742a',weather:'#2a8bd6',route:'#2f9e6b',park:'#8a5cc7'};
+const NAME={wait:'대기·혼잡',weather:'날씨 코스',route:'동선·이동',park:'주차'};
+function el(n,a,p=svg){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+function txt(x,y,s,o={}){const t=el('text',{x,y,'font-size':o.size||14,'font-weight':o.bold?700:400,fill:o.fill||'#1f2a30','text-anchor':o.anchor||'start'});t.textContent=s;return t}
+function line(x1,y1,x2,y2,dash,color){el('line',{x1,y1,x2,y2,stroke:color||'#9fb0b7','stroke-width':2,'stroke-dasharray':dash?'6 5':'0'})}
+
+// 연결선 (먼저 그려서 뒤로 보냄)
+const tabs=[{x:70,t:'홈',s:'오늘 뭐 하지?'},{x:370,t:'일정',s:'하루 동선'},{x:670,t:'지도',s:'지금 어디가 한산해?'}];
+const prof={x:950};
+const W=240, TY=120, CY=[205,283,361], CH=62;
+line(580,76,580,98); line(190,98,790,98);
+tabs.forEach(t=>line(t.x+W/2,98,t.x+W/2,TY));
+line(790,98,1040,98,true,'#aab6bb'); line(1040,98,1040,TY,true,'#aab6bb');
+
+// 루트
+el('rect',{x:430,y:20,width:300,height:56,rx:12,fill:'#0f5c66'});
+txt(580,43,'제주 길잡이',{size:18,bold:true,fill:'#fff',anchor:'middle'});
+txt(580,62,'하단 탭 3개 · 차 안에서 한 손으로',{size:12,fill:'#d4ecef',anchor:'middle'});
+
+function tab(x,w,t,s,dash){
+  el('rect',{x,y:TY,width:w,height:50,rx:10,fill:dash?'#fff':'#e3f1f2',stroke:dash?'#8c9aa1':'#0f5c66','stroke-width':2,'stroke-dasharray':dash?'6 5':'0'});
+  txt(x+w/2,TY+22,t,{size:16,bold:true,anchor:'middle',fill:dash?'#5b6b73':'#0f5c66'});
+  txt(x+w/2,TY+40,s,{size:12,fill:'#5b6b73',anchor:'middle'});
+}
+function card(x,y,w,title,sub,feat,dash){
+  const c=feat?COL[feat]:'#8c9aa1';
+  el('rect',{x,y,width:w,height:CH,rx:8,fill:dash?'#fbfcfc':'#fff',stroke:dash?'#8c9aa1':c,'stroke-width':2,'stroke-dasharray':dash?'6 5':'0'});
+  if(!dash) el('rect',{x,y,width:7,height:CH,rx:3,fill:c});
+  txt(x+(dash?14:18),y+24,title,{size:14,bold:true,fill:dash?'#5b6b73':'#1f2a30'});
+  txt(x+(dash?14:18),y+44,sub,{size:12,fill:'#5b6b73'});
+  if(feat&&!dash){const tw=NAME[feat].length*11+14;el('rect',{x:x+w-tw-8,y:y-9,width:tw,height:17,rx:8.5,fill:c});txt(x+w-tw/2-8,y+3,NAME[feat],{size:10.5,bold:true,fill:'#fff',anchor:'middle'})}
+  if(dash){el('rect',{x:x+w-70,y:y-9,width:62,height:17,rx:8.5,fill:'#fff',stroke:'#8c9aa1','stroke-dasharray':'4 3'});txt(x+w-39,y+3,'있으면 좋음',{size:10.5,fill:'#5b6b73',anchor:'middle'})}
+}
+function spine(x,ys,dash){const x0=x+12;line(x0,TY+50,x0,ys[ys.length-1]+CH/2,dash,dash?'#aab6bb':null);ys.forEach(y=>line(x0,y+CH/2,x+24,y+CH/2,dash,dash?'#aab6bb':null))}
+
+const kids={
+ 0:[['오늘 가기 좋은 3곳','날씨·혼잡을 보고 3곳만 추천',null,true],
+    ['날씨 배너','오늘 날씨 + "코스 바꿀까요?" 제안','weather'],
+    ['지금 가기 좋은 곳','대기·혼잡이 낮은 곳부터','wait']],
+ 1:[['하루 동선','숙소 기준 권역별 방문 순서','route'],
+    ['장소 간 이동 시간','차로 몇 분 · 몇 시 도착','route'],
+    ['비 오는 날 대체 코스','예보가 바뀌면 실내 코스로 전환','weather']],
+ 2:[['혼잡도 색 핀','초록 한산 · 빨강 혼잡','wait'],
+    ['주차장 레이어','위치와 만차 여부','park'],
+    ['화장실·편의시설 레이어','지도 위에 켜고 끄기',null,true]]
+};
+tabs.forEach((t,i)=>{
+  tab(t.x,W,t.t,t.s,false);
+  spine(t.x,CY,false);
+  kids[i].forEach((k,j)=>card(t.x+24,CY[j],W-24,k[0],k[1],k[2],k[3]));
+});
+// 내 상황 (점선)
+tab(prof.x,190,'내 상황 (설정)','처음 한 번 · 언제든 변경',true);
+spine(prof.x,[CY[0]],true);
+card(prof.x+24,CY[0],166,'동행·이동·언어','고르면 맞춤 화면',null,true);
+
+// 장소 카드로 모이는 선
+tabs.forEach(t=>{const cx=t.x+W/2;line(cx,CY[2]+CH+10,cx,478)});
+txt(580,462,'장소를 누르면 (어느 탭에서든)',{size:12,fill:'#5b6b73',anchor:'middle'}).setAttribute('style','paint-order:stroke;stroke:#fff;stroke-width:6');
+el('rect',{x:70,y:478,width:840,height:128,rx:12,fill:'#fff',stroke:'#0f5c66','stroke-width':2.5});
+txt(90,504,'장소 카드 — 도착 직전에 필요한 정보를 한 화면에',{size:16,bold:true,fill:'#0f5c66'});
+const chips=[['wait','지금 대기','약 12분 · 보통'],['park','주차','여유 · 3분 거리'],['route','이동 시간','차로 18분'],['weather','날씨','3시부터 비']];
+chips.forEach((c,i)=>{
+  const x=90+i*204,y=520;
+  el('rect',{x,y,width:192,height:68,rx:8,fill:'#fff',stroke:COL[c[0]],'stroke-width':2});
+  el('rect',{x,y,width:192,height:22,rx:8,fill:COL[c[0]]});
+  el('rect',{x,y:y+12,width:192,height:10,fill:COL[c[0]]});
+  txt(x+10,y+16,c[1],{size:12,bold:true,fill:'#fff'});
+  txt(x+10,y+48,c[2],{size:15,bold:true});
+});
+// 다음 단계 화살표 표시 (카드 → 길 안내)
+txt(920,512,'→ 길 안내 시작',{size:13,fill:'#5b6b73'});
+txt(920,534,'(지도 앱 연결)',{size:11,fill:'#7b8a91'});
+</script>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg', svg=document.getElementById('fig2');
+const COL={wait:'#e8742a',weather:'#2a8bd6',route:'#2f9e6b',park:'#8a5cc7'};
+const NAME={wait:'대기·혼잡',weather:'날씨 코스',route:'동선·이동',park:'주차'};
+function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+function txt(x,y,s,o={}){const t=el('text',{x,y,'font-size':o.size||14,'font-weight':o.bold?700:400,fill:o.fill||'#1f2a30','text-anchor':o.anchor||'start'});t.textContent=s;return t}
+function line(x1,y1,x2,y2,dash){el('line',{x1,y1,x2,y2,stroke:'#9fb0b7','stroke-width':2,'stroke-dasharray':dash?'6 5':'0'})}
+const CH=62, W=255, X=[40,315,590,865];
+// 상단 안내
+el('rect',{x:40,y:10,width:1080,height:44,rx:10,fill:'#e3f1f2',stroke:'#0f5c66','stroke-width':2});
+txt(580,30,"화면은 '지금' 하나 — 시간·위치에 맞는 단계의 카드가 맨 위에 올라옵니다",{size:15,bold:true,fill:'#0f5c66',anchor:'middle'});
+txt(580,47,"다른 단계는 아래로 밀어 '하루 전체'에서 볼 수 있어요",{size:12,fill:'#5b6b73',anchor:'middle'});
+// 처음 한 번 (점선)
+el('rect',{x:40,y:68,width:W,height:34,rx:17,fill:'#fff',stroke:'#8c9aa1','stroke-width':2,'stroke-dasharray':'6 5'});
+txt(40+W/2,89,'처음 한 번 · 내 상황 고르기 (동행·이동·언어)',{size:12,fill:'#5b6b73',anchor:'middle'});
+el('rect',{x:40+W-70,y:59,width:62,height:17,rx:8.5,fill:'#fff',stroke:'#8c9aa1','stroke-dasharray':'4 3'});
+txt(40+W-39,71,'있으면 좋음',{size:10.5,fill:'#5b6b73',anchor:'middle'});
+// 단계 화살표(셰브런)
+const stages=[['1  아침','숙소에서'],['2  출발','이동 전'],['3  도착 직전','이동 중 · 주차장 앞'],['4  도착 후','식사·관람 뒤']];
+stages.forEach((st,i)=>{
+  const x=X[i], y=118, h=56, n=14;
+  const pts=[[x,y],[x+W-n,y],[x+W,y+h/2],[x+W-n,y+h],[x,y+h]];
+  if(i>0) pts.push([x+n,y+h/2]);
+  el('polygon',{points:pts.map(p=>p.join(',')).join(' '),fill:['#0f5c66','#1b7480','#2a8a97','#3a9ba8'][i]});
+  txt(x+(i>0?n+10:16),y+24,st[0],{size:16,bold:true,fill:'#fff'});
+  txt(x+(i>0?n+10:16),y+43,st[1],{size:12,fill:'#d4ecef'});
+});
+function card(x,y,w,title,sub,feat,dash){
+  const c=feat?COL[feat]:'#8c9aa1';
+  el('rect',{x,y,width:w,height:CH,rx:8,fill:dash?'#fbfcfc':'#fff',stroke:dash?'#8c9aa1':c,'stroke-width':2,'stroke-dasharray':dash?'6 5':'0'});
+  if(!dash) el('rect',{x,y,width:7,height:CH,rx:3,fill:c});
+  txt(x+(dash?14:18),y+26,title,{size:14,bold:true,fill:dash?'#5b6b73':'#1f2a30'});
+  txt(x+(dash?14:18),y+46,sub,{size:12,fill:'#5b6b73'});
+  if(feat&&!dash){const tw=NAME[feat].length*11+14;el('rect',{x:x+w-tw-8,y:y-9,width:tw,height:17,rx:8.5,fill:c});txt(x+w-tw/2-8,y+3,NAME[feat],{size:10.5,bold:true,fill:'#fff',anchor:'middle'})}
+  if(dash){el('rect',{x:x+w-70,y:y-9,width:62,height:17,rx:8.5,fill:'#fff',stroke:'#8c9aa1','stroke-dasharray':'4 3'});txt(x+w-39,y+3,'있으면 좋음',{size:10.5,fill:'#5b6b73',anchor:'middle'})}
+}
+const kids=[
+ [['오늘 가기 좋은 3곳','날씨·혼잡 보고 3곳만',null,true],['오늘 날씨 + 코스','"비 예보 · 실내 코스로 바꿀까요?"','weather']],
+ [['하루 동선','숙소 기준 권역별 순서','route'],['이동 시간 · 출발 시각','"지금 나가면 18분 뒤 도착"','route']],
+ [['대기·혼잡 지금','"약 12분 · 보통" 갈까요?','wait'],['주차장','가장 가까운 곳 · 여유 여부','park'],['근처 화장실·편의시설','필요할 때만 펼쳐 보기',null,true]],
+ [['다음 장소 다시 제안','날씨·혼잡이 바뀌었으면 코스 수정','weather']]
+];
+const Y0=198, GAP=76;
+kids.forEach((arr,i)=>arr.forEach((k,j)=>card(X[i]+8,Y0+j*GAP,W-16,k[0],k[1],k[2],k[3])));
+// 단계 위 연결 (점선: 프로필 → 1단계)
+line(40+W/2,102,40+W/2,118,true);
+// 되돌아가는 화살표
+const x4=X[3]+W/2, x2=X[1]+W/2, yb=440;
+el('path',{d:`M${x4},${Y0+CH+6} V${yb} H${x2} V${Y0+GAP+CH+10}`,fill:'none',stroke:'#3a9ba8','stroke-width':2.5});
+el('polygon',{points:`${x2-7},${Y0+GAP+CH+18} ${x2+7},${Y0+GAP+CH+18} ${x2},${Y0+GAP+CH+6}`,fill:'#3a9ba8'});
+el('rect',{x:x2+60,y:yb-14,width:x4-x2-120,height:28,rx:14,fill:'#fff',stroke:'#3a9ba8','stroke-width':1.5});
+txt((x2+x4)/2,yb+5,'다음 장소로 이동 — 2단계부터 반복',{size:13,bold:true,fill:'#2a7f8b',anchor:'middle'});
+txt(580,500,'※ 카드 속 문구·숫자는 화면 예시입니다',{size:11,fill:'#7b8a91',anchor:'middle'});
+})();
+</script>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg', svg=document.getElementById('fig3');
+const COL={wait:'#e8742a',weather:'#2a8bd6',route:'#2f9e6b',park:'#8a5cc7'};
+const NAME={wait:'대기·혼잡',weather:'날씨 코스',route:'동선·이동',park:'주차'};
+function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+function txt(x,y,s,o={}){const t=el('text',{x,y,'font-size':o.size||14,'font-weight':o.bold?700:400,fill:o.fill||'#1f2a30','text-anchor':o.anchor||'start'});t.textContent=s;return t}
+function line(x1,y1,x2,y2,c){el('line',{x1,y1,x2,y2,stroke:c||'#9fb0b7','stroke-width':2})}
+// 밴드
+const bands=[[10,'홈 화면','0번 · 바로 보임','#eaf5f6'],[250,'1번 누르면','','#f3f8f4'],[400,'2번 누르면','','#faf6ef']];
+const BY=[[8,222],[240,150],[400,150]];
+BY.forEach((b,i)=>{el('rect',{x:8,y:b[0],width:1144,height:b[1],rx:10,fill:['#eaf5f6','#f2f8f3','#faf6ee'][i]})});
+txt(20,36,'홈 화면',{size:15,bold:true,fill:'#0f5c66'});txt(20,54,'0번 · 바로 보임',{size:11.5,fill:'#5b6b73'});
+txt(20,276,'1번 누르면',{size:15,bold:true,fill:'#2f7d52'});
+txt(20,436,'2번 누르면',{size:15,bold:true,fill:'#a56a1c'});
+const X0=150,STEP=250,CW=235;
+function card(x,y,w,h,title,sub,feat,dash,tag){
+  const c=feat?COL[feat]:'#8c9aa1';
+  el('rect',{x,y,width:w,height:h,rx:8,fill:dash?'#fbfcfc':'#fff',stroke:dash?'#8c9aa1':(feat?c:'#5b6b73'),'stroke-width':2,'stroke-dasharray':dash?'6 5':'0'});
+  if(!dash&&feat) el('rect',{x,y,width:7,height:h,rx:3,fill:c});
+  const tx=x+(dash?14:18);
+  txt(tx,y+25,title,{size:14.5,bold:true,fill:dash?'#5b6b73':'#1f2a30'});
+  (Array.isArray(sub)?sub:[sub]).forEach((t,i)=>txt(tx,y+45+i*17,t,{size:12,fill:'#5b6b73'}));
+  if(feat&&!dash){const tw=NAME[feat].length*11+14;el('rect',{x:x+w-tw-8,y:y-9,width:tw,height:17,rx:8.5,fill:c});txt(x+w-tw/2-8,y+3,NAME[feat],{size:10.5,bold:true,fill:'#fff',anchor:'middle'})}
+  if(dash){el('rect',{x:x+w-70,y:y-9,width:62,height:17,rx:8.5,fill:'#fff',stroke:'#8c9aa1','stroke-dasharray':'4 3'});txt(x+w-39,y+3,'있으면 좋음',{size:10.5,fill:'#5b6b73',anchor:'middle'})}
+}
+function arrow(x,y1,y2,n){
+  line(x,y1,x,y2-6,'#5b6b73');
+  el('polygon',{points:`${x-6},${y2-8} ${x+6},${y2-8} ${x},${y2}`,fill:'#5b6b73'});
+  const my=(y1+y2)/2;el('circle',{cx:x+16,cy:my,r:11,fill:'#fff',stroke:'#5b6b73','stroke-width':1.5});txt(x+16,my+4,n,{size:11,bold:true,anchor:'middle'});
+}
+// 홈: 위 점선 줄
+el('rect',{x:X0,y:22,width:560,height:36,rx:18,fill:'#fff',stroke:'#8c9aa1','stroke-width':2,'stroke-dasharray':'6 5'});
+txt(X0+280,45,'맨 위 · 오늘 가기 좋은 3곳 (날씨·혼잡 보고 추천)',{size:13,fill:'#5b6b73',anchor:'middle'});
+el('rect',{x:X0+560-70,y:13,width:62,height:17,rx:8.5,fill:'#fff',stroke:'#8c9aa1','stroke-dasharray':'4 3'});txt(X0+560-39,25,'있으면 좋음',{size:10.5,fill:'#5b6b73',anchor:'middle'});
+el('rect',{x:X0+590,y:22,width:380,height:36,rx:18,fill:'#fff',stroke:'#8c9aa1','stroke-width':2,'stroke-dasharray':'6 5'});
+txt(X0+780,45,'내 상황 (동행·이동·언어) — 설정에서 한 번',{size:13,fill:'#5b6b73',anchor:'middle'});
+el('rect',{x:X0+970-70,y:13,width:62,height:17,rx:8.5,fill:'#fff',stroke:'#8c9aa1','stroke-dasharray':'4 3'});txt(X0+970-39,25,'있으면 좋음',{size:10.5,fill:'#5b6b73',anchor:'middle'});
+// 홈 모듈 4개
+const HY=88,HH=84;
+const home=[
+ ['날씨 배너',['오늘 흐림 · 3시부터 비','"코스 바꿀까요?"'],'weather'],
+ ['지금 가기 좋은 곳',['A식당 대기 12분 · B카페 한산','대기 짧은 순'],'wait'],
+ ['오늘 일정 요약',['다음: 성산일출봉','차로 18분 · 2시 도착'],'route'],
+ ['가까운 주차장',['P 여유 · 3분 거리','만차 여부 표시'],'park']
+];
+home.forEach((h,i)=>card(X0+i*STEP,HY,CW,HH,h[0],h[1],h[2]));
+// 1번
+const Y1=282,H1=84;
+const d1=[
+ ['코스 바꾸기',['실내 코스 3곳 중 선택','일정 탭에 바로 반영'],'weather',0],
+ ['장소 카드',['대기·주차·이동·날씨','한 화면 (어디서 눌러도 같음)'],'wait',1],
+ ['일정 탭 · 하루 동선',['숙소 기준 권역별 순서','장소 간 이동 시간·출발 시각'],'route',2],
+ ['지도 탭 · 주차장',['위치와 만차 여부','혼잡도 색 핀과 함께'],'park',3]
+];
+d1.forEach(d=>{card(X0+d[3]*STEP,Y1,CW,H1,d[0],d[1],d[2]);arrow(X0+d[3]*STEP+CW/2-20,HY+HH,Y1,'1')});
+// 2번
+const Y2=438,H2=84;
+const e=[
+ ['일정에 반영',['바뀐 코스로 동선 갱신','하루 동선이 새 코스로 바뀜'],'weather',0,false],
+ ['길 안내 시작',['지도 앱으로 연결',''],null,1,false],
+ ['장소 카드',['동선의 장소를 누르면','같은 카드가 열림'],'wait',2,false],
+ ['화장실·편의시설 레이어',['지도 위에 켜고 끄기',''],null,3,true]
+];
+e.forEach(d=>{card(X0+d[3]*STEP,Y2,CW,H2,d[0],d[1],d[2],d[4]);
+  if(d[4]){ /* dashed arrow */ el('line',{x1:X0+d[3]*STEP+CW/2-20,y1:Y1+H1,x2:X0+d[3]*STEP+CW/2-20,y2:Y2,stroke:'#aab6bb','stroke-width':2,'stroke-dasharray':'6 5'}); } else arrow(X0+d[3]*STEP+CW/2-20,Y1+H1,Y2,'2');});
+// 하단 탭 바
+el('rect',{x:150,y:556,width:970,height:44,rx:22,fill:'#0f5c66'});
+txt(635,583,'하단 탭 — 홈 · 일정 · 지도  (언제든 이동 가능, 홈으로 돌아오면 다시 한눈에)',{size:14,bold:true,fill:'#fff',anchor:'middle'});
+txt(20,583,'공통',{size:15,bold:true,fill:'#0f5c66'});
+})();
+</script>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg', svg=document.getElementById('fig4');
+const RED='#d62d2d', TEAL='#0f5c66', GOLD='#c98a12';
+function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+function txt(x,y,s,o={}){const t=el('text',{x,y,'font-size':o.size||14,'font-weight':o.bold?700:400,fill:o.fill||'#1f2a30','text-anchor':o.anchor||'start'});t.textContent=s;return t}
+function path(d,o={}){return el('path',{d,fill:'none',stroke:o.c||'#5b6b73','stroke-width':o.w||2,'stroke-dasharray':o.dash||'0'})}
+function head(x,y,dir){const P={r:`${x-9},${y-6} ${x-9},${y+6} ${x},${y}`,l:`${x+9},${y-6} ${x+9},${y+6} ${x},${y}`,d:`${x-6},${y-9} ${x+6},${y-9} ${x},${y}`};el('polygon',{points:P[dir],fill:'#5b6b73'})}
+function arrowD(x,y1,y2){path(`M${x},${y1} V${y2-1}`);el('polygon',{points:`${x-6},${y2-9} ${x+6},${y2-9} ${x},${y2}`,fill:'#5b6b73'})}
+function badge(x,y,n){el('circle',{cx:x,cy:y,r:13,fill:RED});txt(x,y+5,n,{size:14,bold:true,fill:'#fff',anchor:'middle'})}
+function screen(cx,y,w,h,t1,t2,red,stripe){
+  const x=cx-w/2;
+  el('rect',{x,y,width:w,height:h,rx:10,fill:red?'#fff5f5':'#fff',stroke:red?RED:TEAL,'stroke-width':red?3:2});
+  if(stripe) el('rect',{x,y,width:7,height:h,rx:3,fill:stripe});
+  txt(cx+3,y+(t2?24:h/2+5),t1,{size:14.5,bold:true,anchor:'middle'});
+  if(t2) txt(cx+3,y+44,t2,{size:12,fill:'#5b6b73',anchor:'middle'});
+}
+function diamond(cx,cy,hw,hh,t1,t2,red){
+  el('polygon',{points:`${cx},${cy-hh} ${cx+hw},${cy} ${cx},${cy+hh} ${cx-hw},${cy}`,fill:red?'#fff5f5':'#fff8e6',stroke:red?RED:GOLD,'stroke-width':red?3:2});
+  txt(cx,cy-(t2?3:-5),t1,{size:13.5,bold:true,anchor:'middle'});
+  if(t2) txt(cx,cy+16,t2,{size:11.5,fill:'#5b6b73',anchor:'middle'});
+}
+function pill(cx,y,w,h,t1,fill,stroke,tc){el('rect',{x:cx-w/2,y,width:w,height:h,rx:h/2,fill,stroke,'stroke-width':2});txt(cx,y+h/2+5,t1,{size:14,bold:true,anchor:'middle',fill:tc||'#1f2a30'})}
+function label(x,y,t,red){const w=t.length*12+12;el('rect',{x:x-w/2,y:y-11,width:w,height:20,rx:10,fill:'#fff',stroke:red?RED:'#9fb0b7'});txt(x,y+4,t,{size:12,bold:true,anchor:'middle',fill:red?RED:'#5b6b73'})}
+
+const CX=300, RX=640, W=270;
+// 시작
+pill(CX,16,300,40,'숙소 침대 · 둘째 날 아침, 창밖에 비','#eef2f3','#9fb0b7');
+arrowD(CX,56,92);
+// 홈
+screen(CX,92,W,66,'홈','날씨 배너 "오전 비 · 오후 갬"',true,'#2a8bd6'); badge(CX-W/2,92,'1');
+arrowD(CX,158,196);
+// D1
+diamond(CX,236,140,40,'어제 일정, 코스를 바꿀까?','');
+// 그대로 (오른쪽)
+path(`M${CX+140},236 H${RX-W/2}`);head(RX-W/2,236,'r');label((CX+140+RX-W/2)/2,222,'그대로');
+screen(RX,208,W,58,'일정 탭 · 하루 동선','야외 일정이 그대로 남아 있음',true,'#2f9e6b'); badge(RX-W/2,208,'2');
+// 바꾸기 (아래)
+arrowD(CX,276,324);label(CX+34,302,'바꾸기');
+screen(CX,324,W,58,'코스 바꾸기','오늘 날씨에 맞는 실내 코스',false,'#2a8bd6');
+arrowD(CX,382,420);
+// D2
+diamond(CX,468,150,48,'전부 바꿀까?','비 오는 시간만 바꿀까?',true); badge(CX-150,468,'3');
+arrowD(CX,516,562);label(CX+60,540,'(추천) 비 오는 시간만');
+// 후보
+screen(CX,562,W,66,'실내 후보 3곳 중 선택','선택하면 바로 일정에 반영',true,'#2a8bd6'); badge(CX-W/2,562,'4');
+arrowD(CX,628,666);
+screen(CX,666,W,58,'바뀐 일정 확인','새 동선 · 이동 시간 · 출발 시각',false,'#2f9e6b');
+arrowD(CX,724,756);
+// D4 장소 카드
+diamond(CX,806,150,46,'장소 카드: 대기·주차','괜찮은가?',true); badge(CX-150,806,'5');
+// 아니오 → 후보로 되돌아가기
+path(`M${CX-150},806 H80 V595 H${CX-W/2}`,{c:RED,dash:'6 5'});
+el('polygon',{points:`${CX-W/2-8},589 ${CX-W/2-8},601 ${CX-W/2},595`,fill:RED});
+label(80,700,'아니오',true);txt(80,720,'다른 곳',{size:11,fill:RED,anchor:'middle',bold:true});
+// 예 → 끝
+pill(CX,870,300,28,'오늘 일정 확정 · 출발','#e6f6ee','#2f9e6b','#1d6b47');
+path(`M${CX},852 V870`);
+label(CX+30,861,'예');
+// 그대로 경로 → 끝
+path(`M${RX},266 V884 H${CX+150}`);
+label(RX,420,'비 영향 일정을 놓친 채로 출발',true);
+// 우측 목록
+const LX=800;
+el('rect',{x:LX-16,y:10,width:366,height:872,rx:12,fill:'#fffafa',stroke:'#f0c5c5','stroke-width':1.5});
+txt(LX,40,'헤맬 만한 지점 5곳',{size:17,bold:true,fill:RED});
+const items=[
+ ['홈의 입구가 둘이라 어디부터 누를지 헷갈림',['"코스 바꾸기"(날씨 배너)와','"지금 가기 좋은 곳"이 함께 있음'],['비 예보 날엔 날씨 배너를 맨 위에','크게 올리고, 목록은 실내 위주로 정렬']],
+ ['그대로 두면 비 영향 일정을 놓침',['일정 요약에 야외 일정이 비 때문에','위험하다는 표시가 없음'],['일정 요약에 "비 영향" 표시를 붙임']],
+ ['전부 바꿀지, 비 오는 시간만 바꿀지 모름',['오전 비 · 오후 갬이면 하루를','통째로 바꿀 필요가 없음'],['기본값을 "비 오는 시간만 교체"로','정해 선택 단계를 건너뛰게 함']],
+ ['후보 3곳을 고를 기준이 없음',['이름과 사진만 있으면 거리·대기를','알 수 없어 다시 지도를 열게 됨'],['후보 카드에 이동 시간·대기 칩을','함께 보여 줌']],
+ ['새 장소의 대기·주차 값을 믿어도 되는지 모름',['홈의 주차 한 줄이 이전 목적지','기준이거나 갱신 시각이 없으면 의심함'],['반영 후 홈 값을 새 장소 기준으로','바꾸고 갱신 시각을 함께 표시']]
+];
+let y=70;
+items.forEach((it,i)=>{
+  el('circle',{cx:LX+12,cy:y+12,r:13,fill:RED});txt(LX+12,y+17,String(i+1),{size:14,bold:true,fill:'#fff',anchor:'middle'});
+  txt(LX+34,y+17,it[0],{size:13.5,bold:true,fill:'#8f1d1d'});
+  it[1].forEach((l,k)=>txt(LX+34,y+40+k*17,l,{size:12,fill:'#5b6b73'}));
+  txt(LX+34,y+40+it[1].length*17+4,'→ 보완',{size:12,bold:true,fill:'#2f7d52'});
+  it[2].forEach((l,k)=>txt(LX+34+50,y+40+it[1].length*17+4+k*17,l,{size:12,fill:'#2f7d52'}));
+  y+=160;
+});
+})();
+</script>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg', svg=document.getElementById('fig5');
+const RED='#d62d2d', TEAL='#0f5c66', PUR='#5b4fcf';
+function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+function txt(x,y,s,o={}){const t=el('text',{x,y,'font-size':o.size||14,'font-weight':o.bold?700:400,fill:o.fill||'#1f2a30','text-anchor':o.anchor||'start'});t.textContent=s;return t}
+function path(d,o={}){return el('path',{d,fill:'none',stroke:o.c||'#5b6b73','stroke-width':o.w||2,'stroke-dasharray':o.dash||'0'})}
+function arrowD(x,y1,y2){path(`M${x},${y1} V${y2-1}`);el('polygon',{points:`${x-6},${y2-9} ${x+6},${y2-9} ${x},${y2}`,fill:'#5b6b73'})}
+function badge(x,y,n,c){el('circle',{cx:x,cy:y,r:13,fill:c||RED});txt(x,y+5,n,{size:14,bold:true,fill:'#fff',anchor:'middle'})}
+function node(cx,y,w,h,t1,t2,kind){
+  const x=cx-w/2, red=kind==='red', add=kind==='add';
+  el('rect',{x,y,width:w,height:h,rx:10,fill:red?'#fff5f5':add?'#efeefc':'#fff',stroke:red?RED:add?PUR:TEAL,'stroke-width':red?3:2});
+  txt(cx,y+25,t1,{size:add?13:14,bold:true,anchor:'middle',fill:add?'#3b31a8':'#1f2a30'});
+  (Array.isArray(t2)?t2:[t2]).forEach((l,i)=>txt(cx,y+45+i*16,l,{size:11.5,fill:'#5b6b73',anchor:'middle'}));
+}
+const CX=270,W=260,AX=612,AW=290;
+// 시작
+el('rect',{x:CX-170,y:14,width:340,height:40,rx:20,fill:'#eef2f3',stroke:'#9fb0b7','stroke-width':2});
+txt(CX,39,'숙소 · 둘째 날 아침, 비 · 한국어를 못 읽음',{size:13.5,bold:true,anchor:'middle'});
+const rows=[
+ [84,'앱을 열자마자 보이는 화면','한국어 화면 · 언어를 바꾸는 곳이 안 보임','첫 실행 언어 선택 + 홈 상단 언어 칩',['English 등 선택 · 언제든 1번에 변경'],'A'],
+ [192,'홈 · 날씨 배너','"3시부터 비 · 코스 바꿀까요?"가 한국어','전 화면 영어 표시',['날씨·배너·버튼·안내 문구 모두 영어'],'B'],
+ [300,'코스 바꾸기 · 후보 3곳','이름과 설명이 한국어뿐','영어 이름 + 한글 이름 병기',['한 줄 영어 설명 · 한글 이름도 함께']],
+ [408,'바뀐 일정 확인','"차로 18분" — 버스는 몇 번? 어디서 타지?','대중교통으로 가기',['버스 번호·영어 정류장명·다음 버스·환승','택시 선택도 함께']],
+ [516,'장소 카드 (대기·주차)','주차 칩만 있고 정류장·택시 정보가 없음','이동 수단별 정보 칩',['렌터카면 주차, 대중교통이면 정류장·택시']],
+ [624,'택시를 타거나 식당에 들어감','기사·점원에게 한국어로 말해야 함','한국어 주소 보여 주기 + 메뉴 번역',['버튼 한 번에 큰 글씨 한글 주소','메뉴 사진·목록을 영어로']]
+];
+const letters=['A','B','C','D','E','F'];
+rows.forEach((r,i)=>{
+  const y=r[0];
+  if(i===0) arrowD(CX,54,y); else arrowD(CX,rows[i-1][0]+66,y);
+  node(CX,y,W,66,r[1],r[2],'red'); badge(CX-W/2,y,String(i+1));
+  // 연결 + 추가 메뉴
+  path(`M${CX+W/2},${y+33} H${AX-AW/2}`,{c:PUR,dash:'6 5'});
+  el('polygon',{points:`${AX-AW/2-9},${y+27} ${AX-AW/2-9},${y+39} ${AX-AW/2},${y+33}`,fill:PUR});
+  node(AX,y,AW,66,r[3],r[4],'add'); badge(AX+AW/2,y,letters[i],PUR);
+});
+// 끝
+arrowD(CX,624+66,742);
+el('rect',{x:CX-150,y:742,width:300,height:36,rx:18,fill:'#e6f6ee',stroke:'#2f9e6b','stroke-width':2});
+txt(CX,765,'오늘 일정 확정 · 출발 (막힘 없이)',{size:14,bold:true,anchor:'middle',fill:'#1d6b47'});
+txt(AX,764,'※ 보라색 메뉴 6개를 더하면 이 길이 열립니다',{size:12,fill:PUR,anchor:'middle',bold:true});
+// 우측 목록
+const LX=800;
+el('rect',{x:LX-16,y:10,width:366,height:760,rx:12,fill:'#fffafa',stroke:'#f0c5c5','stroke-width':1.5});
+txt(LX,40,'Emma가 막히는 지점 6곳',{size:17,bold:true,fill:RED});
+const items=[
+ ['언어를 바꿀 곳을 못 찾음',['한국어로 시작하면 설정 글자도 못 읽어','언어 메뉴를 찾지 못하고 앱을 닫음']],
+ ['한국어 문구를 못 읽음',['"코스 바꿀까요?"가 무슨 뜻인지 몰라','비 오는 날 코스 변경을 놓침']],
+ ['후보가 어떤 곳인지 모름',['한국어 이름·설명만 있어서','카페인지 박물관인지 알 수 없음']],
+ ['이동 시간이 버스에는 안 맞음',['"차로 18분"은 렌터카 기준','버스 번호·정류장이 한글이라 못 찾음']],
+ ['필요 없는 정보만 있음',['주차 칩은 쓸모없고','정류장·택시 거리는 어디에도 없음']],
+ ['택시·식당에서 말이 안 통함',['기사에게 목적지를 설명하지 못하고','메뉴를 읽지 못해 주문이 막힘']]
+];
+let y=64;
+items.forEach((it,i)=>{
+  badge(LX+12,y+12,String(i+1));
+  txt(LX+34,y+17,it[0],{size:13.5,bold:true,fill:'#8f1d1d'});
+  it[1].forEach((l,k)=>txt(LX+34,y+38+k*16,l,{size:12,fill:'#5b6b73'}));
+  badge(LX+12,y+82,letters[i],PUR);
+  txt(LX+34,y+86,'→ 추가: '+rows[i][3],{size:12,bold:true,fill:'#3b31a8'});
+  y+=116;
+});
+})();
+</script>
+</body>
+</html>
