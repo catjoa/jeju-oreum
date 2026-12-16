@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제주 길잡이 콘셉트 보드</title>
+<style>
+  :root{--teal:#0f5c66;--teal2:#1b7480;--soft:#e3f1f2;--ink:#1f2a30;--sub:#5b6b73;--line:#dbe5e8;--bg:#eef4f5;
+        --wait:#e8742a;--weather:#2a8bd6;--route:#2f9e6b;--park:#8a5cc7;--red:#d62d2d}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Malgun Gothic","Apple SD Gothic Neo","Segoe UI",system-ui,sans-serif;line-height:1.55}
+  .wrap{max-width:1040px;margin:0 auto;padding:16px 14px 50px}
+  .hero{background:linear-gradient(135deg,#0f5c66,#1b7480);color:#fff;border-radius:24px;padding:26px 24px;display:grid;grid-template-columns:1.3fr 1fr;gap:10px;align-items:center;overflow:hidden}
+  @media(max-width:720px){.hero{grid-template-columns:1fr}}
+  .hero .tag{display:inline-block;background:rgba(255,255,255,.16);border-radius:999px;padding:3px 12px;font-size:13px;margin-bottom:10px}
+  .hero h1{margin:0;font-size:30px;line-height:1.25}
+  .hero .en{opacity:.85;margin:2px 0 12px}
+  .hero .slogan{font-size:19px;font-weight:700;margin:12px 0 2px}
+  .hero .slogan2{opacity:.85;font-size:14px}
+  .kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .kw span{background:#fff;color:var(--teal);font-weight:800;border-radius:999px;padding:6px 16px;font-size:15px}
+  .charbox{text-align:center;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.32),rgba(255,255,255,0) 62%)}
+  .charbox svg{width:min(230px,60vw);height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.2))}
+  #char{transform-origin:150px 360px;animation:bob 2.6s ease-in-out infinite}
+  #armR{transform-origin:199px 222px;transform:rotate(-140deg);animation:wave .6s ease-in-out infinite alternate}
+  #armL{transform-origin:101px 222px;transform:rotate(10deg)}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @keyframes wave{from{transform:rotate(-128deg)}to{transform:rotate(-158deg)}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+  h2{font-size:19px;margin:30px 2px 4px;color:var(--teal)}
+  .lead{color:var(--sub);font-size:14px;margin:0 2px 12px}
+  .grid{display:grid;gap:12px}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .sw{border-radius:18px;padding:16px;color:#fff;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+  .sw b{font-size:18px}.sw .hex{font-family:Consolas,monospace;font-size:14px;opacity:.95}
+  .sw small{opacity:.92;font-size:12.5px;line-height:1.4}
+  .minor{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--sub)}
+  .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+  .btn{border:0;border-radius:14px;padding:12px 18px;font:inherit;font-weight:800;font-size:15.5px;cursor:pointer}
+  .btn.pri{background:var(--teal);color:#fff;box-shadow:0 3px 0 #0a434b}
+  .btn.ghost{background:#fff;border:2px solid var(--teal);color:var(--teal)}
+  .btn.white{background:#fff;color:#1c68a8}
+  .btn.warn{background:#fff0f0;color:var(--red);border:2px solid #f3c2c2}
+  .btn.dis{background:#e3ecee;color:#9aa8ae;box-shadow:none;cursor:not-allowed}
+  .btnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .seg{display:inline-flex;background:#e3ecee;border-radius:999px;padding:3px}
+  .seg button{border:0;background:transparent;border-radius:999px;padding:6px 16px;font:inherit;font-weight:800;color:var(--sub);font-size:14px}
+  .seg button.on{background:#fff;color:var(--teal);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+  .chip{display:inline-block;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:800;color:#fff;white-space:nowrap}
+  .c-wait{background:var(--wait)}.c-weather{background:var(--weather)}.c-route{background:var(--route)}.c-park{background:var(--park)}
+  .c-g{background:#2f9e6b}.c-y{background:#d99a1d}.c-r{background:var(--red)}
+  .tag-red{background:#fff0f0;color:var(--red);border:1px solid #f3c2c2;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:800}
+  .tag-new{background:#e6f6ee;color:#1d6b47;border:1px solid #b9e2cd;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:800}
+  .stripe{border-left:7px solid var(--line)}
+  .s-wait{border-left-color:var(--wait)}.s-route{border-left-color:var(--route)}.s-park{border-left-color:var(--park)}.s-weather{border-left-color:var(--weather)}
+  .banner{border-radius:16px;padding:14px 16px;color:#fff;background:linear-gradient(135deg,#2a8bd6,#1c68a8)}
+  .banner b{font-size:17px}
+  .row{display:flex;align-items:center;gap:12px}.grow{flex:1;min-width:0}
+  .sub{color:var(--sub);font-size:13px}
+  .photo{height:74px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:36px;margin-bottom:8px}
+  .time{font-weight:900;font-size:19px;color:var(--teal);min-width:56px}
+  .say{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+  .av{width:46px;height:46px;border-radius:50%;flex:none;background:linear-gradient(160deg,#f6fcfc,#d3ebee);border:1px solid var(--line)}
+  .bub{background:#fff;border:1px solid var(--line);border-radius:6px 16px 16px 16px;padding:9px 13px;box-shadow:0 2px 0 #dbe5e8}
+  .bub b{display:block;font-size:15.5px}.bub small{color:var(--sub);font-size:13px}
+  .ctx{font-size:12px;color:var(--sub);margin:0 0 3px 56px;font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:#f1f7f8;font-size:13px;color:var(--sub)}
+  .no{color:var(--red);font-weight:800}.ok{color:#1d6b47;font-weight:800}
+  .foot{margin-top:28px;color:var(--sub);font-size:12.5px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section class="hero">
+  <div>
+    <span class="tag">콘셉트 보드</span>
+    <h1>골라 주는 나침반 :<br>손 안의 나침반, 제주 길잡이</h1>
+    <div class="en">Jeju Compass — the compass in your hand</div>
+    <div class="slogan">오늘 어디 갈지, 길잡이가 골라 드려요</div>
+    <div class="slogan2">Not sure where to go in Jeju today? We'll pick for you.</div>
+    <div class="kw"><span>친근한</span><span>정확한</span><span>한눈에</span></div>
+  </div>
+  <div class="charbox"><svg id="charSvg" viewBox="0 0 300 400" role="img" aria-label="나침반 머리를 가진 캐릭터 길잡이">
+      <defs>
+        <radialGradient id="gHead" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#63c6d0"/><stop offset=".45" stop-color="#2b8c98"/><stop offset="1" stop-color="#0e5460"/></radialGradient>
+        <radialGradient id="gBody" cx=".34" cy=".25" r=".9"><stop offset="0" stop-color="#63c6d0"/><stop offset=".45" stop-color="#2b8c98"/><stop offset="1" stop-color="#0e5460"/></radialGradient>
+        <linearGradient id="gLimb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#47aebb"/><stop offset=".55" stop-color="#238592"/><stop offset="1" stop-color="#0f5964"/></linearGradient>
+        <radialGradient id="gDial" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#43aab6"/><stop offset="1" stop-color="#1b7480"/></radialGradient>
+        <radialGradient id="gShade" cx=".36" cy=".3" r=".78"><stop offset=".55" stop-color="#00222a" stop-opacity="0"/><stop offset="1" stop-color="#00222a" stop-opacity=".38"/></radialGradient>
+        <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8a55"/><stop offset="1" stop-color="#d6401c"/></linearGradient>
+        <linearGradient id="gCream" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#d9c9a8"/></linearGradient>
+        <radialGradient id="gGloss" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+      </defs>
+      <!-- 바닥 그림자 -->
+      <ellipse id="shadow" cx="150" cy="368" rx="72" ry="10" fill="#0b3c44" opacity=".25" filter="url(#soft)"/>
+      <g id="char" class="p-idle">
+        <!-- 다리 -->
+        <g id="legL"><rect x="118" y="284" width="28" height="64" rx="14" fill="url(#gLimb)"/><ellipse cx="130" cy="350" rx="22" ry="11" fill="url(#gLimb)"/></g>
+        <g id="legR"><rect x="154" y="284" width="28" height="64" rx="14" fill="url(#gLimb)"/><ellipse cx="170" cy="350" rx="22" ry="11" fill="url(#gLimb)"/></g>
+        <!-- 몸통 (머리와 같은 색) -->
+        <ellipse cx="150" cy="238" rx="55" ry="61" fill="url(#gBody)"/>
+        <ellipse cx="150" cy="238" rx="55" ry="61" fill="url(#gShade)"/>
+        <ellipse cx="128" cy="222" rx="14" ry="24" fill="url(#gGloss)" opacity=".55" transform="rotate(14 128 222)"/>
+        <!-- 팔 -->
+        <g id="armL"><rect x="89" y="216" width="24" height="58" rx="12" fill="url(#gLimb)"/><circle cx="101" cy="274" r="14" fill="url(#gLimb)"/></g>
+        <g id="armR"><rect x="187" y="216" width="24" height="58" rx="12" fill="url(#gLimb)"/><circle cx="199" cy="274" r="14" fill="url(#gLimb)"/></g>
+        <!-- 머리 = 나침반 (얼굴 없음) -->
+        <g id="head">
+          <rect x="139" y="22" width="22" height="16" rx="6" fill="url(#gLimb)"/>
+          <circle cx="150" cy="18" r="10" fill="none" stroke="#2b8c98" stroke-width="5"/>
+          <circle cx="150" cy="105" r="75" fill="url(#gHead)"/>
+          <circle cx="150" cy="105" r="66" fill="none" stroke="#0b4650" stroke-opacity=".45" stroke-width="3"/>
+          <circle cx="150" cy="105" r="61" fill="url(#gDial)"/>
+          <g id="ticks"></g>
+          <g id="needle">
+            <polygon points="150,56 160,105 140,105" fill="url(#gRed)"/>
+            <polygon points="140,105 160,105 150,154" fill="url(#gCream)"/>
+            <circle cx="150" cy="105" r="8" fill="url(#gCream)"/><circle cx="150" cy="105" r="3.2" fill="#1b7480"/>
+          </g>
+          <circle cx="150" cy="105" r="75" fill="url(#gShade)"/>
+          <ellipse cx="112" cy="58" rx="36" ry="17" fill="url(#gGloss)" transform="rotate(-32 112 58)"/>
+          <circle cx="96" cy="86" r="5" fill="#fff" opacity=".5"/>
+        </g>
+      </g>
+    </svg></div>
+</section>
+
+<h2>1. 색</h2>
+<p class="lead">바다 청록을 바탕으로, 네 가지 정보를 색으로 구분합니다. 한 색은 한 가지 뜻만 가집니다.</p>
+<div class="grid g4">
+  <div class="sw" style="background:#0f5c66"><div><b>바다 청록</b><br><span class="hex">#0f5c66</span></div><small>앱의 바탕색. 헤더, 주요 버튼, 제목. 길잡이의 몸 색과 같다.</small></div>
+  <div class="sw" style="background:#e8742a"><div><b>감귤 주황</b><br><span class="hex">#e8742a</span></div><small>대기·혼잡. "지금 가면 얼마나 기다리나"를 알려 줄 때만 쓴다.</small></div>
+  <div class="sw" style="background:#2a8bd6"><div><b>하늘 파랑</b><br><span class="hex">#2a8bd6</span></div><small>날씨와 코스 바꾸기. 비 오는 날 배너, 대체 코스.</small></div>
+  <div class="sw" style="background:#2f9e6b"><div><b>숲 초록</b><br><span class="hex">#2f9e6b</span></div><small>동선·이동 시간. 가는 길, 도착 시각, 한산함 표시.</small></div>
+</div>
+<div class="minor"><span><i class="dot" style="background:#8a5cc7"></i>보조 · 주차 보라 #8a5cc7</span><span><i class="dot" style="background:#d62d2d"></i>보조 · 주의 빨강 #d62d2d (비 영향, 헷갈릴 지점)</span><span><i class="dot" style="background:#f7fafa;border:1px solid #bbb"></i>바탕 · 밝은 청록빛 흰색 (어두운 화면은 쓰지 않음)</span></div>
+
+<h2>2. 버튼</h2>
+<p class="lead">크고 둥글게, 한 화면에 가장 중요한 버튼은 하나만 청록으로 채웁니다.</p>
+<div class="grid g2">
+  <div class="card">
+    <div class="btnrow"><button class="btn pri">시작하기</button><button class="btn ghost">길 안내 시작</button><button class="btn warn">원래 일정 그대로 두기</button><button class="btn dis">지도 (준비 중)</button></div>
+    <div class="sub" style="margin-top:8px">주요 · 보조 · 주의 · 비활성</div>
+  </div>
+  <div class="card">
+    <div class="btnrow"><div class="seg"><button class="on">한국어</button><button>EN</button></div><div class="seg"><button>🚗 렌터카</button><button class="on">🚌 대중교통</button><button>🚕 택시</button></div></div>
+    <div class="sub" style="margin-top:8px">언어 전환 · 이동 수단 전환 (눌러도 보던 화면에 머무름)</div>
+    <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px"><span class="chip c-wait">대기 12분 · 보통</span><span class="chip c-g">대기 5분 · 한산</span><span class="chip c-r">대기 25분 · 혼잡</span><span class="chip c-weather">3시부터 비</span><span class="chip c-route">이동 18분</span><span class="chip c-park">P 여유 · 3분</span></div>
+    <div class="sub" style="margin-top:6px">상태 칩 (기능 색 + 숫자 먼저)</div>
+  </div>
+</div>
+
+<h2>3. 카드</h2>
+<p class="lead">왼쪽 색 띠로 무슨 정보인지 알려 주고, 한 카드에는 한 가지 정보만 둡니다.</p>
+<div class="grid g3">
+  <div class="banner"><div class="row"><div style="font-size:38px">☔</div><div class="grow"><b>오전 비 · 오후 갬</b><div style="font-size:13.5px;opacity:.95">비 오는 시간대 일정이 있어요</div></div></div><button class="btn white" style="width:100%;margin-top:10px">코스 바꾸기 →</button></div>
+
+  <div class="card stripe s-wait">
+    <div class="photo" style="background:#d8eef6">🐠</div>
+    <b style="font-size:17px">아쿠아플라넷 제주</b><div class="sub">Aquaplanet Jeju · 비 오는 날 가기 좋은 대형 수족관</div>
+    <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><span class="chip c-y">대기 15분 · 보통</span><span class="chip c-route">이동 10분</span></div>
+    <div class="sub" style="margin-top:6px">갱신 08:02</div>
+  </div>
+
+  <div class="card stripe s-route">
+    <div class="row"><div class="time">10:00</div><div class="grow"><b>아쿠아플라넷 제주</b><div class="sub">다음 · 차로 10분 · 10:10 도착</div></div><span class="tag-new">바뀜</span></div>
+    <div class="row" style="margin-top:12px"><div class="time">14:00</div><div class="grow"><b>섭지코지</b><div class="sub">차로 12분</div></div></div>
+    <div style="margin-top:10px"><span class="tag-red">☔ 비 영향</span> <span class="sub">야외 일정이 비에 영향받을 수 있어요</span></div>
+  </div>
+</div>
+
+<h2>4. 안내 문구</h2>
+<p class="lead">친근하지만 짧고 정확한 현지 친구. 한 문장에 한 가지, 숫자 먼저. 한국어와 영어는 같은 뜻으로 씁니다.</p>
+<div class="grid g2">
+  <div>
+    <div class="ctx">비 예보</div><div class="say"><div class="av"><svg viewBox="55 -8 190 190" width="46" height="46" class="avsvg"></svg></div><div class="bub"><b>오전엔 비가 와요. 실내 코스로 바꿀까요?</b><small>Rain this morning. Switch to an indoor plan?</small></div></div>
+    <div class="ctx">대기</div><div class="say"><div class="av"><svg viewBox="55 -8 190 190" width="46" height="46" class="avsvg"></svg></div><div class="bub"><b>지금 가면 12분 기다려요.</b><small>About a 12-minute wait right now.</small></div></div>
+    <div class="ctx">일정 반영</div><div class="say"><div class="av"><svg viewBox="55 -8 190 190" width="46" height="46" class="avsvg"></svg></div><div class="bub"><b>일정을 바꿨어요.</b><small>Plan updated.</small></div></div>
+    <div class="ctx">데이터 없음</div><div class="say"><div class="av"><svg viewBox="55 -8 190 190" width="46" height="46" class="avsvg"></svg></div><div class="bub"><b>아직 대기 정보가 없어요.</b><small>No wait info yet.</small></div></div>
+  </div>
+  <div>
+    <table>
+      <tr><th>이렇게 말하지 않아요</th><th>이렇게 말해요</th></tr>
+      <tr><td class="no">✕ "지금 아주 한산해요!!"<br><span class="sub">틀릴 수 있는 값을 확정해 말함</span></td><td class="ok">○ "지금 가면 5분 기다려요. (08:05 기준)"</td></tr>
+      <tr><td class="no">✕ "여기 완전 바가지예요~"<br><span class="sub">근거 없는 단정</span></td><td class="ok">○ (가격 평가는 하지 않고 정보만)</td></tr>
+      <tr><td class="no">✕ "빨리 출발하셔야 합니다."<br><span class="sub">재촉하는 말투</span></td><td class="ok">○ "지금 나가면 18분 뒤 도착해요."</td></tr>
+      <tr><td class="no">✕ "오늘 날씨 완전 변덕쟁이~ 하하!"<br><span class="sub">농담·말장난은 급할 때 거슬리고 번역이 안 됨</span></td><td class="ok">○ "오후엔 갤 거예요."</td></tr>
+      <tr><td class="no">✕ 영어를 골랐는데 안내문만 한국어<br><span class="sub">일부 문구가 한국어로 남음</span></td><td class="ok">○ 모든 문구를 같은 언어로</td></tr>
+    </table>
+  </div>
+</div>
+
+<h2>5. 모양과 글자</h2>
+<div class="grid g4">
+  <div class="card"><b>둥근 카드</b><div class="sub">모서리 둥글게, 얕은 선, 왼쪽 색 띠</div></div>
+  <div class="card"><b>숫자 먼저</b><div class="sub">시각·분·거리를 가장 크게</div></div>
+  <div class="card"><b>밝고 높은 대비</b><div class="sub">낮에 차 안에서도 읽히게</div></div>
+  <div class="card"><b>가벼운 그림</b><div class="sub">이모지·사진 수준, 복잡한 일러스트 없음</div></div>
+</div>
+
+<div class="foot">근거: <a href="docs/콘셉트.md">docs/콘셉트.md</a> · 캐릭터: <a href="character.html">character.html</a> · 장소 이름·시간·대기는 모두 예시입니다.</div>
+</div>
+
+<script>
+/* 캐릭터 눈금 그리기 */
+(function(){
+  const g=document.getElementById('ticks'),NS='http://www.w3.org/2000/svg';
+  for(let i=0;i<24;i++){
+    const major=i%6===0,a=i*15*Math.PI/180,r1=major?44:51,r2=57;
+    const l=document.createElementNS(NS,'line');
+    l.setAttribute('x1',150+Math.sin(a)*r1);l.setAttribute('y1',105-Math.cos(a)*r1);
+    l.setAttribute('x2',150+Math.sin(a)*r2);l.setAttribute('y2',105-Math.cos(a)*r2);
+    l.setAttribute('stroke',i===0?'#ff8a55':'#fffaf0');l.setAttribute('stroke-width',major?4:2);l.setAttribute('stroke-linecap','round');
+    l.setAttribute('opacity',major?.95:.6);g.appendChild(l);
+  }
+  /* 말풍선 아바타: 머리만 복제 */
+  const head=document.getElementById('head');
+  document.querySelectorAll('.avsvg').forEach(s=>{
+    const h=head.cloneNode(true);h.removeAttribute('id');h.style.transform='none';
+    h.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));s.appendChild(h);
+  });
+})();
+</script>
+</body>
+</html>

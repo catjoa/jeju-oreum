@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>길잡이 캐릭터 · 제주 길잡이</title>
+<style>
+  :root{--teal:#0f5c66;--ink:#1f2a30;--sub:#5b6b73;--line:#dbe5e8;--bg:#eaf4f5}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Malgun Gothic","Apple SD Gothic Neo","Segoe UI",system-ui,sans-serif;line-height:1.6}
+  header{background:var(--teal);color:#fff;padding:20px 18px}
+  header h1{margin:0 0 4px;font-size:22px}
+  header p{margin:0;font-size:14px;opacity:.92}
+  main{max-width:960px;margin:0 auto;padding:18px 14px 50px}
+  .stage{background:linear-gradient(180deg,#f9fdfd 0%,#dff0f1 100%);border:1px solid var(--line);border-radius:22px;padding:18px 12px 14px;text-align:center;position:relative;overflow:hidden}
+  .bubble{position:relative;display:inline-block;background:#fff;border:2px solid #cfe3e6;border-radius:18px;padding:10px 16px;max-width:92%;min-height:62px;box-shadow:0 3px 0 #cfe3e6;transition:opacity .25s}
+  .bubble::after{content:"";position:absolute;left:50%;bottom:-11px;width:18px;height:18px;background:#fff;border-right:2px solid #cfe3e6;border-bottom:2px solid #cfe3e6;transform:translateX(-50%) rotate(45deg)}
+  .bubble b{display:block;font-size:17px}
+  .bubble small{color:var(--sub);font-size:13px}
+  .bubble.out{opacity:0}
+  #stageSvg{width:min(340px,80vw);height:auto;display:block;margin:14px auto 0}
+  .poses{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 4px}
+  .poses button,.ctl button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;color:var(--sub)}
+  .poses button.on{border-color:var(--teal);background:#e3f1f2;color:var(--teal)}
+  .ctl{display:flex;gap:8px;justify-content:center;margin-top:6px}
+  .ctl button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+  h2{font-size:18px;margin:26px 2px 10px;color:var(--teal)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:14.5px}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:#f1f7f8;width:120px;white-space:nowrap}
+  .sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px;border:1px solid #0003}
+  .icons{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+  .icons .it{text-align:center;font-size:12px;color:var(--sub)}
+  .icons svg{display:block;margin:0 auto 4px}
+  .ic{background:linear-gradient(160deg,#f6fcfc,#d3ebee);border:1px solid var(--line)}
+  pre{white-space:pre-wrap;background:#f4f9f9;border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.55 "Malgun Gothic",system-ui,sans-serif;margin:0}
+  .note{font-size:12.5px;color:var(--sub);margin-top:8px}
+  /* 캐릭터 파츠: 전부 같은 청록 계열, 관절 기준점은 SVG 좌표(px) */
+  #char{transform-origin:150px 360px}
+  #head{transform-origin:150px 178px}
+  #needle{transform-origin:150px 105px}
+  #armL{transform-origin:101px 222px}#armR{transform-origin:199px 222px}
+  #legL{transform-origin:132px 290px}#legR{transform-origin:168px 290px}
+  #char,#head,#needle,#armL,#armR,#legL,#legR{transition:transform .6s cubic-bezier(.34,1.4,.5,1)}
+  /* 포즈별 반복 동작 */
+  .p-idle #char{animation:bob 2.4s ease-in-out infinite}
+  .p-wave #armR{animation:wave .55s ease-in-out infinite alternate}
+  .p-wave #char{animation:bob 2.4s ease-in-out infinite}
+  .p-cheer #char{animation:jump .9s ease-in-out infinite}
+  .p-cheer #needle{animation:spin 1.3s linear infinite}
+  .p-point #needle{animation:nudge .8s ease-in-out infinite alternate}
+  .p-think #head{animation:tilt 1.6s ease-in-out infinite alternate}
+  .p-walk #char{animation:walkbob .6s ease-in-out infinite}
+  .p-walk #legL{animation:stepA .6s ease-in-out infinite alternate}
+  .p-walk #legR{animation:stepB .6s ease-in-out infinite alternate}
+  .p-walk #armL{animation:stepB .6s ease-in-out infinite alternate}
+  .p-walk #armR{animation:stepA2 .6s ease-in-out infinite alternate}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @keyframes wave{from{transform:rotate(-128deg)}to{transform:rotate(-158deg)}}
+  @keyframes jump{0%,100%{transform:translateY(0) scale(1.02,.96)}45%{transform:translateY(-30px) scale(.98,1.03)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes nudge{from{transform:rotate(82deg)}to{transform:rotate(98deg)}}
+  @keyframes tilt{from{transform:rotate(8deg)}to{transform:rotate(16deg)}}
+  @keyframes walkbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  @keyframes stepA{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+  @keyframes stepB{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+  @keyframes stepA2{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+  #shadow{transition:transform .6s}
+  .p-cheer #shadow{animation:shadowJump .9s ease-in-out infinite}
+  @keyframes shadowJump{0%,100%{transform:scale(1)}45%{transform:scale(.7)}}
+  #shadow{transform-origin:150px 368px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧭 길잡이 — 제주 길잡이의 안내 캐릭터</h1>
+  <p>골라 주는 나침반 : 손 안의 나침반, 제주 길잡이</p>
+</header>
+<main>
+  <section class="stage" id="stage">
+    <div class="bubble" id="bubble"><b id="say1"></b><small id="say2"></small></div>
+    <svg id="stageSvg" viewBox="0 0 300 400" role="img" aria-label="나침반 머리를 가진 캐릭터 길잡이">
+      <defs>
+        <radialGradient id="gHead" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#63c6d0"/><stop offset=".45" stop-color="#2b8c98"/><stop offset="1" stop-color="#0e5460"/></radialGradient>
+        <radialGradient id="gBody" cx=".34" cy=".25" r=".9"><stop offset="0" stop-color="#63c6d0"/><stop offset=".45" stop-color="#2b8c98"/><stop offset="1" stop-color="#0e5460"/></radialGradient>
+        <linearGradient id="gLimb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#47aebb"/><stop offset=".55" stop-color="#238592"/><stop offset="1" stop-color="#0f5964"/></linearGradient>
+        <radialGradient id="gDial" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#43aab6"/><stop offset="1" stop-color="#1b7480"/></radialGradient>
+        <radialGradient id="gShade" cx=".36" cy=".3" r=".78"><stop offset=".55" stop-color="#00222a" stop-opacity="0"/><stop offset="1" stop-color="#00222a" stop-opacity=".38"/></radialGradient>
+        <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8a55"/><stop offset="1" stop-color="#d6401c"/></linearGradient>
+        <linearGradient id="gCream" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#d9c9a8"/></linearGradient>
+        <radialGradient id="gGloss" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+      </defs>
+      <!-- 바닥 그림자 -->
+      <ellipse id="shadow" cx="150" cy="368" rx="72" ry="10" fill="#0b3c44" opacity=".25" filter="url(#soft)"/>
+      <g id="char" class="p-idle">
+        <!-- 다리 -->
+        <g id="legL"><rect x="118" y="284" width="28" height="64" rx="14" fill="url(#gLimb)"/><ellipse cx="130" cy="350" rx="22" ry="11" fill="url(#gLimb)"/></g>
+        <g id="legR"><rect x="154" y="284" width="28" height="64" rx="14" fill="url(#gLimb)"/><ellipse cx="170" cy="350" rx="22" ry="11" fill="url(#gLimb)"/></g>
+        <!-- 몸통 (머리와 같은 색) -->
+        <ellipse cx="150" cy="238" rx="55" ry="61" fill="url(#gBody)"/>
+        <ellipse cx="150" cy="238" rx="55" ry="61" fill="url(#gShade)"/>
+        <ellipse cx="128" cy="222" rx="14" ry="24" fill="url(#gGloss)" opacity=".55" transform="rotate(14 128 222)"/>
+        <!-- 팔 -->
+        <g id="armL"><rect x="89" y="216" width="24" height="58" rx="12" fill="url(#gLimb)"/><circle cx="101" cy="274" r="14" fill="url(#gLimb)"/></g>
+        <g id="armR"><rect x="187" y="216" width="24" height="58" rx="12" fill="url(#gLimb)"/><circle cx="199" cy="274" r="14" fill="url(#gLimb)"/></g>
+        <!-- 머리 = 나침반 (얼굴 없음) -->
+        <g id="head">
+          <rect x="139" y="22" width="22" height="16" rx="6" fill="url(#gLimb)"/>
+          <circle cx="150" cy="18" r="10" fill="none" stroke="#2b8c98" stroke-width="5"/>
+          <circle cx="150" cy="105" r="75" fill="url(#gHead)"/>
+          <circle cx="150" cy="105" r="66" fill="none" stroke="#0b4650" stroke-opacity=".45" stroke-width="3"/>
+          <circle cx="150" cy="105" r="61" fill="url(#gDial)"/>
+          <g id="ticks"></g>
+          <g id="needle">
+            <polygon points="150,56 160,105 140,105" fill="url(#gRed)"/>
+            <polygon points="140,105 160,105 150,154" fill="url(#gCream)"/>
+            <circle cx="150" cy="105" r="8" fill="url(#gCream)"/><circle cx="150" cy="105" r="3.2" fill="#1b7480"/>
+          </g>
+          <circle cx="150" cy="105" r="75" fill="url(#gShade)"/>
+          <ellipse cx="112" cy="58" rx="36" ry="17" fill="url(#gGloss)" transform="rotate(-32 112 58)"/>
+          <circle cx="96" cy="86" r="5" fill="#fff" opacity=".5"/>
+        </g>
+      </g>
+    </svg>
+    <div class="poses" id="poseBtns"></div>
+    <div class="ctl"><button id="auto" class="on">자동 돌리기</button><button id="langBtn">한국어 · English</button></div>
+  </section>
+
+  <h2>캐릭터 설정</h2>
+  <table>
+    <tr><th>이름</th><td><b>길잡이</b> (임시) — 앱 이름이자 슬로건의 주어("길잡이가 골라 드려요")</td></tr>
+    <tr><th>머리</th><td>나침반. <b>눈·코·입 없음.</b> 바늘이 표정 역할을 한다. 길을 가리키면 바늘도 같은 쪽을 가리킨다.</td></tr>
+    <tr><th>몸</th><td>2등신. 머리와 <b>똑같은 바다 청록색</b> 몸통, 짧고 둥근 팔다리</td></tr>
+    <tr><th>색</th><td><span class="sw" style="background:#2b8c98"></span>바다 청록(머리·몸 공통) · <span class="sw" style="background:#e8742a"></span>바늘 끝 주황 · <span class="sw" style="background:#fffaf0"></span>바늘 꼬리·눈금 크림</td></tr>
+    <tr><th>느낌</th><td>말랑한 점토 3D 느낌. 왼쪽 위 빛, 오른쪽 아래 그림자, 반짝이는 하이라이트</td></tr>
+    <tr><th>포즈 6가지</th><td>서 있기 · 손 흔들기 · 가리키기 · 만세 · 갸웃 · 걷기</td></tr>
+    <tr><th>말투</th><td>친근하지만 짧고 정확한 현지 친구 (위 말풍선)</td></tr>
+  </table>
+
+  <h2>작게 쓰면 이렇게 보여요</h2>
+  <div class="card icons" id="icons"></div>
+  <div class="note">머리만 떼어 앱 아이콘·말풍선 아바타로 쓰는 예시입니다. 얼굴이 없어도 바늘 덕분에 작은 크기에서도 알아볼 수 있습니다.</div>
+
+  <h2>진짜 3D 이미지로 만들고 싶다면 (이미지 생성 AI용 설명)</h2>
+  <div class="card"><pre id="prompt">cute 3D clay-style mascot character, 2-head-tall chibi proportions. The head is a round pocket compass with a glossy dome, no eyes, no nose, no mouth. The dial has fine cream tick marks and a small orange-and-cream needle that acts as the expression. The stubby body, arms and legs are the exact same ocean teal (#2b8c98) as the head, soft rounded clay material, subtle rim light, soft shadow on the ground. Plain light teal background. Pose: friendly wave. Style: Pixar-like toy render, soft studio lighting, high detail, centered, full body.</pre>
+  <div class="note">이 화면은 SVG로 그린 "3D 느낌" 일러스트입니다. 실제 3D 모델이 아니라 그림이라, 돌려 볼 수는 없습니다. 진짜 렌더링이 필요하면 위 설명을 이미지 생성 AI에 넣거나 3D 도구에서 새로 만들어야 합니다.</div></div>
+</main>
+
+<script>
+/* 눈금 그리기 */
+(function(){
+  const g=document.getElementById('ticks'),NS='http://www.w3.org/2000/svg';
+  for(let i=0;i<24;i++){
+    const major=i%6===0, a=i*15*Math.PI/180, r1=major?44:51, r2=57;
+    const l=document.createElementNS(NS,'line');
+    l.setAttribute('x1',150+Math.sin(a)*r1);l.setAttribute('y1',105-Math.cos(a)*r1);
+    l.setAttribute('x2',150+Math.sin(a)*r2);l.setAttribute('y2',105-Math.cos(a)*r2);
+    l.setAttribute('stroke',i===0?'#ff8a55':'#fffaf0');l.setAttribute('stroke-width',major?4:2);l.setAttribute('stroke-linecap','round');
+    l.setAttribute('opacity',major?.95:.6);g.appendChild(l);
+  }
+})();
+
+/* 포즈 */
+const POSES=[
+ {k:'idle',n:['서 있기','Standing'],s:['찾는 곳이 있으면 말해 주세요.','Tell me where you want to go.'],
+  t:{armL:14,armR:-14,legL:0,legR:0,head:0,needle:10}},
+ {k:'wave',n:['손 흔들기','Waving'],s:['안녕하세요! 오늘 어디 갈지 같이 골라 볼까요?','Hi! Shall we pick where to go today?'],
+  t:{armL:10,armR:-140,legL:0,legR:0,head:-5,needle:35}},
+ {k:'point',n:['가리키기','Pointing'],s:['이쪽이에요. 지금은 여기가 한산해요.','This way. It\'s quiet here right now.'],
+  t:{armL:10,armR:-92,legL:0,legR:0,head:7,needle:90}},
+ {k:'cheer',n:['만세','Cheering'],s:['일정을 바꿨어요!','Plan updated!'],
+  t:{armL:138,armR:-138,legL:-10,legR:10,head:0,needle:0}},
+ {k:'think',n:['갸웃','Thinking'],s:['음, 비가 오네요. 실내 코스로 바꿀까요?','Hmm, it\'s raining. Switch to an indoor plan?'],
+  t:{armL:22,armR:-42,legL:0,legR:0,head:12,needle:-25}},
+ {k:'walk',n:['걷기','Walking'],s:['출발해요. 차로 18분이에요.','Let\'s go. It\'s an 18-minute drive.'],
+  t:{armL:0,armR:0,legL:0,legR:0,head:0,needle:20}}
+];
+let cur=0,lang=0,auto=true,timer=null;
+const $=id=>document.getElementById(id);
+function apply(i,say){
+  cur=i;const p=POSES[i];
+  const ch=$('char');ch.setAttribute('class','p-'+p.k);
+  document.querySelector('.stage').className='stage p-'+p.k;
+  const set=(id,deg)=>{$(id).style.transform='rotate('+deg+'deg)'};
+  ['armL','armR','legL','legR','head','needle'].forEach(id=>set(id,p.t[id]));
+  document.querySelectorAll('#poseBtns button').forEach((b,j)=>b.classList.toggle('on',j===i));
+  if(say!==false) speak();
+}
+function speak(){
+  const b=$('bubble');b.classList.add('out');
+  setTimeout(()=>{const p=POSES[cur];$('say1').textContent=p.s[0];$('say2').textContent=p.s[1];b.classList.remove('out')},180);
+}
+function labels(){document.querySelectorAll('#poseBtns button').forEach((b,j)=>b.textContent=POSES[j].n[lang])}
+POSES.forEach((p,i)=>{const b=document.createElement('button');b.onclick=()=>{auto=false;$('auto').classList.remove('on');clearInterval(timer);apply(i)};$('poseBtns').appendChild(b)});
+labels();
+function loop(){clearInterval(timer);timer=setInterval(()=>apply((cur+1)%POSES.length),3200)}
+$('auto').onclick=()=>{auto=!auto;$('auto').classList.toggle('on',auto);if(auto)loop();else clearInterval(timer)};
+$('langBtn').onclick=()=>{lang=1-lang;labels();$('bubble').style.fontSize=''};
+apply(0);loop();
+
+/* 작은 아이콘: 머리만 복제 */
+(function(){
+  const NS='http://www.w3.org/2000/svg';
+  [[96,'앱 아이콘 96'],[64,'아바타 64'],[40,'작은 아바타 40']].forEach(([s,l])=>{
+    const wrap=document.createElement('div');wrap.className='it';
+    const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','55 -8 190 190');svg.setAttribute('width',s);svg.setAttribute('height',s);
+    if(s===96){svg.setAttribute('class','ic');svg.style.borderRadius='22px'}else{svg.style.borderRadius='50%';svg.setAttribute('class','ic')}
+    const head=$('head').cloneNode(true);head.removeAttribute('id');head.style.transform='none';
+    head.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+    svg.appendChild(head);wrap.appendChild(svg);const t=document.createElement('div');t.textContent=l;wrap.appendChild(t);$('icons').appendChild(wrap);
+  });
+})();
+</script>
+</body>
+</html>

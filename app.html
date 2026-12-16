@@ -92,55 +92,77 @@
 const I18N={
  ko:{
   proto:'프로토타입 · 장소, 시간, 대기, 버스 정보는 모두 예시입니다',
-  appName:'제주 길잡이', tagline:'오늘 어디로 갈지 골라 주는 제주 여행 도우미',
-  pickLang:'언어를 골라 주세요', langHint:'나중에 위쪽 언어 버튼에서 언제든 바꿀 수 있어요.',
-  askTransport:'주로 어떻게 이동하세요? (건너뛰어도 돼요)', car:'렌터카', transit:'대중교통', taxi:'택시',
-  start:'시작하기', skip:'건너뛰기',
-  home:'홈', plan:'일정', map:'지도', soon:'준비 중이에요 (다음 버전)',
-  weatherToday:'오늘 오전 비 · 오후 갬', weatherRain:'비 오는 시간대 일정이 있어요', changePlan:'코스 바꾸기',
-  goodNow:'지금 가기 좋은 곳', todayPlan:'오늘 일정', next:'다음',
+  appName:'제주 길잡이', tagline:'오늘 어디 갈지, 길잡이가 골라 드려요',
+  hello:'안녕하세요, 길잡이예요', pickLang:'어떤 말로 안내해 드릴까요?', langHint:'나중에 위쪽 버튼에서 바꿀 수 있어요.',
+  askTransport:'주로 어떻게 이동하세요?', car:'렌터카', transit:'대중교통', taxi:'택시',
+  start:'시작할게요', skip:'지금은 건너뛸게요',
+  home:'홈', plan:'일정', map:'지도', soon:'지도는 곧 만나요.',
+  weatherToday:'오전엔 비, 오후엔 갰어요', weatherRain:'비 오는 시간에 야외 일정이 있어요.', weatherSafe:'비 오는 시간 일정은 실내예요.', changePlan:'코스 바꾸기',
+  goodNow:'지금 가기 좋아요', todayPlan:'오늘 일정', next:'다음',
   rainAffects:'비 영향', parkNear:'가까운 주차장', stopNear:'가까운 정류장',
   quiet:'한산', normal:'보통', busy:'혼잡', min:'분', wait:'대기', travel:'이동', arrive:'도착',
+  nextSummary:(n,mode,m,arr)=>`다음은 ${n}${iy(n)}. ${{car:'차로',taxi:'택시로',transit:'대중교통으로'}[mode]} ${m}분, ${arr}에 도착해요.`,
+  parkLine:'가까운 주차장은 3분 거리예요. 자리가 있어요.',
+  stopLine:m=>`가까운 정류장에서 ${m}분 뒤 버스가 와요.`,
   nextBus:'다음 버스', inMin:'분 뒤',
-  swapTitle:'코스 바꾸기', swapScope:'바꿀 범위', scopeRain:'비 오는 시간만', scopeAll:'하루 전체', recommended:'추천',
-  rainSlot:'오전 비 · 오후 갬', indoorPicks:'실내 후보 3곳', tapToApply:'누르면 바로 일정에 반영돼요',
-  keepOrig:'원래 일정 그대로 두기', keepWarn:'비 영향을 받는 야외 일정이 남아 있어요',
-  planTitle:'오늘 일정', changed:'바뀜', applied:'일정을 바꿨어요', byCar:'렌터카', byTransit:'대중교통', byTaxi:'택시',
-  bus:'버스', stop:'정류장', fromPrev:'이전 장소에서', openCard:'장소 카드 보기',
-  placeTitle:'장소 카드', updated:'갱신', parking:'주차', parkOk:'여유 · 3분 거리', stopTaxi:'정류장 · 택시',
-  taxiAbout:'택시 약', weather:'날씨', noRainWorry:'실내라 비 걱정 없음', rainAM:'오전 비 · 오후 갬',
-  showKo:'한국어 주소 보여 주기', navStart:'길 안내 시작', navToast:'지도 앱으로 연결됩니다 (프로토타입)',
-  showTaxi:'이 화면을 택시 기사님께 보여 주세요', close:'닫기',
-  reset:'처음부터 다시 보기', back:'뒤로', demo:'비 오는 날 아침 예시 · 둘째 날 08:00',
-  okKeep:'원래 일정을 그대로 두었어요', outdoor:'야외', indoor:'실내', openPlace:'자세히',
-  titles:{lang:'제주 길잡이',home:'제주 길잡이',swap:'코스 바꾸기',plan:'오늘 일정',place:'장소 카드'}
+  swapTitle:'코스 바꾸기', swapScope:'어디를 바꿀까요?', scopeRain:'비 오는 시간만 (추천)', scopeAll:'하루 전체',
+  rainSlot:'오전 비, 오후 갬이에요.', picksTitle:'비 피할 곳을 골라 봤어요', tapToApply:'누르면 바로 일정에 넣어요.',
+  useThis:'이걸로 바꿀게요',
+  keepOrig:'원래 일정 그대로 둘게요', keepWarn:'비 영향을 받는 야외 일정이 남아 있어요.',
+  planTitle:'오늘 일정이에요', changed:'바뀜', applied:'일정을 바꿨어요.', byCar:'렌터카', byTransit:'대중교통', byTaxi:'택시',
+  leaveLine:(t,a)=>`${t}에 나가면 ${a}에 도착해요.`,
+  busLine:(l,st,m)=>`${l}번 버스를 타요. ${st}에서 내려요. 다음 버스는 ${m}분 뒤예요.`,
+  afterRain:'비가 그친 뒤라 괜찮아요.', changeAgain:'코스 다시 바꾸기',
+  placeTitle:'장소 카드', asOf:t=>`${t} 기준이에요.`, parking:'주차',
+  waitLine:m=>`지금 가면 ${m}분 기다려요.`, busyNudge:'지금은 붐벼요. 다른 곳을 볼까요?', seeOthers:'다른 곳 보기',
+  parkOk:'주차는 3분 거리예요. 자리가 있어요.', stopTaxi:'정류장 · 택시',
+  busTaxi:(l,m,tx)=>`${l}번 버스는 ${m}분 뒤에 와요. 택시는 약 ${tx}분이에요.`,
+  travelBy:(m,mode)=>`${{car:'차로',taxi:'택시로',transit:'대중교통으로'}[mode]} ${m}분`,
+  weather:'날씨', noRainWorry:'실내라서 비 걱정이 없어요.', rainAM:'오전엔 비, 오후엔 갰어요',
+  showKo:'한국어 주소 보여 주기', navStart:'길 안내 시작', navToast:'지도 앱으로 연결돼요. (프로토타입)',
+  showTaxi:'이 화면을 택시 기사님께 보여 주세요', close:'닫을게요',
+  reset:'처음부터 다시 보기', back:'뒤로',
+  okKeep:'원래 일정 그대로 두었어요.', indoor:'실내', switched:'한국어로 바꿨어요.',
+  titles:{lang:'제주 길잡이',home:'제주 길잡이',swap:'코스 바꾸기',plan:'오늘 일정이에요',place:'장소 카드'}
  },
  en:{
   proto:'Prototype · places, times, queues and buses are sample data',
-  appName:'Jeju Compass', tagline:'A Jeju trip helper that picks where to go today',
-  pickLang:'Choose your language', langHint:'You can change it anytime with the language button at the top.',
-  askTransport:'How do you usually get around? (optional)', car:'Rental car', transit:'Public transit', taxi:'Taxi',
-  start:'Get started', skip:'Skip',
-  home:'Home', plan:'Plan', map:'Map', soon:'Coming soon (next version)',
-  weatherToday:'Rain this morning · clearing in the afternoon', weatherRain:'Some of today\'s stops are affected by rain', changePlan:'Change plan',
-  goodNow:'Good places right now', todayPlan:'Today\'s plan', next:'Next',
+  appName:'Jeju Compass', tagline:'Not sure where to go in Jeju today? We\'ll pick for you.',
+  hello:'Hi, I\'m Gilzabi, your Jeju guide', pickLang:'Which language would you like?', langHint:'You can change this anytime at the top.',
+  askTransport:'How will you get around?', car:'Rental car', transit:'Public transit', taxi:'Taxi',
+  start:'Let\'s go', skip:'Skip for now',
+  home:'Home', plan:'Plan', map:'Map', soon:'Map is coming soon.',
+  weatherToday:'Rain this morning, clear later', weatherRain:'You have an outdoor stop during the rain.', weatherSafe:'Your stops during the rain are indoors.', changePlan:'Change plan',
+  goodNow:'Good right now', todayPlan:'Today\'s plan', next:'Next',
   rainAffects:'Rain risk', parkNear:'Nearest parking', stopNear:'Nearest bus stop',
   quiet:'Quiet', normal:'Normal', busy:'Busy', min:'min', wait:'Wait', travel:'Travel', arrive:'Arrive',
+  nextSummary:(n,mode,m,arr)=>`Next is ${n}. ${m} min by ${{car:'car',taxi:'taxi',transit:'transit'}[mode]}, arrive ${arr}.`,
+  parkLine:'Parking is 3 min away. Spaces left.',
+  stopLine:m=>`The next bus at the nearest stop is in ${m} min.`,
   nextBus:'Next bus', inMin:'min',
-  swapTitle:'Change plan', swapScope:'What to change', scopeRain:'Rainy hours only', scopeAll:'Whole day', recommended:'Recommended',
-  rainSlot:'Rain in the morning · clear later', indoorPicks:'3 indoor options', tapToApply:'Tap one to update your plan right away',
-  keepOrig:'Keep my original plan', keepWarn:'Outdoor stops affected by rain are still in your plan',
-  planTitle:'Today\'s plan', changed:'Changed', applied:'Plan updated', byCar:'Rental car', byTransit:'Transit', byTaxi:'Taxi',
-  bus:'Bus', stop:'Stop', fromPrev:'From previous stop', openCard:'Open place card',
-  placeTitle:'Place card', updated:'Updated', parking:'Parking', parkOk:'Spaces left · 3 min away', stopTaxi:'Bus stop · taxi',
-  taxiAbout:'Taxi about', weather:'Weather', noRainWorry:'Indoors, so rain is no problem', rainAM:'Rain in the morning · clear later',
-  showKo:'Show address in Korean', navStart:'Start navigation', navToast:'Opens your map app (prototype)',
+  swapTitle:'Change plan', swapScope:'What should I change?', scopeRain:'Rainy hours only (recommended)', scopeAll:'Whole day',
+  rainSlot:'Rain this morning, clear later.', picksTitle:'Here are 3 dry spots', tapToApply:'Tap one and I\'ll add it right away.',
+  useThis:'Use this one',
+  keepOrig:'Keep my original plan', keepWarn:'An outdoor stop affected by rain is still in your plan.',
+  planTitle:'Today\'s plan', changed:'Changed', applied:'Plan updated.', byCar:'Rental car', byTransit:'Transit', byTaxi:'Taxi',
+  leaveLine:(t,a)=>`Leave at ${t} and you'll arrive at ${a}.`,
+  busLine:(l,st,m)=>`Take bus ${l} and get off at ${st}. The next bus is in ${m} min.`,
+  afterRain:'The rain will have stopped by then.', changeAgain:'Change plan again',
+  placeTitle:'Place card', asOf:t=>`As of ${t}.`, parking:'Parking',
+  waitLine:m=>`About a ${m}-minute wait right now.`, busyNudge:'It\'s busy now. Want to see other spots?', seeOthers:'See other spots',
+  parkOk:'Parking is 3 min away. Spaces left.', stopTaxi:'Bus stop · taxi',
+  busTaxi:(l,m,tx)=>`Bus ${l} comes in ${m} min. A taxi takes about ${tx} min.`,
+  travelBy:(m,mode)=>`${m} min by ${{car:'car',taxi:'taxi',transit:'transit'}[mode]}`,
+  weather:'Weather', noRainWorry:'It\'s indoors, so rain won\'t matter.', rainAM:'Rain this morning, clear later',
+  showKo:'Show address in Korean', navStart:'Start navigation', navToast:'Opens your map app. (prototype)',
   showTaxi:'Please show this screen to your taxi driver', close:'Close',
-  reset:'Start over', back:'Back', demo:'Rainy-morning example · Day 2, 08:00',
-  okKeep:'Kept your original plan', outdoor:'Outdoor', indoor:'Indoor', openPlace:'Details',
+  reset:'Start over', back:'Back',
+  okKeep:'Kept your original plan.', indoor:'Indoor', switched:'Switched to English.',
   titles:{lang:'Jeju Compass',home:'Jeju Compass',swap:'Change plan',plan:'Today\'s plan',place:'Place card'}
  }
 };
+const iy=n=>{const c=n.charCodeAt(n.length-1);return(c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28!==0)?'이에요':'예요'};
+const addMin=(t,m)=>{const[h,mi]=t.split(':').map(Number),x=h*60+mi+m;return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
 /* ===== 예시 데이터 (실제 값 아님) ===== */
 const P={
  seongsan:{ko:'성산일출봉',en:'Seongsan Ilchulbong',dKo:'바다 위로 솟은 화산 분화구, 일출 명소',dEn:'A volcanic crater rising from the sea, famous for sunrise',
@@ -183,32 +205,33 @@ const V={};
 V.lang=()=>{
   const sel=(navigator.language||'ko').toLowerCase().startsWith('ko')?'ko':'en';
   const cur=pendingLang||sel;
-  return `<div class="hero"><div class="logo">🧭</div><h2>제주 길잡이 · Jeju Compass</h2>
-   <div class="sub">오늘 어디로 갈지 골라 주는 제주 여행 도우미<br>A Jeju trip helper that picks where to go today</div></div>
-   <h2 style="text-align:center">언어를 골라 주세요 · Choose your language</h2>
+  return `<div class="hero"><div class="logo">🧭</div><h2>${I18N.ko.hello}</h2><div class="sub" style="font-size:14px;color:#1f2a30;font-weight:700">${I18N.en.hello}</div>
+   <div style="font-weight:700;font-size:15.5px;margin-top:10px">${I18N.ko.tagline}</div><div class="sub" style="font-size:13.5px;margin-top:2px">${I18N.en.tagline}</div></div>
+   <h2 style="text-align:center">${I18N.ko.pickLang} · ${I18N.en.pickLang}</h2>
    <button class="lang-btn ${cur==='ko'?'on':''}" data-act="pickLang" data-v="ko">한국어<small>Korean</small></button>
    <button class="lang-btn ${cur==='en'?'on':''}" data-act="pickLang" data-v="en">English<small>영어</small></button>
    <div class="card"><div style="font-weight:700;margin-bottom:6px">${I18N[cur].askTransport}</div>
-     <span class="tchip ${pendingTransport==='car'?'on':''}" data-act="pickTransport" data-v="car">🚗 ${I18N[cur].car}</span><span class="tchip ${pendingTransport==='transit'?'on':''}" data-act="pickTransport" data-v="transit">🚌 ${I18N[cur].transit}</span></div>
+     <span class="tchip ${pendingTransport==='car'?'on':''}" data-act="pickTransport" data-v="car">🚗 ${I18N[cur].car}</span><span class="tchip ${pendingTransport==='transit'?'on':''}" data-act="pickTransport" data-v="transit">🚌 ${I18N[cur].transit}</span>
+     <div style="text-align:right"><button class="link" data-act="startSkip" data-v="${cur}">${I18N[cur].skip}</button></div></div>
    <button class="btn pri block" data-act="start" data-v="${cur}">${I18N[cur].start}</button>
    <div class="sub" style="text-align:center;margin-top:10px">${I18N[cur].langHint}</div>`;
 };
 V.home=()=>{
-  const st=S.stops[0], p=P[st.id], aff=S.stops.some(affected);
+  const st=S.stops[0], p=P[st.id], aff=S.stops.some(affected), m=S.mode;
   const goods=Object.keys(P).sort((a,b)=>(P[a].out?1:0)-(P[b].out?1:0)||P[a].wait-P[b].wait).slice(0,4);
-  const modeTxt=S.mode==='transit'?`${T('bus')} ${p.bus.line} · ${T('travel')} ${p.travel.transit}${T('min')}`:`${S.mode==='taxi'?T('byTaxi'):T('byCar')} ${p.travel.car}${T('min')}`;
-  const near=S.mode==='transit'?
-    `<span class="chip c-park">${T('stopNear')}</span> ${lang()==='ko'?p.bus.stopKo:p.bus.stopEn} · ${T('nextBus')} ${p.bus.next}${T('inMin')}`:
-    `<span class="chip c-park">${T('parkNear')}</span> P ${T('parkOk')}`;
+  const tv=p.travel[m==='transit'?'transit':m==='taxi'?'taxi':'car'];
+  const near=m==='transit'?
+    `<span class="chip c-park">🚌</span> ${T('stopLine')(p.bus.next)}`:
+    `<span class="chip c-park">P</span> ${T('parkLine')}`;
   return `<div class="banner"><div class="row"><div style="font-size:34px">☔</div><div class="grow"><b>${T('weatherToday')}</b>
-     <div style="font-size:13px;opacity:.95">${aff?T('weatherRain'):T('okKeep')}</div></div></div>
+     <div style="font-size:13px;opacity:.95">${aff?T('weatherRain'):T('weatherSafe')}</div></div></div>
      ${aff?`<button class="btn white block" style="margin-top:10px" data-act="go" data-v="#/swap">${T('changePlan')} →</button>`:''}</div>
    <h2>${T('goodNow')}</h2>
    ${goods.map(id=>`<div class="card click stripe s-wait" data-act="go" data-v="#/place/${id}"><div class="row"><div style="font-size:28px">${P[id].emoji}</div>
       <div class="grow"><b>${esc(nm(id))}</b><div class="sub">${esc(nm2(id))}${nm2(id)&&!P[id].out?' · ':''}${P[id].out?'':T('indoor')}</div><div style="margin-top:4px">${waitChip(P[id].wait)}</div></div></div></div>`).join('')}
    <h2>${T('todayPlan')}</h2>
    <div class="card click stripe s-route" data-act="go" data-v="#/plan"><div class="row"><div class="time">${st.time}</div>
-     <div class="grow"><b>${T('next')}: ${esc(nm(st.id))}</b><div class="sub">${modeTxt}</div></div>
+     <div class="grow"><b>${esc(T('nextSummary')(nm(st.id),m,tv,addMin(st.time,tv)))}</b></div>
      ${affected(st)?`<span class="tag-red">☔ ${T('rainAffects')}</span>`:''}</div></div>
    <div class="card click stripe s-park" data-act="go" data-v="#/place/${st.id}">${near}</div>
    <div style="text-align:center;margin-top:14px"><button class="link" data-act="reset">${T('reset')}</button></div>`;
@@ -216,36 +239,40 @@ V.home=()=>{
 V.swap=()=>{
   return `<div class="card stripe s-weather"><div class="row"><div style="font-size:28px">☔</div><div class="grow"><b>${T('rainSlot')}</b><div class="sub">${T('keepWarn')}</div></div></div></div>
    <h2>${T('swapScope')}</h2>
-   <div class="segc"><button class="${S.scope==='rain'?'on':''}" data-act="scope" data-v="rain">${T('scopeRain')} ★${T('recommended')}</button><button class="${S.scope==='all'?'on':''}" data-act="scope" data-v="all">${T('scopeAll')}</button></div>
-   <h2>${T('indoorPicks')}</h2><div class="sub" style="margin:-4px 2px 8px">${T('tapToApply')}</div>
+   <div class="segc"><button class="${S.scope==='rain'?'on':''}" data-act="scope" data-v="rain">${T('scopeRain')}</button><button class="${S.scope==='all'?'on':''}" data-act="scope" data-v="all">${T('scopeAll')}</button></div>
+   <h2>${T('picksTitle')}</h2><div class="sub" style="margin:-4px 2px 8px">${T('tapToApply')}</div>
    ${CANDS.map(id=>`<div class="card click" data-act="pick" data-v="${id}"><div class="photo" style="background:${P[id].bg};height:78px">${P[id].emoji}</div>
       <div class="row"><div class="grow"><b>${esc(nm(id))}</b><div class="sub">${esc(nm2(id))}${nm2(id)?' · ':''}${esc(dsc(id))}</div></div></div>
-      <div style="margin-top:8px"><span class="chip c-route">${T('travel')} ${P[id].travel[S.mode==='transit'?'transit':'car']}${T('min')}</span> ${waitChip(P[id].wait)}</div></div>`).join('')}
+      <div style="margin:8px 0"><span class="chip c-route">${T('travel')} ${P[id].travel[S.mode==='transit'?'transit':'car']}${T('min')}</span> ${waitChip(P[id].wait)}</div>
+      <button class="btn pri block" data-act="pick" data-v="${id}">${T('useThis')}</button></div>`).join('')}
    <div style="text-align:center"><button class="link" data-act="keep">${T('keepOrig')}</button></div>`;
 };
 V.plan=()=>{
   const m=S.mode, aff=S.stops.some(affected);
   return `<div class="segc"><button class="${m==='car'?'on':''}" data-act="mode" data-v="car">🚗 ${T('byCar')}</button><button class="${m==='transit'?'on':''}" data-act="mode" data-v="transit">🚌 ${T('byTransit')}</button><button class="${m==='taxi'?'on':''}" data-act="mode" data-v="taxi">🚕 ${T('byTaxi')}</button></div>
-   ${aff?`<div class="warn">☔ ${T('keepWarn')} <button class="link" data-act="go" data-v="#/swap">${T('changePlan')}</button></div>`:''}
+   ${aff?`<div class="warn">☔ ${T('keepWarn')} <button class="link" data-act="go" data-v="#/swap">${T('changeAgain')}</button></div>`:''}
    ${S.stops.map((st,i)=>{const p=P[st.id],tv=p.travel[m==='transit'?'transit':m==='taxi'?'taxi':'car'];
      return `<div class="card click stop stripe s-route" data-act="go" data-v="#/place/${st.id}">
       <div class="row"><div class="time">${st.time}</div><div class="grow"><b>${esc(nm(st.id))}</b>
        <div class="sub">${esc(nm2(st.id))}</div></div>
        <div style="text-align:right">${S.changed.includes(i)?`<span class="tag-new">${T('changed')}</span>`:''}${affected(st)?`<span class="tag-red">☔ ${T('rainAffects')}</span>`:''}</div></div>
-      <div style="margin-top:8px"><span class="chip c-route">${T('travel')} ${tv}${T('min')}</span> ${waitChip(p.wait)}</div>
-      ${m==='transit'?`<div class="sub" style="margin-top:6px">🚌 ${T('bus')} ${p.bus.line} → ${esc(lang()==='ko'?p.bus.stopKo:p.bus.stopEn)} · ${T('nextBus')} ${p.bus.next}${T('inMin')}</div>`:''}</div>`}).join('')}`;
+      <div style="margin-top:8px"><span class="chip c-route">${T('travelBy')(tv,m)}</span> ${waitChip(p.wait)}</div>
+      <div class="sub" style="margin-top:6px">${T('leaveLine')(st.time,addMin(st.time,tv))}</div>
+      ${m==='transit'?`<div class="sub" style="margin-top:4px">🚌 ${esc(T('busLine')(p.bus.line,lang()==='ko'?p.bus.stopKo:p.bus.stopEn,p.bus.next))}</div>`:''}
+      ${p.out&&st.time>=RAIN_UNTIL?`<div class="sub" style="margin-top:4px;color:#1d6b47">✅ ${T('afterRain')}</div>`:''}</div>`}).join('')}`;
 };
 V.place=id=>{
   const p=P[id]; if(!p) return '';
   const m=S.mode, tv=p.travel[m==='transit'?'transit':m==='taxi'?'taxi':'car'];
   const transport=m==='transit'?
-    `<div class="card stripe s-park"><span class="chip c-park">${T('stopTaxi')}</span><div style="margin-top:6px">🚌 ${T('bus')} ${p.bus.line} · ${esc(lang()==='ko'?p.bus.stopKo:p.bus.stopEn)}<div class="sub">${T('nextBus')} ${p.bus.next}${T('inMin')} · ${T('taxiAbout')} ${p.travel.taxi}${T('min')}</div></div></div>`:
-    `<div class="card stripe s-park"><span class="chip c-park">${T('parking')}</span><div style="margin-top:6px"><b>P ${T('parkOk')}</b><div class="sub">${T('updated')} ${p.upd}</div></div></div>`;
+    `<div class="card stripe s-park"><span class="chip c-park">${T('stopTaxi')}</span><div style="margin-top:6px">🚌 ${esc(T('busTaxi')(p.bus.line,p.bus.next,p.travel.taxi))}<div class="sub">${esc(lang()==='ko'?p.bus.stopKo:p.bus.stopEn)}</div></div></div>`:
+    `<div class="card stripe s-park"><span class="chip c-park">${T('parking')}</span><div style="margin-top:6px"><b>${T('parkOk')}</b><div class="sub">${T('asOf')(p.upd)}</div></div></div>`;
   return `<div class="photo" style="background:${p.bg}">${p.emoji}</div>
    <div class="row"><div class="grow"><div style="font-size:20px;font-weight:800">${esc(nm(id))}</div><div class="sub">${esc(nm2(id))}${nm2(id)?' · ':''}${esc(dsc(id))}</div></div></div>
-   <div class="card stripe s-wait" style="margin-top:12px"><div class="row"><div class="grow">${waitChip(p.wait)}<div class="sub" style="margin-top:4px">${T('updated')} ${p.upd}</div></div></div></div>
+   <div class="card stripe s-wait" style="margin-top:12px"><div class="grow">${waitChip(p.wait)}<div style="margin-top:6px"><b>${T('waitLine')(p.wait)}</b></div><div class="sub" style="margin-top:2px">${T('asOf')(p.upd)}</div></div>
+     ${p.wait>20?`<div style="margin-top:8px"><span class="sub">${T('busyNudge')}</span> <button class="link" data-act="go" data-v="#/swap">${T('seeOthers')}</button></div>`:''}</div>
    ${transport}
-   <div class="grid2"><div class="kv"><div class="k">${T('travel')} (${m==='transit'?T('byTransit'):m==='taxi'?T('byTaxi'):T('byCar')})</div><div class="v">${tv}${T('min')}</div></div>
+   <div class="grid2"><div class="kv"><div class="k">${T('travel')}</div><div class="v">${T('travelBy')(tv,m)}</div></div>
      <div class="kv"><div class="k">${T('weather')}</div><div class="v" style="font-size:13.5px">${p.out?'☔ '+T('rainAM'):'✅ '+T('noRainWorry')}</div></div></div>
    <div style="margin-top:14px;display:grid;gap:8px"><button class="btn pri block" data-act="addr" data-v="${id}">🇰🇷 ${T('showKo')}</button>
      <button class="btn ghost block" data-act="nav">${T('navStart')}</button></div>`;
@@ -306,9 +333,10 @@ document.addEventListener('click',e=>{
   switch(act){
    case 'go': go(v); break;
    case 'back': goBack(); break;
-   case 'lang': S.lang=v; save(); render(); break;                     // 언어 변경: 보던 화면에 그대로 머문다
+   case 'lang': S.lang=v; save(); render(); toast(T('switched')); break;                     // 언어 변경: 보던 화면에 그대로 머문다
    case 'pickLang': pendingLang=v; render(); break;
    case 'pickTransport': pendingTransport=pendingTransport===v?null:v; render(); break;
+   case 'startSkip': pendingTransport=null; S.lang=v; save(); go('#/home',true); break;
    case 'start': S.lang=v; if(pendingTransport){S.transport=pendingTransport;S.mode=pendingTransport==='transit'?'transit':'car'} save(); go('#/home',true); break;
    case 'mode': S.mode=v; save(); render(); break;
    case 'scope': S.scope=v; save(); render(); break;
