@@ -1,1 +1,31 @@
 dist/
+
+# ── AI 연결·비밀 값: 절대 GitHub에 올리지 않는다 ──
+# 내 설정 파일 (config.example.js를 복사해서 config.js로 만들어 쓴다)
+config.js
+config.local.js
+*.local.js
+# 키·토큰·인증 파일
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.p12
+*.pfx
+*.secret
+*.secrets
+secret*/
+secrets/
+credentials*.json
+service-account*.json
+token*.json
+.dev.vars
+.wrangler/
+
+# ── 이 컴퓨터에서만 쓰는 파일 ──
+.claude/
+__pycache__/
+*.pyc
+# Google 양식 ID가 들어 있는 Apps Script
+docs/*.gs

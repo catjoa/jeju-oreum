@@ -30,6 +30,7 @@ h2{font-size:16px;margin:20px 2px 8px;color:var(--teal)}
 .row{display:flex;align-items:center;gap:10px}.grow{flex:1;min-width:0}
 .sub{color:var(--sub);font-size:13px}
 .chip{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800;color:#fff;margin:0 4px 4px 0;white-space:nowrap}
+.c-gray{background:#5b6b73}.c-rain{background:#1c68a8}.tg{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;color:var(--teal);background:#e3f1f2;margin:0 4px 4px 0}
 .c-route{background:#1f7a4f}.c-weather{background:#1c68a8}
 .btn{border:0;border-radius:14px;padding:12px 16px;font:inherit;font-weight:800;font-size:15.5px;cursor:pointer}
 .btn.pri{background:var(--teal);color:#fff;box-shadow:0 3px 0 #0a434b}.btn.ghost{background:#fff;border:2px solid var(--teal);color:var(--teal)}
@@ -108,6 +109,15 @@ h2{font-size:16px;margin:20px 2px 8px;color:var(--teal)}
 .kv div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
 .kv b{display:block;font-size:17px;color:var(--teal)}.kv span{font-size:13px;color:var(--sub)}
 input[type=time]{font:inherit;font-weight:900;color:var(--teal);border:2px solid var(--line);border-radius:10px;padding:4px 8px;min-height:44px}
+.rcard{background:#fff;border:1px solid var(--line);border-left:7px solid var(--teal);border-radius:16px;padding:14px;margin-bottom:12px}
+.rtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.rank{background:var(--teal);color:#fff;border-radius:999px;padding:2px 12px;font-weight:900;font-size:14px}
+.why{background:#e3f1f2;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14.5px}.why b{color:var(--teal)}
+.qprog{display:flex;align-items:center;gap:12px;margin-bottom:12px}.qprog b{color:var(--teal);font-size:16px;white-space:nowrap}
+.qbar{flex:1;height:8px;border-radius:99px;background:#dbe5e8;overflow:hidden}.qbar div{height:100%;background:var(--teal);border-radius:99px;transition:width .3s}
+.qopts{display:grid;gap:10px;margin-bottom:12px}
+.qopt{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;min-height:60px;font:inherit;font-size:16px;cursor:pointer;color:var(--ink)}
+.qopt b{display:block}.qopt small{display:block;color:var(--sub);font-size:13px}.qopt .qi{font-size:26px;width:36px;text-align:center}.qopt.on{border-color:var(--teal);background:#e3f1f2}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
 .stickyb{position:sticky;bottom:64px;padding:10px 0 6px;background:linear-gradient(180deg,rgba(244,249,250,0),var(--bg) 35%);margin-top:6px}
 .tabs{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;margin-top:auto;z-index:5}
 .tabs button{flex:1;background:none;border:0;padding:8px 0 10px;font:inherit;font-size:13px;font-weight:800;color:var(--sub);cursor:pointer}
@@ -174,12 +184,23 @@ input[type=time]{font:inherit;font-weight:900;color:var(--teal);border:2px solid
 </div>
 <div id="toast"></div>
 <div id="modal"></div>
+<script src="config.js"></script>
 <script>
 /* 오름 데이터: oreums.json 내용 그대로 (파일을 바로 열어도 동작하도록 안에 넣어 둠) */
 const DATA={
- "title": "설문대할망이 들려주는 제주 오름 6곳 이야기",
+ "title": "제주 오름 25곳 (설문대할망 이야기 6곳 + 길잡이 추천 19곳)",
  "intro": "아이고, 우리 강아지 왔구나. 이리 앉아 보렴. 이 할망이 치마폭에 흙을 담아 나르다 한 줌씩 흘린 것이 오름이 되었단다. 그중에서 여섯 곳만 골라 들려줄 테니, 잘 들어 보렴.",
  "note": "높이와 걷는 시간은 책마다 조금씩 다르고, 걷는 사람 걸음에 따라서도 달라진단다. 너무 서두르지 말고 천천히 다녀오렴.",
+ "dataNote": "1~6번은 기존 설문대할망 이야기 데이터입니다. 7번 이후와 모든 오름의 지역·난이도·동행·분위기 태그·비 오는 날 가능 여부·한 줄 소개는 길잡이 팀이 일반 지식으로 정리한 값이라, 높이·시간·운영 정보는 가기 전에 공식 안내로 확인해 주세요.",
+ "fields": {
+  "region": "동·서·남·북·중산간 중 하나",
+  "climbMinutes": "꼭대기까지 걸리는 시간(분, 범위면 큰 값)",
+  "difficulty": "쉬움·보통·어려움",
+  "companions": "혼자·커플·가족·친구 중 어울리는 동행",
+  "moodTags": "분위기 태그",
+  "rainOk": "비 오는 날 다녀올 만한지(길잡이 판단, true/false)",
+  "summary": "한 줄 소개"
+ },
  "oreums": [
   {
    "id": 1,
@@ -199,7 +220,24 @@ const DATA={
    ],
    "seasonNote": "겨울부터 초봄이 좋단다. 맑은 날 새해 해돋이를 보면 가슴이 확 트이지. 유채꽃 피는 봄도 곱고 말이야.",
    "story": "옛날에 얕은 바다 속에서 불이 터져 솟은 봉우리란다. 멀리서 보면 큰 성 같다고 '성산(城山)'이라 불렀지. 지금은 유네스코 세계자연유산이 되었으니 이 할망도 어깨가 으쓱하구나.",
-   "guide": null
+   "guide": null,
+   "region": "동",
+   "climbMinutes": 30,
+   "difficulty": "보통",
+   "companions": [
+    "커플",
+    "가족",
+    "친구"
+   ],
+   "moodTags": [
+    "일출",
+    "바다 전망",
+    "유채꽃",
+    "사진 명소"
+   ],
+   "rainOk": false,
+   "rainNote": "계단이 미끄럽고 바람이 세요. 비가 많이 오면 입장이 막힐 수 있어요.",
+   "summary": "바다에서 솟은 성 모양 오름이에요. 해돋이로 가장 이름난 곳이에요."
   },
   {
    "id": 2,
@@ -218,7 +256,24 @@ const DATA={
    ],
    "seasonNote": "가을이 제일이지. 억새가 물결치거든. 정월대보름 무렵 들불축제가 열리는 초봄도 볼만하단다.",
    "story": "저녁 하늘에 홀로 떠 있는 샛별 같다고 '새별'이란 이름이 붙었단다. 고려 말에 최영 장군이 목호의 난을 누르려고 이곳에서 싸웠다는 이야기도 전해 온단다.",
-   "guide": null
+   "guide": null,
+   "region": "중산간",
+   "climbMinutes": 30,
+   "difficulty": "보통",
+   "companions": [
+    "커플",
+    "친구",
+    "혼자"
+   ],
+   "moodTags": [
+    "억새",
+    "노을",
+    "사진 명소",
+    "탁 트인 전망"
+   ],
+   "rainOk": false,
+   "rainNote": "나무 그늘이 없고 바람이 강해서 비 오는 날은 힘들어요.",
+   "summary": "가을 억새와 해 질 녘 노을로 이름난 서쪽 오름이에요."
   },
   {
    "id": 3,
@@ -237,7 +292,24 @@ const DATA={
    ],
    "seasonNote": "억새 피는 가을도 좋고, 능선이 푸릇푸릇한 봄도 좋단다.",
    "story": "움푹 팬 분화구가 보름달처럼 둥글어서 '달이 떠오르는 봉우리', 달랑쉬라 하던 것이 다랑쉬가 되었단다. 사람들은 '오름의 여왕'이라 부르더구나.",
-   "guide": null
+   "guide": null,
+   "region": "동",
+   "climbMinutes": 40,
+   "difficulty": "보통",
+   "companions": [
+    "커플",
+    "친구",
+    "혼자"
+   ],
+   "moodTags": [
+    "억새",
+    "분화구",
+    "일출",
+    "사진 명소"
+   ],
+   "rainOk": false,
+   "rainNote": "경사가 있고 비가 오면 길이 미끄러워요.",
+   "summary": "보름달처럼 둥근 분화구가 있는 \"오름의 여왕\"이에요."
   },
   {
    "id": 4,
@@ -257,7 +329,25 @@ const DATA={
    ],
    "seasonNote": "억새 피는 가을이 좋단다. 해 뜨고 해 질 때가 고운 봄부터 가을까지도 좋지.",
    "story": "분화구 모양이 용이 누워 있던 자리 같다고 '용눈이'라 했단다. 이 부드러운 곡선을 사진작가 김영갑이 참 아꼈다고 하더구나.",
-   "guide": "능선에는 바람 막아 줄 데가 없으니 겉옷을 꼭 챙기렴. 초지와 오름 사면이 상하지 않게 정해진 길로만 걷고, 쓰레기는 가져가야 한단다."
+   "guide": "능선에는 바람 막아 줄 데가 없으니 겉옷을 꼭 챙기렴. 초지와 오름 사면이 상하지 않게 정해진 길로만 걷고, 쓰레기는 가져가야 한단다.",
+   "region": "동",
+   "climbMinutes": 20,
+   "difficulty": "쉬움",
+   "companions": [
+    "커플",
+    "가족",
+    "혼자"
+   ],
+   "moodTags": [
+    "억새",
+    "일출",
+    "노을",
+    "사진 명소",
+    "부드러운 능선"
+   ],
+   "rainOk": false,
+   "rainNote": "능선에 바람 막을 곳이 없고 풀길이 미끄러워요.",
+   "summary": "부드러운 능선이 이어져 사진 찍기 좋은 동쪽 오름이에요."
   },
   {
    "id": 5,
@@ -275,7 +365,24 @@ const DATA={
    ],
    "seasonNote": "억새가 가득한 가을에 와 보렴.",
    "story": "분화구가 셋이고 능선이 여섯 줄이나 부드럽게 이어져, 곡선이 제일 곱다고 소문난 오름이란다. 이웃한 가시리 억새밭과 함께 가을 명소로 이름났지.",
-   "guide": null
+   "guide": null,
+   "region": "중산간",
+   "climbMinutes": 30,
+   "difficulty": "보통",
+   "companions": [
+    "커플",
+    "친구",
+    "혼자"
+   ],
+   "moodTags": [
+    "억새",
+    "분화구",
+    "한적함",
+    "사진 명소"
+   ],
+   "rainOk": false,
+   "rainNote": "풀길이 미끄럽고 비를 피할 곳이 없어요.",
+   "summary": "분화구 셋과 여섯 능선이 곡선을 만드는 가을 억새 명소예요."
   },
   {
    "id": 6,
@@ -295,6 +402,728 @@ const DATA={
    ],
    "seasonNote": "억새 피는 가을이 좋고, 푸르른 봄부터 여름까지도 좋단다.",
    "story": "이웃한 오름들을 한 가족에 빗대어 '아버지'를 뜻하는 '아부'에서 이름이 왔다는 이야기가 전해 온단다. 둥근 분화구 안에 삼나무가 동그랗게 심겨 있어 영화와 광고를 찍는 곳으로도 이름났지.",
+   "guide": null,
+   "region": "중산간",
+   "climbMinutes": 10,
+   "difficulty": "쉬움",
+   "companions": [
+    "가족",
+    "커플",
+    "친구",
+    "혼자"
+   ],
+   "moodTags": [
+    "분화구",
+    "삼나무",
+    "산책",
+    "사진 명소"
+   ],
+   "rainOk": true,
+   "rainNote": "10분이면 올라가서 잠깐 다녀오기 좋아요. 풀길은 미끄러울 수 있어요.",
+   "summary": "10분이면 오르고 둥근 분화구 안 삼나무 원이 인상적이에요."
+  },
+  {
+   "id": 7,
+   "name": "거문오름",
+   "location": "제주특별자치도 제주시 조천읍 선흘리",
+   "region": "중산간",
+   "heightAboveSeaM": 456,
+   "heightFromBaseM": null,
+   "walk": {
+    "summitMinutes": "30~40",
+    "roundTripMinutes": "60~180",
+    "text": "꼭대기까지 30~40분, 갔다 오려면 60~180분쯤 걸려요."
+   },
+   "climbMinutes": 40,
+   "difficulty": "보통",
+   "companions": [
+    "친구",
+    "가족",
+    "혼자"
+   ],
+   "moodTags": [
+    "숲길",
+    "분화구",
+    "세계유산",
+    "한적함"
+   ],
+   "rainOk": false,
+   "rainNote": "숲길이 젖어 미끄럽고, 비가 오면 탐방이 중단될 수 있어요.",
+   "summary": "유네스코 세계자연유산 용암동굴계에 든 숲길 오름이에요.",
+   "bestSeasons": [
+    "봄",
+    "가을",
+    "여름"
+   ],
+   "seasonNote": "새잎이 나는 봄과 단풍 드는 가을에 숲길이 좋아요.",
+   "story": null,
+   "guide": "탐방 예약이 필요하고 코스마다 시간이 많이 달라요. 가기 전에 예약과 운영 시간을 꼭 확인하세요."
+  },
+  {
+   "id": 8,
+   "name": "금오름",
+   "location": "제주특별자치도 제주시 한림읍 금악리",
+   "region": "서",
+   "heightAboveSeaM": 427,
+   "heightFromBaseM": null,
+   "walk": {
+    "summitMinutes": "10",
+    "roundTripMinutes": "30~40",
+    "text": "꼭대기까지 10분, 갔다 오려면 30~40분쯤 걸려요."
+   },
+   "climbMinutes": 10,
+   "difficulty": "쉬움",
+   "companions": [
+    "커플",
+    "가족",
+    "친구"
+   ],
+   "moodTags": [
+    "노을",
+    "호수",
+    "분화구",
+    "바다 전망"
+   ],
+   "rainOk": true,
+   "rainNote": "10분이면 올라가고 길이 정비돼 있어요. 비가 그친 뒤에도 가기 좋아요.",
+   "summary": "정상 분화구에 물이 고여 호수처럼 보이는 서쪽 오름이에요.",
+   "bestSeasons": [
+    "봄",
+    "여름",
+    "가을"
+   ],
+   "seasonNote": "해 질 녘 분화구 호수와 노을이 가장 예뻐요.",
+   "story": null,
+   "guide": null
+  },
+  {
+   "id": 9,
+   "name": "도두봉",
+   "location": "제주특별자치도 제주시 도두동",
+   "region": "북",
+   "heightAboveSeaM": 65,
+   "heightFromBaseM": null,
+   "walk": {
+    "summitMinutes": "10",
+    "roundTripMinutes": "20~30",
+    "text": "꼭대기까지 10분, 갔다 오려면 20~30분쯤 걸려요."
+   },
+   "climbMinutes": 10,
+   "difficulty": "쉬움",
+   "companions": [
+    "가족",
+    "커플",
+    "혼자"
+   ],
+   "moodTags": [
+    "바다 전망",
+    "일출",
+    "산책",
+    "비행기 전망"
+   ],
+   "rainOk": true,
+   "rainNote": "낮고 짧아서 비 오는 날에도 부담이 적어요. 바람은 조심하세요.",
+   "summary": "공항 근처에서 비행기와 바다를 함께 보는 아주 낮은 오름이에요.",
+   "bestSeasons": [
+    "봄",
+    "여름",
+    "가을",
+    "겨울"
+   ],
+   "seasonNote": "해돋이와 바다 풍경이 좋아서 사계절 다녀갈 만해요.",
+   "story": null,
+   "guide": null
+  },
+  {
+   "id": 10,
+   "name": "사라봉",
+   "location": "제주특별자치도 제주시 건입동",
+   "region": "북",
+   "heightAboveSeaM": 148,
+   "heightFromBaseM": null,
+   "walk": {
+    "summitMinutes": "15",
+    "roundTripMinutes": "30~40",
+    "text": "꼭대기까지 15분, 갔다 오려면 30~40분쯤 걸려요."
+   },
+   "climbMinutes": 15,
+   "difficulty": "쉬움",
+   "companions": [
+    "가족",
+    "혼자",
+    "커플"
+   ],
+   "moodTags": [
+    "노을",
+    "일출",
+    "바다 전망",
+    "산책"
+   ],
+   "rainOk": true,
+   "rainNote": "시내 가까운 산책로라 비가 약하면 다녀오기 쉬워요.",
+   "summary": "제주 시내 가까이에서 노을과 항구 풍경을 보는 산책 오름이에요.",
+   "bestSeasons": [
+    "봄",
+    "여름",
+    "가을",
+    "겨울"
+   ],
+   "seasonNote": "해 질 녘 제주항과 바다 풍경이 좋아요.",
+   "story": null,
+   "guide": null
+  },
+  {
+   "id": 11,
+   "name": "별도봉",
+   "location": "제주특별자치도 제주시 화북동",
+   "region": "북",
+   "heightAboveSeaM": 136,
+   "heightFromBaseM": null,
+   "walk": {
+    "summitMinutes": "15",
+    "roundTripMinutes": "40~60",
+    "text": "꼭대기까지 15분, 갔다 오려면 40~60분쯤 걸려요."
+   },
+   "climbMinutes": 15,
+   "difficulty": "쉬움",
+   "companions": [
+    "혼자",
+    "커플",
+    "가족"
+   ],
+   "moodTags": [
+    "바다 전망",
+    "산책",
+    "해안 절벽",
+    "일출"
+   ],
+   "rainOk": true,
+   "rainNote": "완만한 산책길이라 비가 약하면 걸을 만해요. 바닷바람이 세면 쉬세요.",
+   "summary": "사라봉과 이어지는 바닷가 산책 오름이에요.",
+   "bestSeasons": [
+    "봄",
+    "여름",
+    "가을",
+    "겨울"
+   ],
+   "seasonNote": "바다를 끼고 걷는 길이라 사계절 좋아요.",
+   "story": null,
+   "guide": null
+  },
+  {
+   "id": 12,
+   "name": "원당봉",
+   "location": "제주특별자치도 제주시 삼양동",
+   "region": "북",
+   "heightAboveSeaM": 170,
+   "heightFromBaseM": null,
+   "walk": {
+    "summitMinutes": "10~15",
+    "roundTripMinutes": "30",
+    "text": "꼭대기까지 10~15분, 갔다 오려면 30분쯤 걸려요."
+   },
+   "climbMinutes": 15,
+   "difficulty": "쉬움",
+   "companions": [
+    "가족",
+    "혼자"
+   ],
+   "moodTags": [
+    "산책",
+    "사찰",
+    "숲길",
+    "바다 전망"
+   ],
+   "rainOk": true,
+   "rainNote": "짧고 계단이 정비돼 있어 비 오는 날에도 다녀오기 좋아요.",
+   "summary": "작은 사찰과 숲길을 지나 가볍게 오르는 북쪽 오름이에요.",
+   "bestSeasons": [
+    "봄",
+    "여름",
+    "가을",
+    "겨울"
+   ],
+   "seasonNote": "숲길이 푸르른 봄과 여름이 좋아요.",
+   "story": null,
+   "guide": null
+  },
+  {
+   "id": 13,
+   "name": "백약이오름",
+   "location": "제주특별자치도 서귀포시 표선면 성읍리",
+   "region": "중산간",
+   "heightAboveSeaM": 356,
+   "heightFromBaseM": null,
+   "walk": {
+    "summitMinutes": "10~15",
+    "roundTripMinutes": "30",
+    "text": "꼭대기까지 10~15분, 갔다 오려면 30분쯤 걸려요."
+   },
+   "climbMinutes": 15,
+   "difficulty": "쉬움",
+   "companions": [
+    "가족",
+    "커플",
+    "친구"
+   ],
+   "moodTags": [
+    "억새",
+    "분화구",
+    "사진 명소",
+    "탁 트인 전망"
+   ],
+   "rainOk": false,
+   "rainNote": "풀길이 미끄럽고 비를 피할 곳이 없어요.",
+   "summary": "주차장에서 가까워 짧게 올라 중산간 풍경을 한눈에 보는 오름이에요.",
+   "bestSeasons": [
+    "가을",
+    "봄"
+   ],
+   "seasonNote": "억새 피는 가을에 분화구 능선이 특히 예뻐요.",
+   "story": null,
+   "guide": null
+  },
+  {
+   "id": 14,
+   "name": "높은오름",
+   "location": "제주특별자치도 제주시 구좌읍 송당리",
+   "region": "중산간",
+   "heightAboveSeaM": 405,
+   "heightFromBaseM": null,
+   "walk": {
+    "summitMinutes": "20~25",
+    "roundTripMinutes": "50~60",
+    "text": "꼭대기까지 20~25분, 갔다 오려면 50~60분쯤 걸려요."
+   },
+   "climbMinutes": 25,
+   "difficulty": "보통",
+   "companions": [
+    "친구",
+    "커플",
+    "혼자"
+   ],
+   "moodTags": [
+    "억새",
+    "분화구",
+    "탁 트인 전망",
+    "한적함"
+   ],
+   "rainOk": false,
+   "rainNote": "경사가 있고 풀길이 미끄러워요. 비가 오면 시야도 좋지 않아요.",
+   "summary": "이름처럼 주변 오름들을 내려다보는 전망이 좋아요.",
+   "bestSeasons": [
+    "가을",
+    "봄"
+   ],
+   "seasonNote": "억새 피는 가을에 주변 오름이 한눈에 보여요.",
+   "story": null,
+   "guide": null
+  },
+  {
+   "id": 15,
+   "name": "동검은이오름",
+   "location": "제주특별자치도 제주시 구좌읍 덕천리",
+   "region": "중산간",
+   "heightAboveSeaM": 340,
+   "heightFromBaseM": null,
+   "walk": {
+    "summitMinutes": "20",
+    "roundTripMinutes": "40~60",
+    "text": "꼭대기까지 20분, 갔다 오려면 40~60분쯤 걸려요."
+   },
+   "climbMinutes": 20,
+   "difficulty": "보통",
+   "companions": [
+    "혼자",
+    "커플",
+    "친구"
+   ],
+   "moodTags": [
+    "숲길",
+    "억새",
+    "한적함",
+    "분화구"
+   ],
+   "rainOk": false,
+   "rainNote": "흙길이 질어지고 미끄러워서 비 오는 날은 피하세요.",
+   "summary": "사람이 적어 조용히 걷기 좋은 구좌 오름이에요.",
+   "bestSeasons": [
+    "가을",
+    "봄"
+   ],
+   "seasonNote": "억새가 피는 가을과 초록이 짙은 봄이 좋아요.",
+   "story": null,
+   "guide": null
+  },
+  {
+   "id": 16,
+   "name": "지미봉",
+   "location": "제주특별자치도 제주시 구좌읍 종달리",
+   "region": "동",
+   "heightAboveSeaM": 165,
+   "heightFromBaseM": null,
+   "walk": {
+    "summitMinutes": "15~20",
+    "roundTripMinutes": "40",
+    "text": "꼭대기까지 15~20분, 갔다 오려면 40분쯤 걸려요."
+   },
+   "climbMinutes": 20,
+   "difficulty": "보통",
+   "companions": [
+    "커플",
+    "친구",
+    "혼자"
+   ],
+   "moodTags": [
+    "바다 전망",
+    "일출",
+    "사진 명소",
+    "성산일출봉 전망"
+   ],
+   "rainOk": false,
+   "rainNote": "정상 쪽이 가파르고 계단이 미끄러워요.",
+   "summary": "동쪽 바다와 성산일출봉, 우도를 함께 내려다보는 오름이에요.",
+   "bestSeasons": [
+    "봄",
+    "여름",
+    "가을",
+    "겨울"
+   ],
+   "seasonNote": "맑은 날 일출봉과 우도가 보여요.",
+   "story": null,
+   "guide": null
+  },
+  {
+   "id": 17,
+   "name": "말미오름(두산봉)",
+   "location": "제주특별자치도 서귀포시 성산읍 시흥리",
+   "region": "동",
+   "heightAboveSeaM": 126,
+   "heightFromBaseM": null,
+   "walk": {
+    "summitMinutes": "20",
+    "roundTripMinutes": "50~60",
+    "text": "꼭대기까지 20분, 갔다 오려면 50~60분쯤 걸려요."
+   },
+   "climbMinutes": 20,
+   "difficulty": "쉬움",
+   "companions": [
+    "커플",
+    "가족",
+    "친구"
+   ],
+   "moodTags": [
+    "바다 전망",
+    "일출",
+    "유채꽃",
+    "사진 명소"
+   ],
+   "rainOk": false,
+   "rainNote": "비가 오면 풀길이 질어요. 바람도 세서 시야가 좋지 않아요.",
+   "summary": "성산일출봉을 가까이 바라보는 전망 좋은 낮은 오름이에요.",
+   "bestSeasons": [
+    "봄",
+    "가을"
+   ],
+   "seasonNote": "유채꽃 피는 봄에 성산일출봉과 어우러져 예뻐요.",
+   "story": null,
+   "guide": null
+  },
+  {
+   "id": 18,
+   "name": "송악산",
+   "location": "제주특별자치도 서귀포시 대정읍 상모리",
+   "region": "남",
+   "heightAboveSeaM": 104,
+   "heightFromBaseM": null,
+   "walk": {
+    "summitMinutes": "15",
+    "roundTripMinutes": "60",
+    "text": "꼭대기까지 15분, 갔다 오려면 60분쯤 걸려요."
+   },
+   "climbMinutes": 15,
+   "difficulty": "쉬움",
+   "companions": [
+    "커플",
+    "가족",
+    "혼자"
+   ],
+   "moodTags": [
+    "바다 전망",
+    "해안 절벽",
+    "산방산 전망",
+    "산책"
+   ],
+   "rainOk": false,
+   "rainNote": "바닷바람이 매우 강하고 비가 오면 위험할 수 있어요.",
+   "summary": "절벽 위 둘레길을 걸으며 바다와 섬을 보는 남쪽 해안 오름이에요.",
+   "bestSeasons": [
+    "봄",
+    "여름",
+    "가을",
+    "겨울"
+   ],
+   "seasonNote": "맑은 날 가파도·마라도와 산방산이 보여요.",
+   "story": null,
+   "guide": null
+  },
+  {
+   "id": 19,
+   "name": "군산오름",
+   "location": "제주특별자치도 서귀포시 안덕면 창천리",
+   "region": "남",
+   "heightAboveSeaM": 334,
+   "heightFromBaseM": null,
+   "walk": {
+    "summitMinutes": "20~30",
+    "roundTripMinutes": "50~60",
+    "text": "꼭대기까지 20~30분, 갔다 오려면 50~60분쯤 걸려요."
+   },
+   "climbMinutes": 30,
+   "difficulty": "보통",
+   "companions": [
+    "커플",
+    "친구",
+    "혼자"
+   ],
+   "moodTags": [
+    "일출",
+    "바다 전망",
+    "한라산 전망",
+    "사진 명소"
+   ],
+   "rainOk": false,
+   "rainNote": "바위 구간이 있어 비 오는 날은 미끄러워요.",
+   "summary": "쌍봉우리 모양이고 정상에서 한라산과 바다를 함께 봐요.",
+   "bestSeasons": [
+    "가을",
+    "겨울",
+    "봄"
+   ],
+   "seasonNote": "맑은 날 한라산과 남쪽 바다가 함께 보여요.",
+   "story": null,
+   "guide": null
+  },
+  {
+   "id": 20,
+   "name": "단산",
+   "location": "제주특별자치도 서귀포시 안덕면 사계리",
+   "region": "남",
+   "heightAboveSeaM": 158,
+   "heightFromBaseM": null,
+   "walk": {
+    "summitMinutes": "20~30",
+    "roundTripMinutes": "60",
+    "text": "꼭대기까지 20~30분, 갔다 오려면 60분쯤 걸려요."
+   },
+   "climbMinutes": 30,
+   "difficulty": "보통",
+   "companions": [
+    "친구",
+    "커플",
+    "혼자"
+   ],
+   "moodTags": [
+    "바다 전망",
+    "산방산 전망",
+    "일몰",
+    "암릉"
+   ],
+   "rainOk": false,
+   "rainNote": "바위 계단이 미끄럽고 가팔라요.",
+   "summary": "바굼지오름이라고도 하며, 산방산과 바다가 한눈에 들어오는 오름이에요.",
+   "bestSeasons": [
+    "봄",
+    "여름",
+    "가을",
+    "겨울"
+   ],
+   "seasonNote": "맑은 날 산방산과 바다 풍경이 좋아요.",
+   "story": null,
+   "guide": null
+  },
+  {
+   "id": 21,
+   "name": "영주산",
+   "location": "제주특별자치도 서귀포시 성산읍 수산리",
+   "region": "동",
+   "heightAboveSeaM": 326,
+   "heightFromBaseM": null,
+   "walk": {
+    "summitMinutes": "15~20",
+    "roundTripMinutes": "40",
+    "text": "꼭대기까지 15~20분, 갔다 오려면 40분쯤 걸려요."
+   },
+   "climbMinutes": 20,
+   "difficulty": "보통",
+   "companions": [
+    "가족",
+    "혼자",
+    "친구"
+   ],
+   "moodTags": [
+    "숲길",
+    "분화구",
+    "한적함",
+    "탁 트인 전망"
+   ],
+   "rainOk": true,
+   "rainNote": "계단이 정비돼 있어 비가 약하면 오르기 어렵지 않아요.",
+   "summary": "계단이 정비되어 오르기 쉬운 동쪽 중산간 오름이에요.",
+   "bestSeasons": [
+    "봄",
+    "여름",
+    "가을",
+    "겨울"
+   ],
+   "seasonNote": "숲이 짙어지는 봄과 여름에 시원해요.",
+   "story": null,
+   "guide": null
+  },
+  {
+   "id": 22,
+   "name": "붉은오름",
+   "location": "제주특별자치도 서귀포시 남원읍 (붉은오름자연휴양림 일대)",
+   "region": "중산간",
+   "heightAboveSeaM": 569,
+   "heightFromBaseM": null,
+   "walk": {
+    "summitMinutes": "30~40",
+    "roundTripMinutes": "60~90",
+    "text": "꼭대기까지 30~40분, 갔다 오려면 60~90분쯤 걸려요."
+   },
+   "climbMinutes": 40,
+   "difficulty": "보통",
+   "companions": [
+    "가족",
+    "친구",
+    "혼자"
+   ],
+   "moodTags": [
+    "숲길",
+    "자연휴양림",
+    "산책",
+    "한적함"
+   ],
+   "rainOk": true,
+   "rainNote": "숲 그늘이 많고 길이 정비돼 있어 비가 약하면 걸을 만해요.",
+   "summary": "자연휴양림 숲길을 따라 천천히 오르는 남쪽 중산간 오름이에요.",
+   "bestSeasons": [
+    "봄",
+    "여름",
+    "가을"
+   ],
+   "seasonNote": "삼나무 숲길이 푸르른 여름에 시원해요.",
+   "story": null,
+   "guide": "자연휴양림 입장·운영 시간을 가기 전에 확인하세요."
+  },
+  {
+   "id": 23,
+   "name": "어승생악",
+   "location": "제주특별자치도 제주시 해안동 (1100도로 입구)",
+   "region": "중산간",
+   "heightAboveSeaM": 1169,
+   "heightFromBaseM": null,
+   "walk": {
+    "summitMinutes": "30~40",
+    "roundTripMinutes": "70~80",
+    "text": "꼭대기까지 30~40분, 갔다 오려면 70~80분쯤 걸려요."
+   },
+   "climbMinutes": 40,
+   "difficulty": "보통",
+   "companions": [
+    "혼자",
+    "친구",
+    "가족"
+   ],
+   "moodTags": [
+    "숲길",
+    "한라산 전망",
+    "탁 트인 전망",
+    "계단"
+   ],
+   "rainOk": false,
+   "rainNote": "날씨 변화가 크고 정상이 안개와 강풍에 노출돼요.",
+   "summary": "한라산 자락에서 비교적 쉽게 오르는 해발 1,100m대 오름이에요.",
+   "bestSeasons": [
+    "봄",
+    "여름",
+    "가을"
+   ],
+   "seasonNote": "맑은 날 한라산 백록담 쪽과 제주 시내 방향이 모두 보여요.",
+   "story": null,
+   "guide": "기상 특보가 있으면 입산이 제한될 수 있어요. 겉옷을 꼭 챙기세요."
+  },
+  {
+   "id": 24,
+   "name": "큰노꼬메오름",
+   "location": "제주특별자치도 제주시 애월읍 유수암리 일대",
+   "region": "중산간",
+   "heightAboveSeaM": 834,
+   "heightFromBaseM": null,
+   "walk": {
+    "summitMinutes": "50~60",
+    "roundTripMinutes": "120~150",
+    "text": "꼭대기까지 50~60분, 갔다 오려면 120~150분쯤 걸려요."
+   },
+   "climbMinutes": 60,
+   "difficulty": "어려움",
+   "companions": [
+    "친구",
+    "혼자"
+   ],
+   "moodTags": [
+    "숲길",
+    "탁 트인 전망",
+    "분화구",
+    "한적함"
+   ],
+   "rainOk": false,
+   "rainNote": "오르막이 길고 비 오는 날은 길이 미끄러워 위험해요.",
+   "summary": "오르는 데 한 시간 가까이 걸리는, 제대로 걷고 싶은 사람에게 맞는 큰 오름이에요.",
+   "bestSeasons": [
+    "봄",
+    "가을"
+   ],
+   "seasonNote": "새잎 나는 봄과 단풍 드는 가을에 숲길이 아름다워요.",
+   "story": null,
+   "guide": "코스가 길어 물과 간식, 겉옷을 챙기세요."
+  },
+  {
+   "id": 25,
+   "name": "물영아리오름",
+   "location": "제주특별자치도 서귀포시 남원읍 수망리",
+   "region": "중산간",
+   "heightAboveSeaM": 508,
+   "heightFromBaseM": null,
+   "walk": {
+    "summitMinutes": "20~25",
+    "roundTripMinutes": "50~60",
+    "text": "꼭대기까지 20~25분, 갔다 오려면 50~60분쯤 걸려요."
+   },
+   "climbMinutes": 25,
+   "difficulty": "보통",
+   "companions": [
+    "가족",
+    "친구",
+    "혼자"
+   ],
+   "moodTags": [
+    "습지",
+    "숲길",
+    "분화구",
+    "람사르 습지"
+   ],
+   "rainOk": false,
+   "rainNote": "나무 계단이 길고 젖으면 미끄러워요.",
+   "summary": "정상 분화구에 습지가 있는 람사르 습지 오름이에요.",
+   "bestSeasons": [
+    "봄",
+    "여름",
+    "가을"
+   ],
+   "seasonNote": "정상 분화구 습지가 초록빛이 짙은 여름에 인상적이에요.",
+   "story": null,
    "guide": null
   }
  ]
@@ -309,6 +1138,36 @@ const EN={
 6:{name:'Abu Oreum',loc:'Songdang-ri, Gujwa-eup, Jeju',story:'The name is said to come from “abu”, meaning father, comparing the neighboring oreums to a family. Cedar trees planted in a circle inside the round crater make it a popular spot for films and ads.',season:'Autumn silver grass is best; green spring and summer are lovely too.'}
 };
 const SEASON_EN={'겨울':'Winter','초봄':'Early spring','봄':'Spring','여름':'Summer','가을':'Autumn'};
+const EN2={
+"1":{"summary":"A fortress-shaped peak rising from the sea. The most famous place for sunrise.","rain":"The steps are slippery and the wind is strong. Entry may be closed in heavy rain."},
+"2":{"summary":"A western oreum known for autumn silver grass and sunsets.","rain":"No shade and strong wind, so it is hard in the rain."},
+"3":{"summary":"The “queen of oreums”, with a crater as round as a full moon.","rain":"It is steep and the path gets slippery when wet."},
+"4":{"summary":"Soft ridgelines make this eastern oreum great for photos.","rain":"There is no shelter from the wind and the grass path is slippery."},
+"5":{"summary":"Three craters and six ridges make a famous autumn silver grass spot.","rain":"The grass path is slippery and there is nowhere to shelter."},
+"6":{"summary":"A 10-minute climb to a round crater ringed by cedar trees.","rain":"It takes only 10 minutes, so it is good for a quick visit. The grass can be slippery."},
+"7":{"name":"Geomunoreum","loc":"Seonheul-ri, Jocheon-eup, Jeju","summary":"A forest-trail oreum in the UNESCO World Natural Heritage lava tube system.","rain":"The forest trail gets slippery and visits may be suspended in the rain.","season":"The forest trail is lovely with new leaves in spring and colors in autumn.","guide":"Reservations are required and courses vary a lot in length. Check the reservation and opening hours before you go."},
+"8":{"name":"Geumoreum","loc":"Geumak-ri, Hallim-eup, Jeju","summary":"A western oreum whose crater fills with water like a lake.","rain":"It takes 10 minutes and the path is well kept. Nice after the rain stops, too.","season":"Sunset over the crater lake is the prettiest."},
+"9":{"name":"Dodubong","loc":"Dodu-dong, Jeju","summary":"A very low oreum next to the airport, with views of planes and the sea.","rain":"Low and short, so an easy trip in the rain. Mind the wind.","season":"Good all year for sunrise and sea views."},
+"10":{"name":"Sarabong","loc":"Geonip-dong, Jeju","summary":"A walking oreum near downtown with sunsets and harbor views.","rain":"An easy trail close to town. Fine in light rain.","season":"Sunset over Jeju Port and the sea is lovely."},
+"11":{"name":"Byeoldobong","loc":"Hwabuk-dong, Jeju","summary":"A seaside walking oreum linked to Sarabong.","rain":"A gentle trail you can walk in light rain. Rest if the sea wind is strong.","season":"Good all year because the path runs along the sea."},
+"12":{"name":"Wondangbong","loc":"Samyang-dong, Jeju","summary":"A northern oreum climbed past a small temple and a forest path.","rain":"Short with kept-up steps, so fine in the rain.","season":"Spring and summer, when the forest is green."},
+"13":{"name":"Baegyaki Oreum","loc":"Seongeup-ri, Pyoseon-myeon, Seogwipo","summary":"A short climb from the parking lot with wide views of the inland slopes.","rain":"The grass path is slippery and there is no shelter.","season":"Autumn, when the silver grass lines the crater ridge."},
+"14":{"name":"Nopeun Oreum","loc":"Songdang-ri, Gujwa-eup, Jeju","summary":"True to its name, it looks down on the oreums around it.","rain":"It is steep and the grass path is slippery. Views are poor in rain.","season":"In autumn you can see the neighboring oreums at a glance."},
+"15":{"name":"Donggeomeunyi Oreum","loc":"Deokcheon-ri, Gujwa-eup, Jeju","summary":"A quiet Gujwa oreum with few visitors.","rain":"The dirt path turns muddy and slippery. Best avoided in the rain.","season":"Autumn silver grass and deep green in spring."},
+"16":{"name":"Jimibong","loc":"Jongdal-ri, Gujwa-eup, Jeju","summary":"Look down on the eastern sea, Seongsan Ilchulbong and Udo together.","rain":"The top is steep and the steps are slippery.","season":"On a clear day you can see Ilchulbong and Udo."},
+"17":{"name":"Malmi Oreum (Dusanbong)","loc":"Siheung-ri, Seongsan-eup, Seogwipo","summary":"A low oreum with a close-up view of Seongsan Ilchulbong.","rain":"The path gets muddy in the rain and the wind is strong.","season":"In spring, canola flowers frame Ilchulbong."},
+"18":{"name":"Songaksan","loc":"Sangmo-ri, Daejeong-eup, Seogwipo","summary":"A southern coastal oreum with a cliff-top trail looking over the sea and islands.","rain":"The sea wind is very strong and it can be dangerous in the rain.","season":"On a clear day you can see Gapado, Marado and Sanbangsan."},
+"19":{"name":"Gunsan Oreum","loc":"Changcheon-ri, Andeok-myeon, Seogwipo","summary":"A twin-peaked oreum with views of Hallasan and the sea from the top.","rain":"There are rocky sections that are slippery when wet.","season":"On a clear day you see Hallasan and the southern sea together."},
+"20":{"name":"Dansan","loc":"Sagye-ri, Andeok-myeon, Seogwipo","summary":"Also called Bagumji Oreum, with Sanbangsan and the sea in view.","rain":"The rocky steps are steep and slippery.","season":"Sanbangsan and sea views are good on clear days."},
+"21":{"name":"Yeongjusan","loc":"Susan-ri, Seongsan-eup, Seogwipo","summary":"An eastern inland oreum that is easy to climb thanks to kept-up steps.","rain":"The steps are well kept, so it is not hard in light rain.","season":"Cool in spring and summer when the forest thickens."},
+"22":{"name":"Bulgeun Oreum","loc":"Namwon-eup, Seogwipo (near Bulgeun Oreum Recreation Forest)","summary":"Climb slowly along recreation forest trails in the south.","rain":"Plenty of shade and well-kept paths, so it is fine in light rain.","season":"The cedar trail is cool and green in summer.","guide":"Check the recreation forest's entry and opening hours before you go."},
+"23":{"name":"Eoseungsaengak","loc":"Haean-dong, Jeju (1100 Road entrance)","summary":"An easier climb on the slopes of Hallasan, over 1,100 m above sea level.","rain":"The weather changes a lot and the top gets fog and strong wind.","season":"On a clear day you can see toward Hallasan and Jeju city.","guide":"Entry can be restricted during weather warnings. Bring a jacket."},
+"24":{"name":"Keun Nokkome Oreum","loc":"Yusuam-ri area, Aewol-eup, Jeju","summary":"A big oreum, nearly an hour of climbing, for people who want a real walk.","rain":"The climb is long and the path is dangerously slippery in the rain.","season":"Beautiful forest with new leaves in spring and colors in autumn.","guide":"The course is long, so bring water, snacks and a jacket."},
+"25":{"name":"Mulyeongari Oreum","loc":"Suman-ri, Namwon-eup, Seogwipo","summary":"An oreum with a Ramsar wetland in its crater at the top.","rain":"The wooden stairs are long and slippery when wet.","season":"The wetland in the crater is deepest green in summer."}
+}
+;
+Object.keys(EN2).forEach(k=>{EN[k]=Object.assign(EN[k]||{},EN2[k])});
+const TAG_EN={"계단": "Steps", "노을": "Sunset glow", "람사르 습지": "Ramsar wetland", "바다 전망": "Sea view", "부드러운 능선": "Soft ridges", "분화구": "Crater", "비행기 전망": "Plane views", "사진 명소": "Photo spot", "사찰": "Temple", "산방산 전망": "Sanbangsan view", "산책": "Easy walk", "삼나무": "Cedars", "성산일출봉 전망": "Ilchulbong view", "세계유산": "World Heritage", "숲길": "Forest trail", "습지": "Wetland", "암릉": "Rocky ridge", "억새": "Silver grass", "유채꽃": "Canola flowers", "일몰": "Sunset", "일출": "Sunrise", "자연휴양림": "Recreation forest", "탁 트인 전망": "Open views", "한라산 전망": "Hallasan view", "한적함": "Quiet", "해안 절벽": "Sea cliffs", "호수": "Lake"};
 const SEASON_KEYS=['now','봄','여름','가을','겨울'];
 const NOTE_EN='Heights and walking times differ between books and with each person’s pace. Don’t rush—take your time.';
 
@@ -320,6 +1179,7 @@ ko:{
  hello:'안녕하세요, 길잡이예요', tagline:'오늘 어디 갈지, 길잡이가 골라 드려요',
  pickLang:'어떤 말로 안내해 드릴까요?', langHint:'나중에 위쪽 버튼에서 바꿀 수 있어요.', start:'시작할게요',
  home:'홈',plan:'일정',map:'지도',soon:'지도는 곧 만나요.',
+ noneFound2:'조건에 맞는 곳이 없어요. 조건을 조금 넓혀 볼까요?',
  sayHome:(s,n)=>n?`지금은 ${s}이에요. 이 계절에 좋은 오름이 ${n}곳 있어요.`:`지금은 ${s}이에요. 딱 맞는 계절은 아니지만 가볍게 걸을 곳을 골랐어요.`,
  sayAny:'아래 조건으로 골랐어요.',
  pickTag:'오늘 길잡이가 고른 곳', seeDetail:'자세히 볼게요', addPlan:'일정에 담을게요', added:'일정에 담았어요',
@@ -337,6 +1197,28 @@ ko:{
  navStart:'길 안내 시작', showKo:'한국어 주소 보여 주기', navToast:'지도 앱을 열어요.',
  taxiLine:'기사님, 이 주소로 가 주세요.', taxiNote:'정확한 주차장 위치는 지도 앱에서 확인해 주세요.', close:'닫을게요',
  note:()=>DATA.note, back:'뒤로', switched:'한국어로 바꿨어요.', reset:'처음부터 다시 보기',
+ whoQ:'누구와 가요?', whoAny:'상관없어요', who:{혼자:'혼자',커플:'커플',가족:'가족',친구:'친구'}, rainQ:'비 오는 날', rainAny:'모두 보기', rainOnlyOpt:'☔ 비 와도 갈 만한 곳만',
+ rainOkChip:'☔ 비 와도 OK', rainNo:'비 오는 날은 피하세요', rainBanner:'비 올 확률이 높아요. 비 와도 갈 만한 곳만 볼까요?', rainBannerBtn:'비 와도 갈 만한 곳만 보기', rainBannerOn:'비 와도 갈 만한 곳만 골랐어요.',
+ diff:{쉬움:'쉬움',보통:'보통',어려움:'어려움'}, regionN:{동:'동쪽',서:'서쪽',남:'남쪽',북:'북쪽',중산간:'중산간'}, seasonTip:'계절 팁', withWho:'어울리는 동행', rainTitle:'비 오는 날',
+ moreHint:n=>`전체 ${n}곳은 조건 바꾸기에서 볼 수 있어요.`, relax:'조건 초기화', guideTitle:'알아 두세요',
+ quizBtn:'취향 4가지만 알려 주세요', quizGo:'취향 고르기', quizTitle:'취향 고르기', quizPrev:'이전 질문', quizHome:'홈으로', quizDone:'추천 받기',
+ quizSay:['누구와 가나요?','얼마나 걸을 수 있나요?','시간은 얼마나 있나요?','어떤 풍경을 보고 싶나요?'],
+ quizSub:['어울리는 곳을 골라 드릴게요.','꼭대기까지 걷는 시간이에요.','다녀오는 데 쓸 수 있는 시간이에요.','하나만 골라 주세요.'],
+ q2:{'20':['가볍게','꼭대기까지 20분 안에'],'30':['보통','꼭대기까지 30분 안에'],'any':['오래도 괜찮아요','꼭대기까지 40분 넘어도 돼요']},
+ q3:{'60':['1시간 안에','다녀오는 데 60분 이하'],'120':['2시간쯤','120분 이하'],'any':['넉넉해요','시간 제한 없이']},
+ q4:{'any':['상관없어요',''],'sea':['바다 전망','탁 트인 바다'],'silver':['억새','가을 억새 능선'],'sun':['일출·노을','해 뜨고 해 질 때'],'forest':['숲길','그늘 있는 숲'],'crater':['분화구·호수','둥근 분화구, 호수, 습지']},
+ sceneMatch:'풍경이 맞아요', totalL:'시간', sceneL:'풍경',
+ resTitle:'추천 3곳', resSay:'취향에 맞는 3곳을 골랐어요.', resSub:'점수가 높은 순서예요.', whyL:'왜 추천했나요?', rankN:n=>`${n}위`, scoreL:(n,m)=>m?`점수 ${n}/${m}`:'점수 없음', retake:'취향 다시 고르기', goHome:'홈으로',
+ noPrefs:'고른 조건이 없어서 가볍게 걸을 수 있는 곳부터 골랐어요.', noMatch:'고른 조건에 딱 맞는 곳은 없지만 가장 가까운 곳이에요.',
+ whyWho:w=>({혼자:'혼자 가기 좋고',커플:'커플이 가기 좋고',가족:'가족과 가기 좋고',친구:'친구와 가기 좋고'})[w],
+ whyWhoEnd:w=>({혼자:'혼자 가기 좋아요',커플:'커플이 가기 좋아요',가족:'가족과 가기 좋아요',친구:'친구와 가기 좋아요'})[w],
+ whyStam:(s,lim)=>`꼭대기까지 ${s}분이라 ${lim==='20'?'가볍게 걸을 수 있':'부담 없이 오를 수 있'}`,
+ whyTime:(r,T)=>`왕복 ${r}분이라 ${T==='60'?'1시간':'2시간'} 안에 다녀올 수 있`,
+ silverNote:'억새는 가을이 제철이에요. 지금은 억새를 보기 어려워서, 다른 조건을 더 크게 봤어요.',
+ whySeason:n=>[`지금 ${n}에 가기 좋고`,`지금 ${n}에 가기 좋아요`], whySilverOff:['억새 명소지만 억새는 가을이 제철이라 지금은 아쉽고','억새 명소지만 억새는 가을이 제철이라 지금은 아쉬워요'],
+ whyScene:k=>({sea:['바다 전망이 좋고','바다 전망이 좋아요'],silver:['억새를 볼 수 있고','억새를 볼 수 있어요'],sun:['해 뜨고 지는 풍경이 좋고','해 뜨고 지는 풍경이 좋아요'],forest:['숲길을 걸을 수 있고','숲길을 걸을 수 있어요'],crater:['분화구나 호수를 볼 수 있고','분화구나 호수를 볼 수 있어요']})[k],
+ aiTitle:'AI 추천', aiOff:'연결 안 함 · 지금은 규칙 추천을 보여 드려요.', aiAsk:'AI에게 추천 받기', aiLoading:'AI가 고르는 중이에요.', aiOkNote:'AI가 골랐어요. 오름 정보는 oreums.json 안에서만 골랐어요.',
+ aiFail:'AI가 답하지 못했어요. 규칙 추천을 보여 드려요.', aiBadId:'AI 답이 올바르지 않았어요. 규칙 추천을 보여 드려요.', aiWhy:'AI의 추천 이유', aiCourse:'코스 설명', aiTag:'AI 추천', aiBack:'규칙 추천 보기', aiNote:'AI가 알려요',
  sname:{겨울:'겨울',봄:'봄',여름:'여름',가을:'가을'}, rng:s=>s
 },
 en:{
@@ -362,12 +1244,33 @@ en:{
  navStart:'Start navigation', showKo:'Show address in Korean', navToast:'Opening your map app.',
  taxiLine:'기사님, 이 주소로 가 주세요.', taxiNote:'Please check the exact parking spot in your map app.', close:'Close',
  note:()=>NOTE_EN, back:'Back', switched:'Switched to English.', reset:'Start over',
+ whoQ:'Who is going?', whoAny:'Any', who:{혼자:'Solo',커플:'Couple',가족:'Family',친구:'Friends'}, rainQ:'Rainy day', rainAny:'Show all', rainOnlyOpt:'☔ Only spots that work in rain',
+ rainOkChip:'☔ OK in rain', rainNo:'Best avoided in rain', rainBanner:'Rain is likely. Want to see only spots that work in the rain?', rainBannerBtn:'Rain-friendly only', rainBannerOn:'Showing only spots that work in the rain.',
+ diff:{쉬움:'Easy',보통:'Moderate',어려움:'Hard'}, regionN:{동:'East',서:'West',남:'South',북:'North',중산간:'Inland slopes'}, seasonTip:'Season tip', withWho:'Good for', rainTitle:'Rainy day',
+ moreHint:n=>`See all ${n} in Change conditions.`, relax:'Reset conditions', guideTitle:'Good to know',
+ quizBtn:'Tell me 4 things', quizGo:'Set preferences', quizTitle:'Your preferences', quizPrev:'Previous', quizHome:'Back home', quizDone:'Get my picks',
+ quizSay:['Who is going?','How far can you walk?','How much time do you have?','What view do you want?'],
+ quizSub:["I'll pick spots that suit you.",'Time to the summit.','Time you can spend out and back.','Pick one.'],
+ q2:{'20':['Easy','Summit within 20 min'],'30':['Moderate','Summit within 30 min'],'any':["I don't mind",'Over 40 min is fine']},
+ q3:{'60':['Within 1 hour','60 min or less out and back'],'120':['About 2 hours','120 min or less'],'any':['Plenty','No time limit']},
+ q4:{'any':['Any','' ],'sea':['Sea view','Wide open sea'],'silver':['Silver grass','Autumn ridges'],'sun':['Sunrise · sunset','Sun coming up or down'],'forest':['Forest trail','Shady woods'],'crater':['Crater · lake','Round crater, lake, wetland']},
+ sceneMatch:'Matches your view', totalL:'Time', sceneL:'View',
+ resTitle:'Top 3 picks', resSay:'Here are 3 spots that fit you.', resSub:'Highest score first.', whyL:'Why this one?', rankN:n=>`#${n}`, scoreL:(n,m)=>m?`Score ${n}/${m}`:'No score', retake:'Change preferences', goHome:'Back home',
+ noPrefs:'You picked no conditions, so I started with easy walks.', noMatch:'Nothing matches exactly, but this is the closest.',
+ whyWho:w=>({혼자:'good to go solo',커플:'good for couples',가족:'good for families',친구:'good with friends'})[w],
+ whyStam:(s,lim)=>`${s} min to the summit, ${lim==='20'?'an easy walk':'a comfortable climb'}`,
+ whyTime:(r,T)=>`${r} min round trip, within ${T==='60'?'1 hour':'2 hours'}`,
+ silverNote:'Silver grass peaks in autumn and is hard to see now, so I weighed your other answers more.',
+ whySeason:n=>`good in ${n}`, whySilverOff:'known for silver grass, but it peaks in autumn, so not now',
+ whyScene:k=>({sea:'sea views',silver:'silver grass',sun:'sunrise and sunset views',forest:'forest trails',crater:'craters and lakes'})[k],
+ aiTitle:'AI picks', aiOff:'Not connected · showing the rule-based picks.', aiAsk:'Ask the AI', aiLoading:'The AI is choosing.', aiOkNote:'Chosen by the AI, only from the oreums in oreums.json.',
+ aiFail:"The AI could not answer. Showing the rule-based picks.", aiBadId:'The AI answer was not valid. Showing the rule-based picks.', aiWhy:'Why the AI chose this', aiCourse:'About the course', aiTag:'AI pick', aiBack:'Show rule-based picks', aiNote:'The AI says',
  sname:{겨울:'winter',봄:'spring',여름:'summer',가을:'autumn'}, rng:s=>s.replace('~','–')
 }};
 
 /* ===== 상태 ===== */
 const KEY='jeju-index';
-let S={lang:null,season:'now',time:'30',plan:[]};
+let S={lang:null,season:'now',time:'30',who:'any',rainOnly:false,total:'any',scene:'any',plan:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 // 계절·걷는 시간 조건은 저장하지 않는다: 다시 열면 항상 "지금(현재 계절)"부터 시작
 S.season='now';S.time='30';
@@ -379,7 +1282,7 @@ const t=(k,...a)=>{const v=L[lang()][k];return typeof v==='function'?v(...a):v};
 const isKo=()=>lang()==='ko';
 const byId=id=>DATA.oreums.find(o=>o.id==id);
 const HUE={1:['#1c68a8','#2476b8'],2:['#a0522d','#ad5a28'],3:['#6b4aa0','#7c58b4'],4:['#1f7a4f','#268556'],5:['#8a6a1d','#94701b'],6:['#0f5c66','#1b7480']};
-const grad=o=>`linear-gradient(150deg,${HUE[o.id][0]},${HUE[o.id][1]})`;
+const grad=o=>{const h=HUE[o.id]||HUE[(o.id-1)%6+1];return `linear-gradient(150deg,${h[0]},${h[1]})`};
 
 /* ===== 오름 도우미 ===== */
 const nums=s=>(String(s).match(/\d+/g)||[]).map(Number);
@@ -395,13 +1298,21 @@ const curName=()=>L[lang()].sname[curKey()];
 const tokens=key=>key==='now'?curTokens():key==='봄'?['초봄','봄']:[key];
 const matches=(o,key)=>o.bestSeasons.some(x=>tokens(key).includes(x));
 const limit=()=>S.time==='any'?999:+S.time;
+const SCENE={sea:['바다 전망'],silver:['억새'],sun:['일출','노을','일몰'],forest:['숲길','삼나무','자연휴양림'],crater:['분화구','호수','습지','람사르 습지']};
+const sceneOk=o=>S.scene==='any'||o.moodTags.some(x=>SCENE[S.scene].includes(x));
 function ranked(){
-  return DATA.oreums.filter(o=>rng(o).s<=limit()).map(o=>({o,ok:matches(o,S.season)}))
-    .sort((a,b)=>(b.ok-a.ok)||rng(a.o).s-rng(b.o).s||a.o.id-b.o.id);
+  const tot=S.total==='any'?999:+S.total;
+  return DATA.oreums.filter(o=>rng(o).s<=limit()&&rng(o).r<=tot&&(S.who==='any'||o.companions.includes(S.who))&&(!S.rainOnly||o.rainOk)).map(o=>({o,ok:matches(o,S.season),sc:S.scene!=='any'&&sceneOk(o)}))
+    .sort((a,b)=>(b.sc-a.sc)||(b.ok-a.ok)||rng(a.o).s-rng(b.o).s||a.o.id-b.o.id);
 }
 const addT=(tm,m)=>{const[h,mi]=tm.split(':').map(Number),x=h*60+mi+m;return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
 const seasonLabel=k=>k==='now'?t('seasonNow',curName()):L[lang()].sname[k];
-const condLabel=()=>`${seasonLabel(S.season)} · ${S.time==='20'?t('t20'):S.time==='30'?t('t30'):t('tAny')}`;
+const condLabel=()=>[seasonLabel(S.season),S.time==='20'?t('t20'):S.time==='30'?t('t30'):t('tAny'),S.who!=='any'?t('who')[S.who]:null,S.rainOnly?t('rainOkChip'):null,S.total!=='any'?t('q3')[S.total][0]:null,S.scene!=='any'?t('q4')[S.scene][0]:null].filter(Boolean).join(' · ');
+const sumTxt=o=>isKo()?o.summary:EN[o.id].summary;
+const rainTxt=o=>isKo()?o.rainNote:EN[o.id].rain;
+const tagTxt=x=>isKo()?x:(TAG_EN[x]||x);
+const diffChip=o=>`<span class="chip c-gray">${t('diff')[o.difficulty]}</span>`;
+const rainChip=o=>o.rainOk?`<span class="chip c-rain">${t('rainOkChip')}</span>`:'';
 const avatar=()=>`<div class="av"><svg viewBox="70 12 160 165"><use href="#head"/></svg></div>`;
 const say=(txt,sub)=>`<div class="bubble">${avatar()}<div class="say">${txt}${sub?`<small>${sub}</small>`:''}</div></div>`;
 const walkChips=o=>{const r=rng(o);return `<span class="chip c-route">${r.sTxt}${t('min')} · ${t('summitS')}</span><span class="chip c-route">${r.rTxt}${t('min')} · ${t('roundTrip')}</span>`};
@@ -471,37 +1382,185 @@ V.lang=()=>{
    <button class="btn pri block" style="margin-top:6px" data-act="start" data-v="${cur}">${L[cur].start}</button>
    <div class="sub" style="text-align:center;margin-top:10px">${L[cur].langHint}</div>`;
 };
+function rainBanner(){
+  const hi=W.st==='ok'&&W.data&&W.data.rain>=50;
+  if(!hi) return '';
+  return S.rainOnly?`<div class="card stripe" style="border-left-color:#1c68a8">☔ <b>${t('rainBannerOn')}</b></div>`:`<div class="card stripe" style="border-left-color:#1c68a8">☔ <b>${t('rainBanner')}</b><div style="margin-top:8px"><button class="btn pri block" data-act="rain" data-v="1">${t('rainBannerBtn')}</button></div></div>`;
+}
 V.home=()=>{
   const list=ranked(), n=list.filter(x=>x.ok).length, top=list[0];
   let body;
   if(top){const o=top.o,inPlan=S.plan.some(p=>p.id===o.id);
     body=`<div class="pick"><span class="tag">${t('pickTag')}</span><h3>${nm(o)}</h3><div class="sub">${nm2(o)?nm2(o)+' · ':''}${locTxt(o)}</div>
     <div style="margin-top:8px">${walkChips(o)}${seasonChips(o)}</div>
-    <div class="sub">${t('seasonLine',top.ok,curName())}</div>
+    <div class="sub">${top.sc?t('sceneMatch')+' · ':''}${t('seasonLine',top.ok,curName())}</div>
     <div class="acts"><button class="btn white block" data-act="go" data-v="place/${o.id}">${t('seeDetail')} →</button>
      <button class="btn line block" data-act="add" data-v="${o.id}">${inPlan?'✓ '+t('added'):t('addPlan')}</button></div></div>`;
-  } else {body=`<div class="empty">${t('noneFound')}</div>`;charPose('think',6000)}
+  } else {body=`<div class="empty">${t('noneFound2')}<br><button class="link" data-act="relax">${t('relax')}</button></div>`;charPose('think',6000)}
   const rest=list.slice(1);
   initWeather();
   return weatherCard()+`<div class="homehero"><svg viewBox="0 0 300 400"><use href="#char"/></svg><div class="hsay">${t('sayHome',curName(),n)}<small>${t('sayAny')}</small></div></div>`+
    `<div class="cond"><div class="grow"><div class="sub">${t('condTitle')}</div><b>${condLabel()}</b></div><button class="link" data-act="go" data-v="cond">${t('changeCond')}</button></div>
-   <div style="height:12px"></div>${body}
-   ${rest.length?`<h2>${t('others')}</h2>`+rest.map(x=>listCard(x)).join(''):''}
+   <div style="height:12px"></div><button class="btn ghost block" style="margin-bottom:12px" data-act="quiz">🧭 ${t('quizBtn')}</button>${rainBanner()}${body}
+   ${rest.length?`<h2>${t('others')}</h2>`+rest.slice(0,5).map(x=>listCard(x)).join('')+(rest.length>5?`<div class="sub" style="text-align:center">${t('moreHint',list.length)}</div>`:''):''}
    <div style="text-align:center;margin-top:12px"><button class="link" data-act="reset">${t('reset')}</button></div>`;
 };
-function listCard({o,ok}){
+function listCard({o,ok,sc}){
   return `<div class="card click stripe s-route" data-act="go" data-v="place/${o.id}"><div class="row"><div class="dot" style="background:${grad(o)}">${o.heightAboveSeaM}<small>m</small></div><div class="grow"><b>${nm(o)}</b><div class="sub">${locTxt(o)}</div>
-   <div style="margin-top:5px">${ok?`<span class="chip c-weather">${S.season==='now'?t('nowGood'):t('seasonGood')}</span>`:''}<span class="chip c-route">${rng(o).sTxt}${t('min')} · ${t('summitS')}</span></div></div></div></div>`;
+   <div style="margin-top:5px">${sc?`<span class="chip c-rain">${t('sceneMatch')}</span>`:''}${ok?`<span class="chip c-weather">${S.season==='now'?t('nowGood'):t('seasonGood')}</span>`:''}<span class="chip c-route">${rng(o).sTxt}${t('min')} · ${t('summitS')}</span>${diffChip(o)}${rainChip(o)}</div></div></div></div>`;
 }
 V.cond=()=>{
   const list=ranked();
   const sOpts=SEASON_KEYS.map(k=>`<button class="opt ${S.season===k?'on':''}" data-act="season" data-v="${k}">${seasonLabel(k)}</button>`).join('');
   const tOpts=[['20',t('t20')],['30',t('t30')],['any',t('tAny')]].map(([k,l])=>`<button class="opt ${S.time===k?'on':''}" data-act="time" data-v="${k}">${l}</button>`).join('');
+  const wOpts=[['any',t('whoAny')],...['혼자','커플','가족','친구'].map(k=>[k,t('who')[k]])].map(([k,l])=>`<button class="opt ${S.who===k?'on':''}" data-act="who" data-v="${k}">${l}</button>`).join('');
+  const rOpts=[['0',t('rainAny'),!S.rainOnly],['1',t('rainOnlyOpt'),S.rainOnly]].map(([k,l,on])=>`<button class="opt ${on?'on':''}" data-act="rain" data-v="${k}">${l}</button>`).join('');
   return `<div class="groupt" style="margin-top:0">${t('condSeason')}</div><div class="opts">${sOpts}</div>
    <div class="groupt">${t('condTime')}</div><div class="opts">${tOpts}</div>
+   <div class="groupt">${t('whoQ')}</div><div class="opts">${wOpts}</div>
+   <div class="groupt">${t('rainQ')}</div><div class="opts">${rOpts}</div>
    <h2>${t('resultN',list.length)}</h2>
-   ${list.length?list.map(listCard).join(''):`<div class="empty">${t('noneFound')}</div>`}
+   ${list.length?list.map(listCard).join(''):`<div class="empty">${t('noneFound2')}<br><button class="link" data-act="relax">${t('relax')}</button></div>`}
    <div class="stickyb"><button class="btn pri block" data-act="go" data-v="home">${t('useThese')} (${list.length})</button></div>`;
+};
+
+
+
+/* ===== AI 추천 연결 (설정은 config.js, 고정 지시는 prompts/system-prompt.md) ===== */
+const AI=Object.assign({mode:'off',endpoint:'',model:'',timeoutMs:15000,systemPromptPath:'prompts/system-prompt.md',picks:3},window.JEJU_AI_CONFIG||{});
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const aiReady=()=>AI.mode==='proxy'&&/^https?:\/\//.test(AI.endpoint||'');
+let AIS={st:'idle',picks:null,note:'',err:null,key:''};
+let SYSTEM_PROMPT=null;
+const aiKey=()=>JSON.stringify([S.who,S.time,S.total,S.scene,S.rainOnly,S.lang]);
+/* 보내는 요청: system(고정 지시) + input(취향 + 후보 오름) */
+function buildAiInput(){
+  return {
+    language:S.lang||'ko',
+    today:{date:new Date().toISOString().slice(0,10),season:curKey()},
+    preferences:{
+      companion:S.who==='any'?null:S.who,
+      maxSummitMinutes:S.time==='any'?null:+S.time,
+      maxRoundTripMinutes:S.total==='any'?null:+S.total,
+      scene:S.scene==='any'?null:S.scene,
+      rainOnly:!!S.rainOnly
+    },
+    candidates:DATA.oreums.map(o=>({
+      id:o.id,name:o.name,region:o.region,heightAboveSeaM:o.heightAboveSeaM,
+      summitMinutes:o.walk.summitMinutes,roundTripMinutes:o.walk.roundTripMinutes,
+      difficulty:o.difficulty,companions:o.companions,moodTags:o.moodTags,rainOk:o.rainOk,
+      bestSeasons:o.bestSeasons,summary:o.summary,needsCheck:(o.needsCheck||[]).map(n=>n.field)
+    }))
+  };
+}
+/* 받은 답 검사: 3곳, id는 oreums.json 안에서만, 같은 곳 두 번 금지, 이유 필수 */
+function parseAiAnswer(j){
+  if(!j||!Array.isArray(j.picks)) throw new Error('format');
+  const ids=new Set(), out=[];
+  for(const p of j.picks){
+    const id=Number(p&&p.id); const o=byId(id);
+    if(!o) throw new Error('badid');
+    if(ids.has(id)) throw new Error('dup'); ids.add(id);
+    if(typeof p.reason!=='string'||!p.reason.trim()) throw new Error('reason');
+    out.push({o,reason:p.reason.trim(),course:typeof p.course==='string'?p.course.trim():''});
+  }
+  if(out.length!==AI.picks) throw new Error('count');
+  return {picks:out,note:typeof j.note==='string'?j.note.trim():''};
+}
+async function askAI(){
+  const key=aiKey(); AIS={st:'loading',picks:null,note:'',err:null,key}; render();
+  const ctl=new AbortController(); const timer=setTimeout(()=>ctl.abort(),AI.timeoutMs);
+  try{
+    if(SYSTEM_PROMPT===null){const r=await fetch(AI.systemPromptPath,{signal:ctl.signal}); if(!r.ok) throw new Error('prompt'); SYSTEM_PROMPT=await r.text()}
+    const res=await fetch(AI.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
+      body:JSON.stringify({model:AI.model||undefined,system:SYSTEM_PROMPT,input:buildAiInput()})});
+    if(!res.ok) throw new Error('http '+res.status);
+    const parsed=parseAiAnswer(await res.json());
+    if(aiKey()!==key) return;                       // 그 사이 취향이 바뀌었으면 버림
+    AIS={st:'ok',picks:parsed.picks,note:parsed.note,err:null,key};
+  }catch(e){
+    if(aiKey()!==key) return;
+    AIS={st:'fail',picks:null,note:'',err:/badid|dup|reason|count|format/.test(e.message)?'bad':'fail',key};
+  }finally{clearTimeout(timer)}
+  if(CUR==='result') render();
+}
+
+/* ===== 규칙 추천: 맞을 때마다 점수 (docs/추천규칙.md) ===== */
+const PTS={who:3,stam:3,time:2,scene:3,season:2,silverOff:1};
+function recommend(){
+  const silverOff=S.scene==='silver'&&curKey()!=='가을';   // 억새는 가을이 제철
+  const rows=DATA.oreums.filter(o=>!S.rainOnly||o.rainOk).map(o=>{
+    const r=rng(o); let score=0,max=PTS.season; const hit={};
+    if(S.who!=='any'){max+=PTS.who; if(o.companions.includes(S.who)){score+=PTS.who;hit.who=true}}
+    if(S.time!=='any'){max+=PTS.stam; if(r.s<=+S.time){score+=PTS.stam;hit.stam=true}}
+    if(S.total!=='any'){max+=PTS.time; if(r.r<=+S.total){score+=PTS.time;hit.time=true}}
+    if(S.scene!=='any'){max+=PTS.scene; if(sceneOk(o)){score+=silverOff?PTS.silverOff:PTS.scene;hit.scene=true;if(silverOff)hit.silverOff=true}}
+    const ok=matches(o,'now'); if(ok){score+=PTS.season;hit.season=true}
+    return {o,score,max,hit,ok,r};
+  });
+  const longFirst=S.time==='any';                       // "오래도 괜찮아요"면 긴 코스를 먼저
+  rows.sort((a,b)=>(b.score-a.score)||(longFirst?b.r.s-a.r.s:a.r.s-b.r.s)||a.o.id-b.o.id);
+  // 3곳 고르기: 점수가 높은 순, 이미 고른 곳과 같은 지역이면 고를 때만 1점 감점(보이는 점수는 그대로)
+  const pick=[]; const pool=rows.slice();
+  while(pick.length<3&&pool.length){
+    let bi=0,bv=-1e9;
+    pool.forEach((x,i)=>{const v=x.score-pick.filter(y=>y.o.region===x.o.region).length; if(v>bv){bv=v;bi=i}});
+    pick.push(pool.splice(bi,1)[0]);
+  }
+  return pick.map(x=>Object.assign(x,{why:whyLine(x)}));
+}
+function whyLine(x){
+  const ko=isKo(), parts=[];
+  if(x.hit.who) parts.push(ko?[t('whyWho',S.who),t('whyWhoEnd',S.who)]:t('whyWho',S.who));
+  if(x.hit.stam) parts.push(ko?[t('whyStam',x.r.s,S.time)+'고',t('whyStam',x.r.s,S.time)+'어요']:t('whyStam',x.r.s,S.time));
+  if(x.hit.time) parts.push(ko?[t('whyTime',x.r.r,S.total)+'고',t('whyTime',x.r.r,S.total)+'어요']:t('whyTime',x.r.r,S.total));
+  if(x.hit.scene) parts.push(x.hit.silverOff?t('whySilverOff'):t('whyScene',S.scene));
+  if(x.hit.season) parts.push(t('whySeason',curName()));
+  if(!parts.length) return x.max>PTS.season?t('noMatch'):t('noPrefs');
+  if(ko) return parts.map((p,i)=>i<parts.length-1?p[0]:p[1]).join(', ')+'.';
+  const cap=parts.join('; ');return cap.charAt(0).toUpperCase()+cap.slice(1)+'.';
+}
+function aiCard(){
+  if(AIS.key&&AIS.key!==aiKey()) AIS={st:'idle',picks:null,note:'',err:null,key:''};
+  let body;
+  if(!aiReady()) body=`<div class="sub">${t('aiOff')}</div><button class="btn ghost block" style="margin-top:8px;opacity:.55" disabled>${t('aiAsk')}</button>`;
+  else if(AIS.st==='loading') body=`<div class="sub">⏳ ${t('aiLoading')}</div>`;
+  else if(AIS.st==='ok') body=`<div class="sub">${t('aiOkNote')}</div>${AIS.note?`<div style="margin-top:6px"><b>${t('aiNote')}</b> ${esc(AIS.note)}</div>`:''}`;
+  else if(AIS.st==='fail') body=`<div class="sub" style="color:#a32222;font-weight:700">${AIS.err==='bad'?t('aiBadId'):t('aiFail')}</div><button class="btn ghost block" style="margin-top:8px" data-act="ai">${t('aiAsk')}</button>`;
+  else body=`<button class="btn pri block" data-act="ai">${t('aiAsk')}</button>`;
+  return `<div class="card stripe" style="border-left-color:#8a5cc7"><b>🤖 ${t('aiTitle')}</b>${body}</div>`;
+}
+V.result=()=>{
+  const useAi=aiReady()&&AIS.st==='ok'&&AIS.key===aiKey();
+  const list=useAi?AIS.picks.map(x=>({o:x.o,ai:x})):recommend();
+  return `${say(t('resSay'),useAi?'':t('resSub'))}
+   <div class="cond" style="margin-bottom:12px"><div class="grow"><div class="sub">${t('condTitle')}</div><b>${condLabel()}</b></div></div>
+   ${S.scene==='silver'&&curKey()!=='가을'?`<div class="card stripe" style="border-left-color:#1c68a8">🌾 ${t('silverNote')}</div>`:''}
+   ${aiCard()}
+   ${list.map((x,i)=>{const o=x.o,inPlan=S.plan.some(p=>p.id===o.id);return `<div class="rcard"><div class="rtop"><span class="rank">${t('rankN',i+1)}</span>${x.ai?`<span class="chip c-park">🤖 ${t('aiTag')}</span>`:`<span class="sub" style="font-weight:800">${t('scoreL',x.score,x.max)}</span>`}</div>
+     <div class="row"><div class="dot" style="background:${grad(o)}">${o.heightAboveSeaM}<small>m</small></div><div class="grow"><b style="font-size:18px">${nm(o)}</b><div class="sub">${locTxt(o)}</div></div></div>
+     <div style="margin-top:6px">${walkChips(o)}${diffChip(o)}${rainChip(o)}</div>
+     ${x.ai?`<div class="why"><b>${t('aiWhy')}</b> ${esc(x.ai.reason)}</div>${x.ai.course?`<div class="why" style="background:#f1ecf8"><b>${t('aiCourse')}</b> ${esc(x.ai.course)}</div>`:''}`:`<div class="why"><b>${t('whyL')}</b> ${x.why}</div>`}
+     <div style="display:grid;gap:8px;margin-top:10px"><button class="btn pri block" data-act="go" data-v="place/${o.id}">${t('seeDetail')} →</button>
+     <button class="btn ${inPlan?'done':'ghost'} block" data-act="add" data-v="${o.id}">${inPlan?'✓ '+t('added'):t('addPlan')}</button></div></div>`}).join('')}
+   <div class="qnav"><button class="link" data-act="quiz">‹ ${t('retake')}</button><button class="link" data-act="tab" data-v="home">${t('goHome')}</button></div>`;
+};
+
+let QI=0;
+V.quiz=()=>{
+  const i=QI, n=4;
+  const opts=[
+    ['혼자','커플','가족','친구'].map(k=>[k,t('who')[k],'']).concat([['any',t('whoAny'),'']]),
+    ['20','30','any'].map(k=>[k,t('q2')[k][0],t('q2')[k][1]]),
+    ['60','120','any'].map(k=>[k,t('q3')[k][0],t('q3')[k][1]]),
+    ['sea','silver','sun','forest','crater','any'].map(k=>[k,t('q4')[k][0],t('q4')[k][1]])
+  ][i];
+  const cur=[S.who,S.time,S.total,S.scene][i];
+  const icons=[{혼자:'🚶',커플:'💑',가족:'👨‍👩‍👧',친구:'🧑‍🤝‍🧑',any:'🙂'},{'20':'🍃','30':'🥾','any':'⛰️'},{'60':'⏱️','120':'🕑','any':'☀️'},{sea:'🌊',silver:'🌾',sun:'🌅',forest:'🌲',crater:'🌋',any:'🙂'}][i];
+  return `<div class="qprog"><b>${i+1}/${n}</b><div class="qbar"><div style="width:${(i+1)/n*100}%"></div></div></div>
+   ${say(t('quizSay')[i],t('quizSub')[i])}
+   <div class="qopts">${opts.map(([k,l,sub])=>`<button class="qopt ${cur===k?'on':''}" data-act="qpick" data-v="${k}"><span class="qi" aria-hidden="true">${icons[k]||'•'}</span><span><b>${l}</b>${sub?`<small>${sub}</small>`:''}</span></button>`).join('')}</div>
+   <div class="qnav"><button class="link" data-act="qprev">‹ ${i===0?t('quizHome'):t('quizPrev')}</button>${i===n-1?`<button class="btn pri" data-act="qdone">${t('quizDone')}</button>`:''}</div>`;
 };
 V.plan=()=>{
   const items=[...S.plan].sort((a,b)=>a.time.localeCompare(b.time));
@@ -518,12 +1577,16 @@ V.place=id=>{
   const o=byId(id); if(!o) return '';
   const r=rng(o), inPlan=S.plan.some(p=>p.id===o.id), ok=matches(o,'now'), ko=isKo();
   return `<div class="photo" style="background:${grad(o)}">⛰️<small>${t('height')} ${o.heightAboveSeaM}${t('m')}</small></div>
-   <div style="font-size:22px;font-weight:900">${nm(o)}</div><div class="sub" style="margin-bottom:8px">${nm2(o)?nm2(o)+' · ':''}${locTxt(o)}</div>
+   <div style="font-size:22px;font-weight:900">${nm(o)}</div><div class="sub" style="margin-bottom:6px">${nm2(o)?nm2(o)+' · ':''}${locTxt(o)} · ${t('regionN')[o.region]}</div>
+   <div style="font-weight:700;margin-bottom:8px">${sumTxt(o)}</div>
+   <div style="margin-bottom:6px">${diffChip(o)}${rainChip(o)}</div>
    <div class="kv"><div><b>${r.sTxt}${t('min')}</b><span>${t('summit')}</span></div><div><b>${r.rTxt}${t('min')}</b><span>${t('roundTrip')}</span></div><div><b>${o.heightAboveSeaM}${t('m')}</b><span>${t('height')}</span></div></div>
    ${say(t('guideLine',r),t('seasonLine',ok,curName()))}
    <div style="margin-bottom:10px"><span class="sub">${t('bestSeason')}: </span>${seasonChips(o)}</div>
-   <div class="quote"><div class="who">📖 ${t('hmStory')}</div>${ko?o.story:EN[o.id].story}<div class="sub" style="margin-top:6px">${ko?o.seasonNote:EN[o.id].season}</div></div>
-   ${o.guide?`<div class="quote" style="background:#eef6fb;border-color:#cfe3f1"><div class="who" style="color:#1c68a8">⚠️ ${t('hmTip')}</div>${ko?o.guide:EN[o.id].guide}</div>`:''}
+   <div class="card"><b>${t('withWho')}</b> <span class="sub">${o.companions.map(x=>t('who')[x]).join(' · ')}</span><div style="margin-top:6px">${o.moodTags.map(x=>`<span class="tg">${tagTxt(x)}</span>`).join('')}</div></div>
+   <div class="card stripe" style="border-left-color:${o.rainOk?'#1c68a8':'#5b6b73'}"><b>${t('rainTitle')}</b> · ${o.rainOk?t('rainOkChip'):t('rainNo')}<div class="sub">${rainTxt(o)}</div></div>
+   ${o.story?`<div class="quote"><div class="who">📖 ${t('hmStory')}</div>${ko?o.story:EN[o.id].story}<div class="sub" style="margin-top:6px">${ko?o.seasonNote:EN[o.id].season}</div></div>`:`<div class="card"><b>${t('seasonTip')}</b><div class="sub">${ko?o.seasonNote:EN[o.id].season}</div></div>`}
+   ${o.guide?`<div class="quote" style="background:#eef6fb;border-color:#cfe3f1"><div class="who" style="color:#1c68a8">⚠️ ${o.story?t('hmTip'):t('guideTitle')}</div>${ko?o.guide:EN[o.id].guide}</div>`:''}
    <div style="display:grid;gap:8px;margin-top:12px">
     <button class="btn ${inPlan?'done':'pri'} block" data-act="add" data-v="${o.id}">${inPlan?'✓ '+t('added'):t('addPlan')}</button>
     <button class="btn ghost block" data-act="nav" data-v="${o.id}">${t('navStart')}</button>
@@ -534,7 +1597,7 @@ V.map=()=>say(t('soon'));
 
 /* ===== 라우팅 ===== */
 let CUR='lang',STACK=['lang'];
-const TITLES={lang:'제주 길잡이',home:'제주 길잡이',cond:{ko:'조건 바꾸기',en:'Change conditions'},plan:{ko:'오늘 일정이에요',en:"Today's plan"},place:{ko:'장소 카드',en:'Place card'},map:{ko:'지도',en:'Map'}};
+const TITLES={lang:'제주 길잡이',home:'제주 길잡이',quiz:{ko:'취향 고르기',en:'Your preferences'},result:{ko:'추천 3곳',en:'Top 3 picks'},cond:{ko:'조건 바꾸기',en:'Change conditions'},plan:{ko:'오늘 일정이에요',en:"Today's plan"},place:{ko:'장소 카드',en:'Place card'},map:{ko:'지도',en:'Map'}};
 function go(h,replace){ if(replace&&STACK.length)STACK[STACK.length-1]=h; else STACK.push(h); CUR=h; render(); window.scrollTo(0,0)}
 function back(){ if(STACK.length<=1){go('home',true);return} STACK.pop(); CUR=STACK[STACK.length-1]; render(); window.scrollTo(0,0)}
 function render(){
@@ -549,7 +1612,7 @@ function render(){
   document.querySelectorAll('#main [data-act]').forEach(e=>{if(!['BUTTON','INPUT'].includes(e.tagName)){e.tabIndex=0;e.setAttribute('role','button')}});
   const tabs=[['home','🏠',t('home')],['plan','🗓️',t('plan')]];
   $('#tabs').style.display=n==='lang'?'none':'flex';
-  $('#tabs').innerHTML=tabs.map(([k,i,l])=>`<button class="${k===n||(k==='home'&&(n==='cond'||n==='place'))?'on':''}" data-act="tab" data-v="${k}"><span class="i" aria-hidden="true">${i}</span>${l}</button>`).join('');
+  $('#tabs').innerHTML=tabs.map(([k,i,l])=>`<button class="${k===n||(k==='home'&&(n==='cond'||n==='place'||n==='quiz'||n==='result'))?'on':''}" data-act="tab" data-v="${k}"><span class="i" aria-hidden="true">${i}</span>${l}</button>`).join('');
 }
 function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1900)}
 document.addEventListener('click',e=>{
@@ -565,6 +1628,15 @@ document.addEventListener('click',e=>{
    case 'tab': STACK=[v]; CUR=v; render(); window.scrollTo(0,0); break;
    case 'season': S.season=v; save(); render(); break;
    case 'time': S.time=v; save(); render(); break;
+   case 'ai': askAI(); break;
+   case 'quiz': QI=0; go('quiz'); break;
+   case 'qprev': if(QI===0){go('home',true);STACK=['home']} else {QI--; render(); window.scrollTo(0,0)} break;
+   case 'qpick': {const key=['who','time','total','scene'][QI]; S[key]=v; save();
+     if(QI<3){QI++; render(); window.scrollTo(0,0)} else render(); break}
+   case 'qdone': S.season='now'; save(); STACK=['home','result']; CUR='result'; render(); window.scrollTo(0,0); break;
+   case 'who': S.who=v; save(); render(); break;
+   case 'rain': S.rainOnly=(v==='1'); save(); render(); break;
+   case 'relax': S.who='any'; S.rainOnly=false; S.time='any'; S.season='now'; S.total='any'; S.scene='any'; save(); render(); break;
    case 'add': {const id=+v,i=S.plan.findIndex(p=>p.id===id);
      if(i>=0){S.plan.splice(i,1)} else {charPose('cheer',2200);const last=S.plan.map(p=>p.time).sort().pop();S.plan.push({id,time:last?addT(last,120):'09:00'});toast('✓ '+t('added'))}
      save(); render(); break}
@@ -578,7 +1650,7 @@ document.addEventListener('click',e=>{
    case 'closeModal': $('#modal').classList.remove('show'); break;
    case 'loc': askLocation(); break;
    case 'retry': loadWeather(...(W.last||[JEJU.lat,JEJU.lon,false])); break;
-   case 'reset': S={lang:null,season:'now',time:'30',plan:[]}; pendingLang=null; save(); STACK=['lang']; CUR='lang'; render(); break;
+   case 'reset': S={lang:null,season:'now',time:'30',who:'any',rainOnly:false,total:'any',scene:'any',plan:[]}; pendingLang=null; save(); STACK=['lang']; CUR='lang'; render(); break;
   }
 });
 document.addEventListener('keydown',e=>{
