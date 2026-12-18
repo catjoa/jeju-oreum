@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="오늘 어디 갈지, 길잡이가 골라 드려요. 취향 4가지만 알려 주면 제주 오름 3곳을 골라 주는 손 안의 나침반, 제주 길잡이.">
+<title>제주 길잡이 · 오늘 어디 갈지 골라 드려요</title>
+<style>
+:root{--teal:#0f5c66;--teal2:#1b7480;--ink:#1f2a30;--sub:#5b6b73;--line:#dbe5e8;--bg:#f4f9fa;--orange:#e8742a;--blue:#1c68a8;--green:#1f7a4f;--purple:#8a5cc7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Malgun Gothic","Apple SD Gothic Neo","Segoe UI",system-ui,sans-serif;line-height:1.6;font-size:16px}
+#defs{position:absolute;width:0;height:0;overflow:hidden}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:10;background:rgba(244,249,250,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;min-height:60px}
+.logo{font-weight:900;font-size:18px;color:var(--teal);text-decoration:none;flex:1}
+nav a.mini{color:var(--sub);text-decoration:none;font-weight:700;font-size:14px;padding:10px 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:14px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid var(--teal)}
+.btn.pri{background:var(--teal);color:#fff;box-shadow:0 3px 0 #0a434b}
+.btn.ghost{background:#fff;color:var(--teal)}
+.hero{background:linear-gradient(135deg,#0f5c66,#1b7480);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;align-items:center;padding-top:44px;padding-bottom:44px}
+.tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 14px;font-size:14px;font-weight:700}
+.hero h1{font-size:clamp(32px,5.4vw,52px);line-height:1.2;margin:14px 0 12px}
+.hero p.lead{font-size:18px;opacity:.95;margin:0 0 24px;max-width:30em}
+.hero .btn.pri{background:#fff;color:var(--teal);border-color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stage{position:relative;text-align:center}
+.stage svg{width:min(300px,70vw);height:auto;filter:drop-shadow(0 12px 14px rgba(0,0,0,.25))}
+.bubble{position:absolute;left:0;top:6px;background:#fff;color:var(--ink);border-radius:16px 16px 16px 4px;padding:10px 14px;font-weight:800;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.18);max-width:200px;text-align:left}
+.bubble small{display:block;color:var(--sub);font-weight:400;font-size:13px}
+#char{transform-origin:150px 360px;animation:bob 2.6s ease-in-out infinite}
+#armR{transform-origin:199px 222px;transform:rotate(-140deg);animation:wave .6s ease-in-out infinite alternate}
+#armL{transform-origin:101px 222px;transform:rotate(10deg)}
+@keyframes bob{50%{transform:translateY(-5px)}}@keyframes wave{from{transform:rotate(-128deg)}to{transform:rotate(-158deg)}}
+section{padding:56px 0}
+h2{font-size:clamp(24px,3.6vw,32px);margin:0 0 8px;color:var(--teal);line-height:1.3}
+.sec-sub{color:var(--sub);margin:0 0 28px;max-width:38em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.step .n{display:inline-flex;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font-weight:900;align-items:center;justify-content:center;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:19px}.step p{margin:0;color:var(--sub);font-size:15px}
+.qs{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.qs span{background:#e3f1f2;color:var(--teal);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.feat{display:flex;gap:14px;background:var(--bg);border:1px solid var(--line);border-left:7px solid var(--teal);border-radius:18px;padding:18px}
+.feat:nth-child(2){border-left-color:var(--blue)}.feat:nth-child(3){border-left-color:var(--green)}.feat:nth-child(4){border-left-color:var(--orange)}
+.feat .ic{font-size:30px;line-height:1.2}.feat h3{margin:0 0 4px;font-size:18px}.feat p{margin:0;color:var(--sub);font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gal figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.gal img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.gal figcaption{padding:8px 10px;font-size:14px}.gal figcaption b{display:block}
+.note{color:var(--sub);font-size:13px;margin-top:10px}
+.demo{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.phone{width:min(340px,86vw);height:640px;border:10px solid #1f2a30;border-radius:36px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.22);margin:0 auto}
+.phone iframe{width:100%;height:100%;border:0;display:block}
+.demo ul{padding-left:20px;color:var(--sub)}.demo li{margin:6px 0}
+.honest{background:#fff6e0;border:1px solid #f0e3c4;border-radius:18px;padding:22px}
+.honest h3{margin:0 0 8px;color:#6b4e00}.honest ul{margin:0;padding-left:20px;color:#5a4400}.honest li{margin:5px 0}
+.final{background:var(--teal);color:#fff;text-align:center}
+.final h2{color:#fff}.final .btn.pri{background:#fff;color:var(--teal);border-color:#fff}
+footer{padding:22px 0;text-align:center;color:var(--sub);font-size:13px}
+@media(max-width:820px){
+  .hero .wrap{grid-template-columns:1fr;text-align:left}
+  .stage{order:-1}.bubble{left:50%;transform:translateX(-120%);top:0;font-size:14px;max-width:170px}
+  .steps,.feats{grid-template-columns:1fr}
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .demo{grid-template-columns:1fr}
+  section{padding:40px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="defs"><svg viewBox="0 0 300 400" aria-hidden="true">
+      <defs>
+        <radialGradient id="gHead" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#63c6d0"/><stop offset=".45" stop-color="#2b8c98"/><stop offset="1" stop-color="#0e5460"/></radialGradient>
+        <radialGradient id="gBody" cx=".34" cy=".25" r=".9"><stop offset="0" stop-color="#63c6d0"/><stop offset=".45" stop-color="#2b8c98"/><stop offset="1" stop-color="#0e5460"/></radialGradient>
+        <linearGradient id="gLimb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#47aebb"/><stop offset=".55" stop-color="#238592"/><stop offset="1" stop-color="#0f5964"/></linearGradient>
+        <radialGradient id="gDial" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#43aab6"/><stop offset="1" stop-color="#1b7480"/></radialGradient>
+        <radialGradient id="gShade" cx=".36" cy=".3" r=".78"><stop offset=".55" stop-color="#00222a" stop-opacity="0"/><stop offset="1" stop-color="#00222a" stop-opacity=".38"/></radialGradient>
+        <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8a55"/><stop offset="1" stop-color="#d6401c"/></linearGradient>
+        <linearGradient id="gCream" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#d9c9a8"/></linearGradient>
+        <radialGradient id="gGloss" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+      </defs>
+      <!-- 바닥 그림자 -->
+      <ellipse id="shadow" cx="150" cy="368" rx="72" ry="10" fill="#0b3c44" opacity=".25" filter="url(#soft)"/>
+      <g id="char" class="p-idle">
+        <!-- 다리 -->
+        <g id="legL"><rect x="118" y="284" width="28" height="64" rx="14" fill="url(#gLimb)"/><ellipse cx="130" cy="350" rx="22" ry="11" fill="url(#gLimb)"/></g>
+        <g id="legR"><rect x="154" y="284" width="28" height="64" rx="14" fill="url(#gLimb)"/><ellipse cx="170" cy="350" rx="22" ry="11" fill="url(#gLimb)"/></g>
+        <!-- 몸통 (머리와 같은 색) -->
+        <ellipse cx="150" cy="238" rx="55" ry="61" fill="url(#gBody)"/>
+        <ellipse cx="150" cy="238" rx="55" ry="61" fill="url(#gShade)"/>
+        <ellipse cx="128" cy="222" rx="14" ry="24" fill="url(#gGloss)" opacity=".55" transform="rotate(14 128 222)"/>
+        <!-- 팔 -->
+        <g id="armL"><rect x="89" y="216" width="24" height="58" rx="12" fill="url(#gLimb)"/><circle cx="101" cy="274" r="14" fill="url(#gLimb)"/></g>
+        <g id="armR"><rect x="187" y="216" width="24" height="58" rx="12" fill="url(#gLimb)"/><circle cx="199" cy="274" r="14" fill="url(#gLimb)"/></g>
+        <!-- 머리 = 나침반 (얼굴 없음) -->
+        <g id="head">
+          <rect x="139" y="22" width="22" height="16" rx="6" fill="url(#gLimb)"/>
+          <circle cx="150" cy="18" r="10" fill="none" stroke="#2b8c98" stroke-width="5"/>
+          <circle cx="150" cy="105" r="75" fill="url(#gHead)"/>
+          <circle cx="150" cy="105" r="66" fill="none" stroke="#0b4650" stroke-opacity=".45" stroke-width="3"/>
+          <circle cx="150" cy="105" r="61" fill="url(#gDial)"/>
+          <g id="ticks"></g>
+          <g id="needle">
+            <polygon points="150,56 160,105 140,105" fill="url(#gRed)"/>
+            <polygon points="140,105 160,105 150,154" fill="url(#gCream)"/>
+            <circle cx="150" cy="105" r="8" fill="url(#gCream)"/><circle cx="150" cy="105" r="3.2" fill="#1b7480"/>
+          </g>
+          <circle cx="150" cy="105" r="75" fill="url(#gShade)"/>
+          <ellipse cx="112" cy="58" rx="36" ry="17" fill="url(#gGloss)" transform="rotate(-32 112 58)"/>
+          <circle cx="96" cy="86" r="5" fill="#fff" opacity=".5"/>
+        </g>
+      </g>
+    </svg></div>
+
+<nav><div class="wrap"><a class="logo" href="#top">🧭 제주 길잡이</a><a class="mini" href="#how">이용 방법</a><a class="mini" href="#demo">체험</a><a class="btn pri" style="min-height:44px;padding:0 16px;font-size:15px" href="index.html">앱 열기</a></div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="tag">제주 오름 25곳 · 한국어 · English</span>
+    <h1>오늘 어디 갈지,<br>길잡이가 골라 드려요</h1>
+    <p class="lead">누구와 가는지, 얼마나 걸을 수 있는지, 시간은 얼마나 있는지, 어떤 풍경을 보고 싶은지. 네 가지만 알려 주세요. 손 안의 나침반이 오름 3곳을 골라 드려요.</p>
+    <div class="cta"><a class="btn pri" href="index.html">앱 열어 보기</a><a class="btn ghost" href="#how">어떻게 쓰나요</a></div>
+  </div>
+  <div class="stage">
+    <div class="bubble">안녕하세요, 길잡이예요<small>오늘은 어디로 갈까요?</small></div>
+    <svg viewBox="0 0 300 400" role="img" aria-label="나침반 머리를 가진 안내 캐릭터 길잡이"><use href="#char"/></svg>
+  </div>
+</div></header>
+
+<section id="how"><div class="wrap">
+  <h2>이렇게 쓰세요</h2>
+  <p class="sec-sub">질문 4개에 버튼만 누르면 끝이에요. 입력창에 글을 쓸 일이 없어요.</p>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><h3>취향 4가지를 골라요</h3><p>한 화면에 질문 하나씩, 버튼으로 골라요.</p>
+      <div class="qs"><span>누구와</span><span>얼마나 걸을지</span><span>시간은</span><span>어떤 풍경</span></div></div>
+    <div class="step"><span class="n">2</span><h3>오름 3곳을 받아요</h3><p>취향에 맞을 때마다 점수를 더해서, 점수가 높은 3곳을 골라 줘요. 왜 골랐는지도 한 줄로 알려 줘요.</p></div>
+    <div class="step"><span class="n">3</span><h3>일정에 담고 친구에게 보내요</h3><p>마음에 드는 곳을 일정에 담고, 추천 결과는 친구에게 보낼 글로 복사해요.</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>길잡이가 해 주는 일</h2>
+  <p class="sec-sub">짧고 정확하게, 현지 친구처럼 알려 드려요.</p>
+  <div class="feats">
+    <div class="feat"><div class="ic">🎯</div><div><h3>취향에 맞춘 3곳</h3><p>동행, 체력, 시간, 풍경이 맞을 때마다 점수를 더해서 골라요. 점수 규칙은 문서로 공개해 두었어요.</p></div></div>
+    <div class="feat"><div class="ic">☔</div><div><h3>오늘 날씨와 비 오는 날</h3><p>오늘 날짜와 예보를 보여 주고, 비 올 확률이 높으면 비 와도 갈 만한 곳만 골라 볼 수 있어요.</p></div></div>
+    <div class="feat"><div class="ic">⏱️</div><div><h3>걷는 시간과 난이도를 먼저</h3><p>꼭대기까지 몇 분인지, 왕복은 얼마인지, 난이도는 어떤지 숫자부터 보여 드려요.</p></div></div>
+    <div class="feat"><div class="ic">🌏</div><div><h3>한국어와 English</h3><p>첫 화면에서 언어를 고르면 끝까지 그 언어로 안내해요. 택시 기사님께 보여 줄 한국어 주소도 있어요.</p></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>이런 오름이 기다려요</h2>
+  <p class="sec-sub">성산일출봉부터 억새 능선, 호수 같은 분화구까지. 제주 오름 25곳을 담았어요.</p>
+  <div class="gal" id="gal"></div>
+  <p class="note">그림은 AI로 만든 이미지이고 실제 모습과 다를 수 있어요. 그림이 아직 없는 오름 4곳(따라비오름, 아부오름, 거문오름, 금오름)은 앱에서 기본 그림으로 보여 드려요.</p>
+</div></section>
+
+<section class="alt" id="demo"><div class="wrap demo">
+  <div>
+    <h2>지금 바로 체험해 보세요</h2>
+    <p class="sec-sub">오른쪽 화면은 실제 앱이에요. 질문 4개에 답하면 추천 3곳이 나와요.</p>
+    <ul><li>홈에서 <b>"취향 4가지만 알려 주세요"</b>를 눌러요.</li><li>질문 4개에 답하고 <b>"추천 받기"</b>를 눌러요.</li><li>결과가 마음에 안 들면 <b>"다시 추천 받기"</b>로 다른 곳을 받아요.</li></ul>
+    <p><a class="btn pri" href="index.html">전체 화면으로 열기</a></p>
+  </div>
+  <div class="phone"><iframe src="index.html" title="제주 길잡이 앱 체험" loading="lazy"></iframe></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="honest">
+    <h3>아직 만드는 중이에요</h3>
+    <ul>
+      <li>지금은 <b>시험용 버전</b>이에요. 오름 정보는 일반 지식으로 정리한 값이라 높이·걷는 시간·운영 정보는 가기 전에 공식 안내로 꼭 확인해 주세요.</li>
+      <li>대기 시간, 이동 시간, 주차 정보는 아직 연결하지 않았어요.</li>
+      <li>날씨는 Open-Meteo 예보를 보여 드려요. 위치는 허용하신 경우에만 쓰고, 허용하지 않으면 제주시 기준으로 보여 드려요.</li>
+      <li>AI 추천은 아직 연결하지 않았어요. 지금 추천은 점수 규칙으로 골라요.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2>오늘, 어디 갈지 정해 볼까요?</h2>
+  <p style="opacity:.92;margin:0 0 22px">질문 4개, 1분이면 충분해요.</p>
+  <a class="btn pri" href="index.html">앱 열어 보기</a>
+</div></section>
+
+<footer><div class="wrap">골라 주는 나침반 : 손 안의 나침반, 제주 길잡이 · 시험용 버전</div></footer>
+
+<script>
+(function(){
+  const g=document.getElementById('ticks'),NS='http://www.w3.org/2000/svg';
+  for(let i=0;i<24;i++){const major=i%6===0,a=i*15*Math.PI/180,r1=major?44:51,r2=57,l=document.createElementNS(NS,'line');
+    l.setAttribute('x1',150+Math.sin(a)*r1);l.setAttribute('y1',105-Math.cos(a)*r1);l.setAttribute('x2',150+Math.sin(a)*r2);l.setAttribute('y2',105-Math.cos(a)*r2);
+    l.setAttribute('stroke',i===0?'#ff8a55':'#fffaf0');l.setAttribute('stroke-width',major?4:2);l.setAttribute('stroke-linecap','round');l.setAttribute('opacity',major?.95:.6);g.appendChild(l)}
+  const items=[['seongsan-ilchulbong','성산일출봉','바다에서 솟은 성 모양 봉우리'],['saebyeol-oreum','새별오름','가을 억새와 노을'],['darangswi-oreum','다랑쉬오름','보름달처럼 둥근 분화구'],['yongnuni-oreum','용눈이오름','부드러운 능선'],
+    ['baegyaki-oreum','백약이오름','억새 능선과 분화구'],['nopeun-oreum','높은오름','주변 오름이 한눈에'],['donggeomeunyi-oreum','동검은이오름','조용한 숲길'],['jimibong','지미봉','바다와 성산일출봉 전망'],
+    ['dodubong','도두봉','바다와 비행기를 보는 낮은 오름'],['sarabong','사라봉','항구와 노을'],['byeoldobong','별도봉','바닷가 산책길'],['wondangbong','원당봉','작은 사찰과 숲길'],
+    ['malmi-oreum','말미오름','유채꽃과 성산일출봉'],['songaksan','송악산','절벽 위 둘레길'],['gunsan-oreum','군산오름','한라산과 바다가 보이는 쌍봉'],['dansan','단산','산방산과 바다'],
+    ['yeongjusan','영주산','계단 오름길'],['bulgeun-oreum','붉은오름','삼나무 숲길'],['eoseungsaengak','어승생악','한라산 자락의 숲'],['keun-nokkome-oreum','큰노꼬메오름','오래 걷는 큰 오름'],['mulyeongari-oreum','물영아리오름','습지가 있는 분화구']];
+  const gal=document.getElementById('gal');
+  items.forEach(([f,n,d])=>{const fig=document.createElement('figure');
+    fig.innerHTML=`<img src="images/${f}.png" alt="${n}" loading="lazy"><figcaption><b>${n}</b>${d}</figcaption>`;
+    fig.querySelector('img').onerror=()=>fig.remove();gal.appendChild(fig)});
+})();
+</script>
+</body>
+</html>

@@ -17,5 +17,7 @@ window.JEJU_AI_CONFIG = {
   model: '',                       // 중계 서버에 알려 줄 모델 이름(서버가 무시해도 돼요). 비워 두면 서버 기본값
   timeoutMs: 15000,                // 이 시간 안에 답이 없으면 규칙 추천으로 돌아가요
   systemPromptPath: 'prompts/system-prompt.md', // 매번 똑같이 보낼 고정 지시 파일
+  chatEndpoint: '',                // 오름 도우미(챗봇)를 연결할 중계 서버 주소. 비워 두면 '연결 안 함'
+  chatTimeoutMs: 20000,            // 오름 도우미 AI가 이 시간(밀리초) 안에 답이 없으면 규칙 기반 대화로 바꿔요
   picks: 3                         // 추천 개수
 };

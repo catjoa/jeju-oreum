@@ -22,7 +22,7 @@ header h1{margin:0;font-size:17px;flex:1;white-space:nowrap;overflow:hidden;text
 .seg button{border:0;background:transparent;color:#fff;font:inherit;font-weight:800;font-size:14px;min-width:48px;min-height:44px;padding:4px 12px;border-radius:999px;cursor:pointer}
 .seg button.on{background:#fff;color:var(--teal)}
 .proto{background:#fff6e0;color:#6b4e00;font-size:13px;padding:8px 14px;text-align:center}
-main{flex:1;padding:12px 14px 24px}
+main{flex:1;padding:12px 14px 96px}
 h2{font-size:16px;margin:20px 2px 8px;color:var(--teal)}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:10px}
 .click{cursor:pointer}.card.click:active{transform:scale(.99)}
@@ -109,6 +109,68 @@ h2{font-size:16px;margin:20px 2px 8px;color:var(--teal)}
 .kv div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
 .kv b{display:block;font-size:17px;color:var(--teal)}.kv span{font-size:13px;color:var(--sub)}
 input[type=time]{font:inherit;font-weight:900;color:var(--teal);border:2px solid var(--line);border-radius:10px;padding:4px 8px;min-height:44px}
+.aiwait{display:flex;align-items:center;gap:10px;margin-top:8px;color:var(--teal)}
+.spin{width:20px;height:20px;border-radius:50%;border:3px solid #cfe3e6;border-top-color:var(--teal);animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.oimg{border-radius:14px;overflow:hidden;margin:2px 0 10px;background:#e3f1f2}
+.oimg .pic{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.oimg .cap{display:block;text-align:right;font-size:12px;color:var(--sub);padding:3px 8px 4px;background:#fff}
+.odef{position:relative;aspect-ratio:16/10;overflow:hidden}
+.odef svg{position:absolute;inset:0;width:100%;height:100%}
+.compass{display:inline-block;font-size:26px;animation:sp 1.6s linear infinite}
+.sk{pointer-events:none}.skl{height:14px;border-radius:8px;background:linear-gradient(90deg,#e3edef 25%,#f4f9fa 50%,#e3edef 75%);background-size:200% 100%;animation:sh 1.3s linear infinite;margin:8px 0}
+.skl.img{height:120px;border-radius:14px}.skl.w30{width:30%}.skl.w50{width:50%}.skl.w70{width:70%}
+@keyframes sh{to{background-position:-200% 0}}
+.rbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.rbtns .full{grid-column:1/-1}
+.copybox{width:100%;min-height:200px;border:2px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:14px;margin:10px 0;white-space:pre-wrap}
+.metarow{margin-top:6px}
+.atitle{font-weight:800;color:var(--teal);margin:8px 0 2px}
+.atip{font-size:14px;color:#1d6b47;background:#e6f6ee;border-radius:10px;padding:6px 10px;margin-top:8px}
+:root{--rx:max(14px,calc((100vw - 430px)/2 + 14px));--fb:80px}
+@media(min-width:520px){:root{--fb:94px}}
+#fab{position:fixed;right:var(--rx);bottom:var(--fb);z-index:40;width:60px;height:60px;border-radius:50%;border:3px solid var(--teal);background:#fff;color:var(--teal);box-shadow:0 6px 16px rgba(0,0,0,.25);cursor:pointer;padding:5px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;line-height:1}
+#fab svg{width:100%;height:100%}
+#fab .lbl{position:absolute;top:-8px;right:-4px;background:var(--wait);color:#fff;border-radius:999px;font-size:12px;font-weight:800;padding:1px 7px}
+#fab:active{transform:scale(.95)}
+#chatpanel{position:fixed;right:var(--rx);bottom:calc(var(--fb) + 70px);z-index:40;width:min(380px,calc(100vw - 24px));height:min(520px,calc(100vh - var(--fb) - 90px));background:var(--bg);border:2px solid var(--teal);border-radius:20px;box-shadow:0 12px 32px rgba(0,0,0,.3);display:flex;flex-direction:column;overflow:hidden}
+#chatpanel[hidden]{display:none}
+.chathead{display:flex;align-items:center;justify-content:space-between;background:var(--teal);color:#fff;padding:8px 8px 8px 16px}
+.chathead b{font-size:16px}
+.chathead button{background:rgba(255,255,255,.18);border:0;color:#fff;width:44px;height:44px;border-radius:50%;font-size:18px;cursor:pointer}
+#chatpanel .chatlist{flex:1;overflow-y:auto;padding:12px;margin:0}
+#chatpanel .chatbar{position:static;margin:0;padding:10px 12px;background:#fff}
+.plan{background:#fff;border:2px solid var(--teal);border-radius:16px;padding:10px;margin:2px 0 2px 44px;max-width:calc(100% - 44px)}
+.pcond{background:#e3f1f2;color:var(--teal);font-weight:800;font-size:14px;border-radius:10px;padding:6px 10px;margin-bottom:8px}
+.pc{display:flex;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;background:var(--bg)}
+.pn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.pb{min-width:0}.pb b{font-size:16px}
+.pm{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--ink);margin:2px 0}
+.pm .ck{color:#9a5b00;font-size:12px;font-weight:700}
+.pr{font-size:14px;color:var(--ink)}
+.pbtns{display:grid;gap:8px;margin-top:4px}.pbtns .btn{min-height:46px;font-size:15px}
+.ppicked{background:#e6f6ee;color:#1d6b47;border-radius:10px;padding:8px 10px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ppicked button{background:#fff;border:2px solid #1d6b47;color:#1d6b47;border-radius:999px;min-height:40px;padding:0 12px;font:inherit;font-weight:800;cursor:pointer}
+.pnote{font-size:12.5px;color:var(--sub);margin-top:6px}
+.chips.in{margin-left:44px}
+.srcnote{font-size:12px;color:var(--sub);margin:-4px 0 0 44px}
+.chatlist{display:flex;flex-direction:column;gap:10px;padding-bottom:10px}
+.cm{display:flex;gap:8px;align-items:flex-end;max-width:92%}
+.cm.me{align-self:flex-end;flex-direction:row-reverse}
+.cm .av{width:36px;height:36px}
+.cb{padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-wrap}
+.cm.bot .cb{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.cm.me .cb{background:var(--teal);color:#fff;border-bottom-right-radius:4px}
+.think .cb{color:var(--teal);font-weight:700}
+.think .dots:after{content:'';animation:dd 1.2s steps(4,end) infinite}
+@keyframes dd{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 6px 44px}
+.chips button{border:2px solid var(--teal);background:#fff;color:var(--teal);border-radius:999px;min-height:44px;padding:6px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.chatbar{position:sticky;bottom:0;display:flex;gap:8px;background:var(--bg);padding:10px 0 8px;margin-top:6px;border-top:1px solid var(--line)}
+.chatbar input{flex:1;min-width:0;min-height:48px;border:2px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;font-size:16px;background:#fff}
+.chatbar input:focus{border-color:var(--teal);outline:none}
+.chatbar .btn{min-height:48px;padding:0 18px}
+.chatbar .btn:disabled,.chatbar input:disabled{opacity:.55}
 .rcard{background:#fff;border:1px solid var(--line);border-left:7px solid var(--teal);border-radius:16px;padding:14px;margin-bottom:12px}
 .rtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.rank{background:var(--teal);color:#fff;border-radius:999px;padding:2px 12px;font-weight:900;font-size:14px}
 .why{background:#e3f1f2;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14.5px}.why b{color:var(--teal)}
@@ -191,7 +253,7 @@ const DATA={
  "title": "제주 오름 25곳 (설문대할망 이야기 6곳 + 길잡이 추천 19곳)",
  "intro": "아이고, 우리 강아지 왔구나. 이리 앉아 보렴. 이 할망이 치마폭에 흙을 담아 나르다 한 줌씩 흘린 것이 오름이 되었단다. 그중에서 여섯 곳만 골라 들려줄 테니, 잘 들어 보렴.",
  "note": "높이와 걷는 시간은 책마다 조금씩 다르고, 걷는 사람 걸음에 따라서도 달라진단다. 너무 서두르지 말고 천천히 다녀오렴.",
- "dataNote": "1~6번은 기존 설문대할망 이야기 데이터입니다. 7번 이후와 모든 오름의 지역·난이도·동행·분위기 태그·비 오는 날 가능 여부·한 줄 소개는 길잡이 팀이 일반 지식으로 정리한 값이라, 높이·시간·운영 정보는 가기 전에 공식 안내로 확인해 주세요.",
+ "dataNote": "1~6번은 기존 설문대할망 이야기 자료이고, 7번 이후의 높이·시간·위치와 모든 오름의 난이도·동행·태그·비 오는 날 가능 여부·한 줄 소개는 길잡이 팀이 일반 지식으로 정리한 값이에요. 온라인 자료와 대조하지 못했어요. needsCheck에 적힌 항목은 쓰기 전에 공식 자료로 확인하세요.",
  "fields": {
   "region": "동·서·남·북·중산간 중 하나",
   "climbMinutes": "꼭대기까지 걸리는 시간(분, 범위면 큰 값)",
@@ -199,7 +261,9 @@ const DATA={
   "companions": "혼자·커플·가족·친구 중 어울리는 동행",
   "moodTags": "분위기 태그",
   "rainOk": "비 오는 날 다녀올 만한지(길잡이 판단, true/false)",
-  "summary": "한 줄 소개"
+  "summary": "한 줄 소개",
+  "needsCheck": "\"확인 필요\" 표시: 사실과 다를 수 있는 항목(field)과 이유(reason)",
+  "image": "AI(Gemini)로 만든 그림 파일 경로. 파일이 없으면 앱이 콘셉트 색 기본 그림을 보여 줌"
  },
  "oreums": [
   {
@@ -237,7 +301,20 @@ const DATA={
    ],
    "rainOk": false,
    "rainNote": "계단이 미끄럽고 바람이 세요. 비가 많이 오면 입장이 막힐 수 있어요.",
-   "summary": "바다에서 솟은 성 모양 오름이에요. 해돋이로 가장 이름난 곳이에요."
+   "summary": "바다에서 솟은 성 모양 오름이에요. 해돋이로 가장 이름난 곳이에요.",
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "난이도·동행·태그는 길잡이의 정리예요."
+    }
+   ],
+   "image": "images/seongsan-ilchulbong.png"
   },
   {
    "id": 2,
@@ -273,7 +350,20 @@ const DATA={
    ],
    "rainOk": false,
    "rainNote": "나무 그늘이 없고 바람이 강해서 비 오는 날은 힘들어요.",
-   "summary": "가을 억새와 해 질 녘 노을로 이름난 서쪽 오름이에요."
+   "summary": "가을 억새와 해 질 녘 노을로 이름난 서쪽 오름이에요.",
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "난이도·동행·태그는 길잡이의 정리예요."
+    }
+   ],
+   "image": "images/saebyeol-oreum.png"
   },
   {
    "id": 3,
@@ -309,7 +399,20 @@ const DATA={
    ],
    "rainOk": false,
    "rainNote": "경사가 있고 비가 오면 길이 미끄러워요.",
-   "summary": "보름달처럼 둥근 분화구가 있는 \"오름의 여왕\"이에요."
+   "summary": "보름달처럼 둥근 분화구가 있는 \"오름의 여왕\"이에요.",
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "난이도·동행·태그는 길잡이의 정리예요."
+    }
+   ],
+   "image": "images/darangswi-oreum.png"
   },
   {
    "id": 4,
@@ -347,7 +450,20 @@ const DATA={
    ],
    "rainOk": false,
    "rainNote": "능선에 바람 막을 곳이 없고 풀길이 미끄러워요.",
-   "summary": "부드러운 능선이 이어져 사진 찍기 좋은 동쪽 오름이에요."
+   "summary": "부드러운 능선이 이어져 사진 찍기 좋은 동쪽 오름이에요.",
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "난이도·동행·태그는 길잡이의 정리예요."
+    }
+   ],
+   "image": "images/yongnuni-oreum.png"
   },
   {
    "id": 5,
@@ -382,7 +498,20 @@ const DATA={
    ],
    "rainOk": false,
    "rainNote": "풀길이 미끄럽고 비를 피할 곳이 없어요.",
-   "summary": "분화구 셋과 여섯 능선이 곡선을 만드는 가을 억새 명소예요."
+   "summary": "분화구 셋과 여섯 능선이 곡선을 만드는 가을 억새 명소예요.",
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "난이도·동행·태그는 길잡이의 정리예요."
+    }
+   ],
+   "image": "images/ttarabi-oreum.png"
   },
   {
    "id": 6,
@@ -420,7 +549,20 @@ const DATA={
    ],
    "rainOk": true,
    "rainNote": "10분이면 올라가서 잠깐 다녀오기 좋아요. 풀길은 미끄러울 수 있어요.",
-   "summary": "10분이면 오르고 둥근 분화구 안 삼나무 원이 인상적이에요."
+   "summary": "10분이면 오르고 둥근 분화구 안 삼나무 원이 인상적이에요.",
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "난이도·동행·태그는 길잡이의 정리예요."
+    }
+   ],
+   "image": "images/abu-oreum.png"
   },
   {
    "id": 7,
@@ -457,7 +599,35 @@ const DATA={
    ],
    "seasonNote": "새잎이 나는 봄과 단풍 드는 가을에 숲길이 좋아요.",
    "story": null,
-   "guide": "탐방 예약이 필요하고 코스마다 시간이 많이 달라요. 가기 전에 예약과 운영 시간을 꼭 확인하세요."
+   "guide": "탐방 예약이 필요하고 코스마다 시간이 많이 달라요. 가기 전에 예약과 운영 시간을 꼭 확인하세요.",
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "heightAboveSeaM",
+     "label": "확인 필요",
+     "reason": "일반 지식으로 적은 값이라 공식 자료와 다를 수 있어요."
+    },
+    {
+     "field": "walk",
+     "label": "확인 필요",
+     "reason": "걷는 시간은 코스·걸음에 따라 크게 달라 근거 자료로 대조가 필요해요. 코스(정상·분화구·전체)에 따라 시간이 크게 달라요. 예약·운영 방식도 바뀔 수 있어요."
+    },
+    {
+     "field": "guide",
+     "label": "확인 필요",
+     "reason": "탐방 예약제 여부와 운영 시간은 공식 안내 확인이 필요해요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "난이도·동행·태그는 길잡이의 정리예요."
+    }
+   ],
+   "image": "images/geomun-oreum.png"
   },
   {
    "id": 8,
@@ -494,7 +664,35 @@ const DATA={
    ],
    "seasonNote": "해 질 녘 분화구 호수와 노을이 가장 예뻐요.",
    "story": null,
-   "guide": null
+   "guide": null,
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "heightAboveSeaM",
+     "label": "확인 필요",
+     "reason": "일반 지식으로 적은 값이라 공식 자료와 다를 수 있어요."
+    },
+    {
+     "field": "walk",
+     "label": "확인 필요",
+     "reason": "걷는 시간은 코스·걸음에 따라 크게 달라 근거 자료로 대조가 필요해요."
+    },
+    {
+     "field": "location",
+     "label": "확인 필요",
+     "reason": "금악리 표기 확인이 필요해요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "난이도·동행·태그는 길잡이의 정리예요."
+    }
+   ],
+   "image": "images/geum-oreum.png"
   },
   {
    "id": 9,
@@ -532,7 +730,30 @@ const DATA={
    ],
    "seasonNote": "해돋이와 바다 풍경이 좋아서 사계절 다녀갈 만해요.",
    "story": null,
-   "guide": null
+   "guide": null,
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "heightAboveSeaM",
+     "label": "확인 필요",
+     "reason": "일반 지식으로 적은 값이라 공식 자료와 다를 수 있어요."
+    },
+    {
+     "field": "walk",
+     "label": "확인 필요",
+     "reason": "걷는 시간은 코스·걸음에 따라 크게 달라 근거 자료로 대조가 필요해요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "난이도·동행·태그는 길잡이의 정리예요."
+    }
+   ],
+   "image": "images/dodubong.png"
   },
   {
    "id": 10,
@@ -570,7 +791,30 @@ const DATA={
    ],
    "seasonNote": "해 질 녘 제주항과 바다 풍경이 좋아요.",
    "story": null,
-   "guide": null
+   "guide": null,
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "heightAboveSeaM",
+     "label": "확인 필요",
+     "reason": "일반 지식으로 적은 값이라 공식 자료와 다를 수 있어요."
+    },
+    {
+     "field": "walk",
+     "label": "확인 필요",
+     "reason": "걷는 시간은 코스·걸음에 따라 크게 달라 근거 자료로 대조가 필요해요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "난이도·동행·태그는 길잡이의 정리예요."
+    }
+   ],
+   "image": "images/sarabong.png"
   },
   {
    "id": 11,
@@ -608,7 +852,30 @@ const DATA={
    ],
    "seasonNote": "바다를 끼고 걷는 길이라 사계절 좋아요.",
    "story": null,
-   "guide": null
+   "guide": null,
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "heightAboveSeaM",
+     "label": "확인 필요",
+     "reason": "일반 지식으로 적은 값이라 공식 자료와 다를 수 있어요."
+    },
+    {
+     "field": "walk",
+     "label": "확인 필요",
+     "reason": "걷는 시간은 코스·걸음에 따라 크게 달라 근거 자료로 대조가 필요해요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "난이도·동행·태그는 길잡이의 정리예요."
+    }
+   ],
+   "image": "images/byeoldobong.png"
   },
   {
    "id": 12,
@@ -645,7 +912,35 @@ const DATA={
    ],
    "seasonNote": "숲길이 푸르른 봄과 여름이 좋아요.",
    "story": null,
-   "guide": null
+   "guide": null,
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "heightAboveSeaM",
+     "label": "확인 필요",
+     "reason": "일반 지식으로 적은 값이라 공식 자료와 다를 수 있어요."
+    },
+    {
+     "field": "walk",
+     "label": "확인 필요",
+     "reason": "걷는 시간은 코스·걸음에 따라 크게 달라 근거 자료로 대조가 필요해요."
+    },
+    {
+     "field": "location",
+     "label": "확인 필요",
+     "reason": "원당봉의 행정동(삼양동 여부) 확인이 필요해요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "난이도·동행·태그는 길잡이의 정리예요."
+    }
+   ],
+   "image": "images/wondangbong.png"
   },
   {
    "id": 13,
@@ -681,7 +976,30 @@ const DATA={
    ],
    "seasonNote": "억새 피는 가을에 분화구 능선이 특히 예뻐요.",
    "story": null,
-   "guide": null
+   "guide": null,
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "heightAboveSeaM",
+     "label": "확인 필요",
+     "reason": "일반 지식으로 적은 값이라 공식 자료와 다를 수 있어요."
+    },
+    {
+     "field": "walk",
+     "label": "확인 필요",
+     "reason": "걷는 시간은 코스·걸음에 따라 크게 달라 근거 자료로 대조가 필요해요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "난이도·동행·태그는 길잡이의 정리예요."
+    }
+   ],
+   "image": "images/baegyaki-oreum.png"
   },
   {
    "id": 14,
@@ -717,7 +1035,35 @@ const DATA={
    ],
    "seasonNote": "억새 피는 가을에 주변 오름이 한눈에 보여요.",
    "story": null,
-   "guide": null
+   "guide": null,
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "heightAboveSeaM",
+     "label": "확인 필요",
+     "reason": "일반 지식으로 적은 값이라 공식 자료와 다를 수 있어요."
+    },
+    {
+     "field": "walk",
+     "label": "확인 필요",
+     "reason": "걷는 시간은 코스·걸음에 따라 크게 달라 근거 자료로 대조가 필요해요."
+    },
+    {
+     "field": "moodTags",
+     "label": "확인 필요",
+     "reason": "\"탁 트인 전망\" 등 태그는 인상 기준이에요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "난이도·동행·태그는 길잡이의 정리예요."
+    }
+   ],
+   "image": "images/nopeun-oreum.png"
   },
   {
    "id": 15,
@@ -753,7 +1099,35 @@ const DATA={
    ],
    "seasonNote": "억새가 피는 가을과 초록이 짙은 봄이 좋아요.",
    "story": null,
-   "guide": null
+   "guide": null,
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "heightAboveSeaM",
+     "label": "확인 필요",
+     "reason": "일반 지식으로 적은 값이라 공식 자료와 다를 수 있어요. 340m는 특히 확인이 필요해요."
+    },
+    {
+     "field": "walk",
+     "label": "확인 필요",
+     "reason": "걷는 시간은 코스·걸음에 따라 크게 달라 근거 자료로 대조가 필요해요."
+    },
+    {
+     "field": "location",
+     "label": "확인 필요",
+     "reason": "덕천리 표기 확인이 필요해요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "난이도·동행·태그는 길잡이의 정리예요."
+    }
+   ],
+   "image": "images/donggeomeunyi-oreum.png"
   },
   {
    "id": 16,
@@ -791,7 +1165,30 @@ const DATA={
    ],
    "seasonNote": "맑은 날 일출봉과 우도가 보여요.",
    "story": null,
-   "guide": null
+   "guide": null,
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "heightAboveSeaM",
+     "label": "확인 필요",
+     "reason": "일반 지식으로 적은 값이라 공식 자료와 다를 수 있어요."
+    },
+    {
+     "field": "walk",
+     "label": "확인 필요",
+     "reason": "걷는 시간은 코스·걸음에 따라 크게 달라 근거 자료로 대조가 필요해요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "난이도·동행·태그는 길잡이의 정리예요."
+    }
+   ],
+   "image": "images/jimibong.png"
   },
   {
    "id": 17,
@@ -827,7 +1224,35 @@ const DATA={
    ],
    "seasonNote": "유채꽃 피는 봄에 성산일출봉과 어우러져 예뻐요.",
    "story": null,
-   "guide": null
+   "guide": null,
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "heightAboveSeaM",
+     "label": "확인 필요",
+     "reason": "일반 지식으로 적은 값이라 공식 자료와 다를 수 있어요."
+    },
+    {
+     "field": "walk",
+     "label": "확인 필요",
+     "reason": "걷는 시간은 코스·걸음에 따라 크게 달라 근거 자료로 대조가 필요해요."
+    },
+    {
+     "field": "moodTags",
+     "label": "확인 필요",
+     "reason": "유채꽃 시기·장소는 해마다 달라요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "난이도·동행·태그는 길잡이의 정리예요."
+    }
+   ],
+   "image": "images/malmi-oreum.png"
   },
   {
    "id": 18,
@@ -865,7 +1290,30 @@ const DATA={
    ],
    "seasonNote": "맑은 날 가파도·마라도와 산방산이 보여요.",
    "story": null,
-   "guide": null
+   "guide": null,
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "heightAboveSeaM",
+     "label": "확인 필요",
+     "reason": "일반 지식으로 적은 값이라 공식 자료와 다를 수 있어요."
+    },
+    {
+     "field": "walk",
+     "label": "확인 필요",
+     "reason": "걷는 시간은 코스·걸음에 따라 크게 달라 근거 자료로 대조가 필요해요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "난이도·동행·태그는 길잡이의 정리예요."
+    }
+   ],
+   "image": "images/songaksan.png"
   },
   {
    "id": 19,
@@ -902,7 +1350,35 @@ const DATA={
    ],
    "seasonNote": "맑은 날 한라산과 남쪽 바다가 함께 보여요.",
    "story": null,
-   "guide": null
+   "guide": null,
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "heightAboveSeaM",
+     "label": "확인 필요",
+     "reason": "일반 지식으로 적은 값이라 공식 자료와 다를 수 있어요."
+    },
+    {
+     "field": "walk",
+     "label": "확인 필요",
+     "reason": "걷는 시간은 코스·걸음에 따라 크게 달라 근거 자료로 대조가 필요해요."
+    },
+    {
+     "field": "location",
+     "label": "확인 필요",
+     "reason": "군산오름은 창천리·광평리 표기가 자료마다 달라요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "난이도·동행·태그는 길잡이의 정리예요."
+    }
+   ],
+   "image": "images/gunsan-oreum.png"
   },
   {
    "id": 20,
@@ -940,7 +1416,30 @@ const DATA={
    ],
    "seasonNote": "맑은 날 산방산과 바다 풍경이 좋아요.",
    "story": null,
-   "guide": null
+   "guide": null,
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "heightAboveSeaM",
+     "label": "확인 필요",
+     "reason": "일반 지식으로 적은 값이라 공식 자료와 다를 수 있어요."
+    },
+    {
+     "field": "walk",
+     "label": "확인 필요",
+     "reason": "걷는 시간은 코스·걸음에 따라 크게 달라 근거 자료로 대조가 필요해요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "난이도·동행·태그는 길잡이의 정리예요."
+    }
+   ],
+   "image": "images/dansan.png"
   },
   {
    "id": 21,
@@ -978,7 +1477,35 @@ const DATA={
    ],
    "seasonNote": "숲이 짙어지는 봄과 여름에 시원해요.",
    "story": null,
-   "guide": null
+   "guide": null,
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "heightAboveSeaM",
+     "label": "확인 필요",
+     "reason": "일반 지식으로 적은 값이라 공식 자료와 다를 수 있어요."
+    },
+    {
+     "field": "walk",
+     "label": "확인 필요",
+     "reason": "걷는 시간은 코스·걸음에 따라 크게 달라 근거 자료로 대조가 필요해요."
+    },
+    {
+     "field": "location",
+     "label": "확인 필요",
+     "reason": "수산리 표기와 분화구 유무 확인이 필요해요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "난이도·동행·태그는 길잡이의 정리예요."
+    }
+   ],
+   "image": "images/yeongjusan.png"
   },
   {
    "id": 22,
@@ -1015,7 +1542,40 @@ const DATA={
    ],
    "seasonNote": "삼나무 숲길이 푸르른 여름에 시원해요.",
    "story": null,
-   "guide": "자연휴양림 입장·운영 시간을 가기 전에 확인하세요."
+   "guide": "자연휴양림 입장·운영 시간을 가기 전에 확인하세요.",
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "heightAboveSeaM",
+     "label": "확인 필요",
+     "reason": "일반 지식으로 적은 값이라 공식 자료와 다를 수 있어요. 569m 확인이 필요해요."
+    },
+    {
+     "field": "walk",
+     "label": "확인 필요",
+     "reason": "걷는 시간은 코스·걸음에 따라 크게 달라 근거 자료로 대조가 필요해요."
+    },
+    {
+     "field": "location",
+     "label": "확인 필요",
+     "reason": "붉은오름의 정확한 행정구역(리)을 적지 못했어요."
+    },
+    {
+     "field": "guide",
+     "label": "확인 필요",
+     "reason": "휴양림 입장·운영 시간 확인이 필요해요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "난이도·동행·태그는 길잡이의 정리예요."
+    }
+   ],
+   "image": "images/bulgeun-oreum.png"
   },
   {
    "id": 23,
@@ -1052,7 +1612,40 @@ const DATA={
    ],
    "seasonNote": "맑은 날 한라산 백록담 쪽과 제주 시내 방향이 모두 보여요.",
    "story": null,
-   "guide": "기상 특보가 있으면 입산이 제한될 수 있어요. 겉옷을 꼭 챙기세요."
+   "guide": "기상 특보가 있으면 입산이 제한될 수 있어요. 겉옷을 꼭 챙기세요.",
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "heightAboveSeaM",
+     "label": "확인 필요",
+     "reason": "일반 지식으로 적은 값이라 공식 자료와 다를 수 있어요."
+    },
+    {
+     "field": "walk",
+     "label": "확인 필요",
+     "reason": "걷는 시간은 코스·걸음에 따라 크게 달라 근거 자료로 대조가 필요해요."
+    },
+    {
+     "field": "seasonNote",
+     "label": "확인 필요",
+     "reason": "정상에서 백록담이 보인다는 표현은 확인이 필요해요. 날씨에 따라 달라요."
+    },
+    {
+     "field": "location",
+     "label": "확인 필요",
+     "reason": "1100도로 입구 위치 표기 확인이 필요해요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "난이도·동행·태그는 길잡이의 정리예요."
+    }
+   ],
+   "image": "images/eoseungsaengak.png"
   },
   {
    "id": 24,
@@ -1087,7 +1680,35 @@ const DATA={
    ],
    "seasonNote": "새잎 나는 봄과 단풍 드는 가을에 숲길이 아름다워요.",
    "story": null,
-   "guide": "코스가 길어 물과 간식, 겉옷을 챙기세요."
+   "guide": "코스가 길어 물과 간식, 겉옷을 챙기세요.",
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "heightAboveSeaM",
+     "label": "확인 필요",
+     "reason": "일반 지식으로 적은 값이라 공식 자료와 다를 수 있어요. 834m와 걷는 시간 확인이 필요해요."
+    },
+    {
+     "field": "walk",
+     "label": "확인 필요",
+     "reason": "걷는 시간은 코스·걸음에 따라 크게 달라 근거 자료로 대조가 필요해요."
+    },
+    {
+     "field": "location",
+     "label": "확인 필요",
+     "reason": "큰노꼬메의 행정구역(유수암리 등) 확인이 필요해요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "어려움 판단은 코스 기준 확인이 필요해요."
+    }
+   ],
+   "image": "images/keun-nokkome-oreum.png"
   },
   {
    "id": 25,
@@ -1124,7 +1745,30 @@ const DATA={
    ],
    "seasonNote": "정상 분화구 습지가 초록빛이 짙은 여름에 인상적이에요.",
    "story": null,
-   "guide": null
+   "guide": null,
+   "needsCheck": [
+    {
+     "field": "rainOk",
+     "label": "확인 필요",
+     "reason": "비 오는 날 가능 여부는 길잡이의 판단이에요. 안전과 관련되니 당일 날씨·통제 여부를 확인해야 해요."
+    },
+    {
+     "field": "heightAboveSeaM",
+     "label": "확인 필요",
+     "reason": "일반 지식으로 적은 값이라 공식 자료와 다를 수 있어요."
+    },
+    {
+     "field": "walk",
+     "label": "확인 필요",
+     "reason": "걷는 시간은 코스·걸음에 따라 크게 달라 근거 자료로 대조가 필요해요. 습지 포함 시간 기준 확인이 필요해요."
+    },
+    {
+     "field": "difficulty",
+     "label": "확인 필요",
+     "reason": "난이도·동행·태그는 길잡이의 정리예요."
+    }
+   ],
+   "image": "images/mulyeongari-oreum.png"
   }
  ]
 };
@@ -1217,8 +1861,32 @@ ko:{
  silverNote:'억새는 가을이 제철이에요. 지금은 억새를 보기 어려워서, 다른 조건을 더 크게 봤어요.',
  whySeason:n=>[`지금 ${n}에 가기 좋고`,`지금 ${n}에 가기 좋아요`], whySilverOff:['억새 명소지만 억새는 가을이 제철이라 지금은 아쉽고','억새 명소지만 억새는 가을이 제철이라 지금은 아쉬워요'],
  whyScene:k=>({sea:['바다 전망이 좋고','바다 전망이 좋아요'],silver:['억새를 볼 수 있고','억새를 볼 수 있어요'],sun:['해 뜨고 지는 풍경이 좋고','해 뜨고 지는 풍경이 좋아요'],forest:['숲길을 걸을 수 있고','숲길을 걸을 수 있어요'],crater:['분화구나 호수를 볼 수 있고','분화구나 호수를 볼 수 있어요']})[k],
- aiTitle:'AI 추천', aiOff:'연결 안 함 · 지금은 규칙 추천을 보여 드려요.', aiAsk:'AI에게 추천 받기', aiLoading:'AI가 고르는 중이에요.', aiOkNote:'AI가 골랐어요. 오름 정보는 oreums.json 안에서만 골랐어요.',
- aiFail:'AI가 답하지 못했어요. 규칙 추천을 보여 드려요.', aiBadId:'AI 답이 올바르지 않았어요. 규칙 추천을 보여 드려요.', aiWhy:'AI의 추천 이유', aiCourse:'코스 설명', aiTag:'AI 추천', aiBack:'규칙 추천 보기', aiNote:'AI가 알려요',
+ aiTitle:'AI 추천', aiOff:'연결 안 함 · 지금은 규칙 추천을 보여 드려요.', aiAsk:'AI에게 추천 받기', aiLoading:'추천을 고르는 중…', aiOkNote:'AI가 골랐어요. 오름 정보는 oreums.json 안에서만 골랐어요.',
+ aiFail:'AI가 답하지 못했어요. 규칙 추천을 보여 드려요.', aiBadId:'AI 답이 올바르지 않았어요. 규칙 추천을 보여 드려요.', aiWhy:'AI의 추천 이유', aiCourse:'코스 설명', aiTag:'AI 추천', aiImg:'AI로 만든 이미지', aiBack:'규칙 추천 보기', aiNote:'AI가 알려요',
+ loadSay:'길잡이가 취향에 맞는 곳을 고르고 있어요.', loadSub:'잠깐만 기다려 주세요.',
+ again:'다시 추천 받기', changePref:'취향 바꾸기', copyRes:'결과 복사하기', copied:'복사했어요. 친구에게 붙여 넣어 보내세요.', copyFail:'자동으로 복사하지 못했어요. 아래 글을 눌러 복사해 주세요.', copyTitle:'친구에게 보낼 글', closeL:'닫을게요',
+ againReset:'다 보여 드려서 처음부터 다시 골랐어요.',
+ climbL:'오르는 시간', diffL:'난이도', roundL:'왕복',
+ emptySay:'조건에 맞는 오름이 없어요.', emptySub:'고른 조건에 맞는 곳이 아직 없어요. 조건을 조금 바꿔 볼까요?', emptyUnrain:'비 오는 날 조건 풀기', emptyClosest:'가장 가까운 곳 보기',
+ shareTitleFor:w=>({혼자:'혼자 걷는 날을 위한',커플:'두 분을 위한',가족:'가족을 위한',친구:'친구와 함께할',any:'오늘을 위한'})[w]+' 오늘의 오름 3곳', shareAbout:'약 ', shareFoot:'제주 길잡이',
+ chatTitle:'오름 도우미', chatOpenL:'오름 도우미 열기', chatCloseL:'닫기',
+ chatGreet:'안녕하세요, 오름 도우미예요. 궁금한 오름을 물어보세요.', chatPh:'오름에 대해 물어보세요', chatSend:'보내기', chatThink:'생각하는 중…',
+ chatErr:'답을 받지 못했어요. 다시 보내 주세요.', chatOff:'도우미가 아직 연결되지 않았어요.',
+ chatEx:['아부오름은 몇 분 걸려요?','용눈이오름 분위기는 어때요?','내일 오름 코스 짜 줘요'],
+ coursePick:'이 코스로 정하기', courseChange:'조건 바꾸기', coursePicked:'이 코스로 정했어요. 일정에 담았어요.', seePlan:'일정 보기',
+ condAsk:'어떤 조건을 바꿀까요?', condT:'이동수단', condM:'가능한 시간', condW:'함께 가는 사람', condNone:'조건 없음', chkTag:'확인 필요',
+ altTitle:'가까운 대안', chkNote:'확인 필요 표시가 있는 값이에요.',
+ transports:['렌터카','택시','대중교통','걷기'], times:[[120,'2시간'],[180,'3시간'],[240,'4시간'],[480,'하루 종일']],
+ changeMsg:(k,v)=>`조건을 바꿔서 다시 짜 주세요. (${k}: ${v})`,
+ flowIntroOff:'AI 연결이 없어서 규칙으로 도와드릴게요. 조건을 차례로 물어볼게요.', flowIntroFail:'AI가 답하지 못해서 규칙으로 도와드릴게요. 조건을 차례로 물어볼게요.',
+ flowQ:{transport:'이동수단은 어떻게 되세요?',time:'가능한 시간은 얼마나 되세요?',companion:'함께 가는 분은 누구예요?'}, flowHint:'아래 버튼에서 골라 주세요.',
+ ruleHelp:'저장된 정보에서 찾지 못했어요. 오름 이름과 궁금한 점(시간, 난이도, 분위기)을 함께 물어보거나 "코스 짜 줘요"라고 해 보세요.',
+ srcRule:'📏 규칙으로 골랐어요 (AI 연결 없음)', srcAi:'🤖 AI가 골랐어요', srcRuleAns:'📏 규칙 기반 답',
+ rrBoth:'일출과 노을 풍경이 모두 좋아요.', rrFirst:'일출 풍경이 좋아서 먼저 가요.', rrLast:'노을 풍경이 좋아서 마지막에 가요.', rrNone:'조건에 맞는 오름이에요.', rrAdj:d=>`같은 ${d}이라 이어서 가기 좋아요.`,
+ rrTags:(a,b)=>`${a}${b?`, ${b}`:''}${(()=>{const w=b||a,c=w.charCodeAt(w.length-1);return(c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28!==0)?'이':'가'})()} 매력이에요.`,
+ courseSum:n=>`${['','한','두','세'][n]||n} 곳을 골랐어요.`, noneSum:'조건에 맞는 오름이 없어요. 가까운 대안을 골랐어요.', altWhy:'동행 조건만 달라요.',
+ infoTime:(s,r)=>`꼭대기까지 ${s}분이에요. 왕복은 ${r}분이에요.`, infoDiff:d=>`난이도는 ${d}이에요.`, infoTags:l=>`분위기는 ${l} 등이에요.`, infoHeight:m=>`해발 ${m}m예요.`,
+ infoSeason:l=>`계절은 ${l}이 좋아요.`, infoRainY:'비 오는 날 다녀올 만하다고 저장돼 있어요.', infoRainN:'비 오는 날은 맞지 않는다고 저장돼 있어요.', infoComp:l=>`${l} 동행에 어울린다고 저장돼 있어요.`, infoChk:'(확인이 필요하다고 표시된 값이에요.)',
  sname:{겨울:'겨울',봄:'봄',여름:'여름',가을:'가을'}, rng:s=>s
 },
 en:{
@@ -1263,8 +1931,32 @@ en:{
  silverNote:'Silver grass peaks in autumn and is hard to see now, so I weighed your other answers more.',
  whySeason:n=>`good in ${n}`, whySilverOff:'known for silver grass, but it peaks in autumn, so not now',
  whyScene:k=>({sea:'sea views',silver:'silver grass',sun:'sunrise and sunset views',forest:'forest trails',crater:'craters and lakes'})[k],
- aiTitle:'AI picks', aiOff:'Not connected · showing the rule-based picks.', aiAsk:'Ask the AI', aiLoading:'The AI is choosing.', aiOkNote:'Chosen by the AI, only from the oreums in oreums.json.',
- aiFail:"The AI could not answer. Showing the rule-based picks.", aiBadId:'The AI answer was not valid. Showing the rule-based picks.', aiWhy:'Why the AI chose this', aiCourse:'About the course', aiTag:'AI pick', aiBack:'Show rule-based picks', aiNote:'The AI says',
+ aiTitle:'AI picks', aiOff:'Not connected · showing the rule-based picks.', aiAsk:'Ask the AI', aiLoading:'Choosing your picks…', aiOkNote:'Chosen by the AI, only from the oreums in oreums.json.',
+ aiFail:"The AI could not answer. Showing the rule-based picks.", aiBadId:'The AI answer was not valid. Showing the rule-based picks.', aiWhy:'Why the AI chose this', aiCourse:'About the course', aiTag:'AI pick', aiImg:'Image made with AI', aiBack:'Show rule-based picks', aiNote:'The AI says',
+ loadSay:'Gilzabi is picking spots for you.', loadSub:'Just a moment.',
+ again:'Pick again', changePref:'Change preferences', copyRes:'Copy result', copied:'Copied. Paste it to send to a friend.', copyFail:'Could not copy automatically. Tap the text below to copy it.', copyTitle:'Text to send a friend', closeL:'Close',
+ againReset:'You have seen them all, so I started over.',
+ climbL:'Climb', diffL:'Difficulty', roundL:'Round trip',
+ emptySay:'No oreum fits.', emptySub:'Nothing matches your answers yet. Want to loosen them a little?', emptyUnrain:'Remove the rainy-day filter', emptyClosest:'Show the closest ones',
+ shareTitleFor:w=>"Today's 3 oreums for "+({혼자:'a solo walk',커플:'two',가족:'your family',친구:'you and your friends',any:'today'})[w], shareAbout:'about ', shareFoot:'Jeju Compass',
+ chatTitle:'Oreum Helper', chatOpenL:'Open the Oreum Helper', chatCloseL:'Close',
+ chatGreet:'Hello, I am the Oreum Helper. Ask me about any oreum.', chatPh:'Ask about an oreum', chatSend:'Send', chatThink:'Thinking…',
+ chatErr:'I could not get an answer. Please send it again.', chatOff:'The helper is not connected yet.',
+ chatEx:['How long does Abu Oreum take?','What is Yongnuni Oreum like?','Plan an oreum course for me'],
+ coursePick:'Choose this course', courseChange:'Change conditions', coursePicked:'Course chosen. Added to your plan.', seePlan:'See plan',
+ condAsk:'Which condition do you want to change?', condT:'Transport', condM:'Time available', condW:'Who is going', condNone:'No conditions', chkTag:'needs check',
+ altTitle:'Closest alternative', chkNote:'Values marked as needing a check.',
+ transports:['Rental car','Taxi','Public transit','Walking'], times:[[120,'2 h'],[180,'3 h'],[240,'4 h'],[480,'All day']],
+ changeMsg:(k,v)=>`Please plan again with a change. (${k}: ${v})`,
+ flowIntroOff:'There is no AI connection, so I will help with rules. I will ask your conditions one by one.', flowIntroFail:'The AI could not answer, so I will help with rules. I will ask your conditions one by one.',
+ flowQ:{transport:'How will you get around?',time:'How much time do you have?',companion:'Who is going with you?'}, flowHint:'Please choose a button below.',
+ ruleHelp:'I could not find that in the saved information. Ask with an oreum name and what you want to know (time, difficulty, mood), or say "plan a course".',
+ srcRule:'📏 Picked by rules (no AI)', srcAi:'🤖 Picked by the AI', srcRuleAns:'📏 Rule-based answer',
+ rrBoth:'Both sunrise and sunset views are good.', rrFirst:'Sunrise views are good here, so go first.', rrLast:'Sunset views are good here, so go last.', rrNone:'This oreum fits your conditions.', rrAdj:d=>'It is in the same area as the previous stop.',
+ rrTags:(a,b)=>`${a}${b?` and ${b}`:''} are the draw.`,
+ courseSum:n=>`${n} stop${n>1?'s':''} picked.`, noneSum:'No oreum fits. I picked the closest alternative.', altWhy:'Only the companion condition differs.',
+ infoTime:(s,r)=>`${s} min to the summit. ${r} min round trip.`, infoDiff:d=>`Difficulty is ${d}.`, infoTags:l=>`The mood is ${l}.`, infoHeight:m=>`It is ${m} m above sea level.`,
+ infoSeason:l=>`Best seasons: ${l}.`, infoRainY:'Saved as OK for rainy days.', infoRainN:'Saved as not suited to rainy days.', infoComp:l=>`Saved as good for: ${l}.`, infoChk:'(This value is marked as needing a check.)',
  sname:{겨울:'winter',봄:'spring',여름:'summer',가을:'autumn'}, rng:s=>s.replace('~','–')
 }};
 
@@ -1431,6 +2123,7 @@ const AI=Object.assign({mode:'off',endpoint:'',model:'',timeoutMs:15000,systemPr
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const aiReady=()=>AI.mode==='proxy'&&/^https?:\/\//.test(AI.endpoint||'');
 let AIS={st:'idle',picks:null,note:'',err:null,key:''};
+let RES={loading:false,exclude:[],closest:false,shown:[]};   // 결과 화면 상태
 let SYSTEM_PROMPT=null;
 const aiKey=()=>JSON.stringify([S.who,S.time,S.total,S.scene,S.rainOnly,S.lang]);
 /* 보내는 요청: system(고정 지시) + input(취향 + 후보 오름) */
@@ -1445,8 +2138,8 @@ function buildAiInput(){
       scene:S.scene==='any'?null:S.scene,
       rainOnly:!!S.rainOnly
     },
-    candidates:DATA.oreums.map(o=>({
-      id:o.id,name:o.name,region:o.region,heightAboveSeaM:o.heightAboveSeaM,
+    candidates:DATA.oreums.filter(o=>!RES.exclude.includes(o.id)).map(o=>({
+      id:o.id,name:o.name,location:o.location,region:o.region,heightAboveSeaM:o.heightAboveSeaM,
       summitMinutes:o.walk.summitMinutes,roundTripMinutes:o.walk.roundTripMinutes,
       difficulty:o.difficulty,companions:o.companions,moodTags:o.moodTags,rainOk:o.rainOk,
       bestSeasons:o.bestSeasons,summary:o.summary,needsCheck:(o.needsCheck||[]).map(n=>n.field)
@@ -1459,10 +2152,10 @@ function parseAiAnswer(j){
   const ids=new Set(), out=[];
   for(const p of j.picks){
     const id=Number(p&&p.id); const o=byId(id);
-    if(!o) throw new Error('badid');
+    if(!o||RES.exclude.includes(id)) throw new Error('badid');
     if(ids.has(id)) throw new Error('dup'); ids.add(id);
     if(typeof p.reason!=='string'||!p.reason.trim()) throw new Error('reason');
-    out.push({o,reason:p.reason.trim(),course:typeof p.course==='string'?p.course.trim():''});
+    out.push({o,reason:p.reason.trim(),course:typeof p.course==='string'?p.course.trim():'',title:typeof p.title==='string'?p.title.trim():'',tip:typeof p.tip==='string'?p.tip.trim():''});
   }
   if(out.length!==AI.picks) throw new Error('count');
   return {picks:out,note:typeof j.note==='string'?j.note.trim():''};
@@ -1489,7 +2182,7 @@ async function askAI(){
 const PTS={who:3,stam:3,time:2,scene:3,season:2,silverOff:1};
 function recommend(){
   const silverOff=S.scene==='silver'&&curKey()!=='가을';   // 억새는 가을이 제철
-  const rows=DATA.oreums.filter(o=>!S.rainOnly||o.rainOk).map(o=>{
+  const rows=DATA.oreums.filter(o=>(!S.rainOnly||o.rainOk)&&!RES.exclude.includes(o.id)).map(o=>{
     const r=rng(o); let score=0,max=PTS.season; const hit={};
     if(S.who!=='any'){max+=PTS.who; if(o.companions.includes(S.who)){score+=PTS.who;hit.who=true}}
     if(S.time!=='any'){max+=PTS.stam; if(r.s<=+S.time){score+=PTS.stam;hit.stam=true}}
@@ -1509,42 +2202,311 @@ function recommend(){
   }
   return pick.map(x=>Object.assign(x,{why:whyLine(x)}));
 }
-function whyLine(x){
-  const ko=isKo(), parts=[];
-  if(x.hit.who) parts.push(ko?[t('whyWho',S.who),t('whyWhoEnd',S.who)]:t('whyWho',S.who));
-  if(x.hit.stam) parts.push(ko?[t('whyStam',x.r.s,S.time)+'고',t('whyStam',x.r.s,S.time)+'어요']:t('whyStam',x.r.s,S.time));
-  if(x.hit.time) parts.push(ko?[t('whyTime',x.r.r,S.total)+'고',t('whyTime',x.r.r,S.total)+'어요']:t('whyTime',x.r.r,S.total));
-  if(x.hit.scene) parts.push(x.hit.silverOff?t('whySilverOff'):t('whyScene',S.scene));
-  if(x.hit.season) parts.push(t('whySeason',curName()));
-  if(!parts.length) return x.max>PTS.season?t('noMatch'):t('noPrefs');
+function whyParts(x){
+  const ko=isKo(), P={};
+  if(x.hit.who) P.who=ko?[t('whyWho',S.who),t('whyWhoEnd',S.who)]:t('whyWho',S.who);
+  if(x.hit.stam) P.stam=ko?[t('whyStam',x.r.s,S.time)+'고',t('whyStam',x.r.s,S.time)+'어요']:t('whyStam',x.r.s,S.time);
+  if(x.hit.time) P.time=ko?[t('whyTime',x.r.r,S.total)+'고',t('whyTime',x.r.r,S.total)+'어요']:t('whyTime',x.r.r,S.total);
+  if(x.hit.scene) P.scene=x.hit.silverOff?t('whySilverOff'):t('whyScene',S.scene);
+  if(x.hit.season) P.season=t('whySeason',curName());
+  return P;
+}
+const joinParts=(parts,ko)=>{
   if(ko) return parts.map((p,i)=>i<parts.length-1?p[0]:p[1]).join(', ')+'.';
   const cap=parts.join('; ');return cap.charAt(0).toUpperCase()+cap.slice(1)+'.';
+};
+function whyLine(x){
+  const P=whyParts(x), parts=['who','stam','time','scene','season'].filter(k=>P[k]).map(k=>P[k]);
+  if(!parts.length) return x.max>PTS.season?t('noMatch'):t('noPrefs');
+  return joinParts(parts,isKo());
 }
+function whyShort(x){                 // 친구에게 보낼 글용: 한 줄. 맞은 취향 이름 + 이 오름만의 한 줄 소개
+  const label=x.hit.scene?t('q4')[S.scene][0]:x.hit.who?t('who')[S.who]:x.hit.season?curName():'';
+  const sm=firstSentence(sumTxt(x.o));
+  return label?`${label} · ${sm}`:sm;
+}
+const firstSentence=s=>String(s).trim().split(/(?<=[.!?。])\s+/)[0];
 function aiCard(){
   if(AIS.key&&AIS.key!==aiKey()) AIS={st:'idle',picks:null,note:'',err:null,key:''};
   let body;
   if(!aiReady()) body=`<div class="sub">${t('aiOff')}</div><button class="btn ghost block" style="margin-top:8px;opacity:.55" disabled>${t('aiAsk')}</button>`;
-  else if(AIS.st==='loading') body=`<div class="sub">⏳ ${t('aiLoading')}</div>`;
+  else if(AIS.st==='loading') body=`<div class="aiwait" role="status"><span class="spin" aria-hidden="true"></span><b>${t('aiLoading')}</b></div>`;
   else if(AIS.st==='ok') body=`<div class="sub">${t('aiOkNote')}</div>${AIS.note?`<div style="margin-top:6px"><b>${t('aiNote')}</b> ${esc(AIS.note)}</div>`:''}`;
   else if(AIS.st==='fail') body=`<div class="sub" style="color:#a32222;font-weight:700">${AIS.err==='bad'?t('aiBadId'):t('aiFail')}</div><button class="btn ghost block" style="margin-top:8px" data-act="ai">${t('aiAsk')}</button>`;
   else body=`<button class="btn pri block" data-act="ai">${t('aiAsk')}</button>`;
   return `<div class="card stripe" style="border-left-color:#8a5cc7"><b>🤖 ${t('aiTitle')}</b>${body}</div>`;
 }
+
+/* 오름 그림: 파일이 있으면 그 그림 + 'AI로 만든 이미지', 없으면 콘셉트 색 기본 그림 */
+function defArt(o){
+  const h=HUE[o.id]||HUE[(o.id-1)%6+1];
+  return `<div class="odef" role="img" aria-label="${esc(nm(o))}" style="background:linear-gradient(160deg,#f4f9fa 0%,#cfe9ec 55%,${h[1]} 140%)">
+   <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="118" cy="30" r="11" fill="#e8742a"/>
+    <path d="M-5 100 L45 38 Q55 26 65 38 L120 100Z" fill="${h[0]}" opacity=".55"/>
+    <path d="M40 100 L95 46 Q105 36 115 46 L170 100Z" fill="${h[0]}"/>
+    <path d="M-5 100 Q40 80 80 90 T165 84 V100Z" fill="#0f5c66" opacity=".85"/>
+   </svg></div>`;
+}
+function oreumImg(o){
+  if(!o.image) return defArt(o);
+  return `<div class="oimg" data-id="${o.id}"><img class="pic" src="${o.image}" alt="${esc(nm(o))}" loading="lazy"><span class="cap">${t('aiImg')}</span></div>`;
+}
+document.addEventListener('error',e=>{            // 그림 파일이 없을 때 기본 그림으로 바꾸기
+  const im=e.target; if(!(im&&im.tagName==='IMG'&&im.classList.contains('pic')))return;
+  const box=im.closest('.oimg'); const o=byId(box&&box.dataset.id); if(box&&o) box.outerHTML=defArt(o);
+},true);
+function startResult(){                       // 고르는 동안 로딩 화면을 잠깐 보여 준다
+  RES.loading=true; render(); window.scrollTo(0,0);
+  setTimeout(()=>{RES.loading=false; if(CUR==='result') render()},1100);
+}
+function loadingView(){
+  charPose('walk',2500);
+  return `<div class="homehero"><svg viewBox="0 0 300 400"><use href="#char"/></svg><div class="hsay">${t('loadSay')}<small>${t('loadSub')}</small></div></div>
+   <div class="aiwait" role="status" style="justify-content:center;margin:2px 0 14px"><span class="compass" aria-hidden="true">🧭</span><b>${t('aiLoading')}</b></div>
+   ${[1,2,3].map(()=>`<div class="rcard sk" aria-hidden="true"><div class="skl w30"></div><div class="skl img"></div><div class="skl w70"></div><div class="skl w50"></div></div>`).join('')}`;
+}
+function emptyView(nofit){
+  charPose('think',8000);
+  return `<div class="homehero"><svg viewBox="0 0 300 400"><use href="#char"/></svg><div class="hsay">${t('emptySay')}<small>${t('emptySub')}</small></div></div>
+   <div class="cond" style="margin-bottom:12px"><div class="grow"><div class="sub">${t('condTitle')}</div><b>${condLabel()}</b></div></div>
+   <div style="display:grid;gap:10px">
+    <button class="btn pri block" data-act="quiz">${t('changePref')}</button>
+    ${S.rainOnly?`<button class="btn ghost block" data-act="unrain">${t('emptyUnrain')}</button>`:''}
+    ${nofit?`<button class="btn ghost block" data-act="closest">${t('emptyClosest')}</button>`:''}
+    <div style="text-align:center"><button class="link" data-act="tab" data-v="home">${t('goHome')}</button></div></div>`;
+}
+const metaChips=o=>{const r=rng(o);return `<span class="chip c-route">${t('climbL')} ${r.sTxt}${t('min')}</span><span class="chip c-route">${t('roundL')} ${r.rTxt}${t('min')}</span><span class="chip c-gray">${t('diffL')} ${t('diff')[o.difficulty]}</span>${rainChip(o)}`};
+function shareText(items){
+  const lines=[`🧭 ${t('shareTitleFor',S.who)}`,''];
+  const nums=['1️⃣','2️⃣','3️⃣'];
+  items.forEach((x,i)=>{const o=x.o,r=rng(o);
+    const approx=(o.needsCheck||[]).some(n=>n.field==='walk')?t('shareAbout'):'';   // 걷는 시간이 확인 필요면 "약"
+    lines.push(`${nums[i]||i+1+'.'} ${nm(o)} · ${t('climbL')} ${approx}${r.sTxt}${t('min')}`);
+    lines.push(x.short);
+    lines.push('');});
+  lines.push(`${t('shareFoot')} · https://catjoa.github.io/jeju-oreum/`);
+  return lines.join('\n');
+}
+async function copyResult(){
+  const items=RES.items||[]; if(!items.length) return;
+  const txt=shareText(items);
+  try{ await navigator.clipboard.writeText(txt); toast('✓ '+t('copied')); return }catch(e){}
+  try{ const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); const ok=document.execCommand('copy'); ta.remove(); if(ok){toast('✓ '+t('copied'));return} }catch(e){}
+  const m=$('#modal'); m.innerHTML=`<div class="box" style="text-align:left"><b>${t('copyTitle')}</b><div class="sub">${t('copyFail')}</div><textarea class="copybox" readonly id="copyta">${esc(txt)}</textarea><button class="btn pri block" data-act="closeModal">${t('closeL')}</button></div>`; m.classList.add('show');
+  const ta=$('#copyta'); if(ta){ta.focus();ta.select()}
+}
 V.result=()=>{
+  if(RES.loading||(aiReady()&&AIS.st==='loading')) return loadingView();
   const useAi=aiReady()&&AIS.st==='ok'&&AIS.key===aiKey();
   const list=useAi?AIS.picks.map(x=>({o:x.o,ai:x})):recommend();
+  RES.shown=list.map(x=>x.o.id);
+  RES.items=list.map(x=>({o:x.o,reason:x.ai?x.ai.reason:x.why,short:x.ai?firstSentence(x.ai.reason):whyShort(x)}));
+  const chosen=list[0]&&list[0].max>PTS.season, base=list[0]&&!list[0].ai?list[0].score-(list[0].hit.season?PTS.season:0):1;
+  if(!list.length) return emptyView(false);
+  if(!useAi&&chosen&&base===0&&!RES.closest) return emptyView(true);
   return `${say(t('resSay'),useAi?'':t('resSub'))}
    <div class="cond" style="margin-bottom:12px"><div class="grow"><div class="sub">${t('condTitle')}</div><b>${condLabel()}</b></div></div>
    ${S.scene==='silver'&&curKey()!=='가을'?`<div class="card stripe" style="border-left-color:#1c68a8">🌾 ${t('silverNote')}</div>`:''}
    ${aiCard()}
    ${list.map((x,i)=>{const o=x.o,inPlan=S.plan.some(p=>p.id===o.id);return `<div class="rcard"><div class="rtop"><span class="rank">${t('rankN',i+1)}</span>${x.ai?`<span class="chip c-park">🤖 ${t('aiTag')}</span>`:`<span class="sub" style="font-weight:800">${t('scoreL',x.score,x.max)}</span>`}</div>
+     ${oreumImg(o)}
      <div class="row"><div class="dot" style="background:${grad(o)}">${o.heightAboveSeaM}<small>m</small></div><div class="grow"><b style="font-size:18px">${nm(o)}</b><div class="sub">${locTxt(o)}</div></div></div>
-     <div style="margin-top:6px">${walkChips(o)}${diffChip(o)}${rainChip(o)}</div>
-     ${x.ai?`<div class="why"><b>${t('aiWhy')}</b> ${esc(x.ai.reason)}</div>${x.ai.course?`<div class="why" style="background:#f1ecf8"><b>${t('aiCourse')}</b> ${esc(x.ai.course)}</div>`:''}`:`<div class="why"><b>${t('whyL')}</b> ${x.why}</div>`}
+     <div class="metarow">${metaChips(o)}</div>
+     ${x.ai?`${x.ai.title?`<div class="atitle">${esc(x.ai.title)}</div>`:''}<div class="why"><b>${t('aiWhy')}</b> ${esc(x.ai.reason)}</div>${x.ai.tip?`<div class="atip">💡 ${esc(x.ai.tip)}</div>`:''}${x.ai.course?`<div class="why" style="background:#f1ecf8"><b>${t('aiCourse')}</b> ${esc(x.ai.course)}</div>`:''}`:`<div class="why"><b>${t('whyL')}</b> ${x.why}</div>`}
      <div style="display:grid;gap:8px;margin-top:10px"><button class="btn pri block" data-act="go" data-v="place/${o.id}">${t('seeDetail')} →</button>
      <button class="btn ${inPlan?'done':'ghost'} block" data-act="add" data-v="${o.id}">${inPlan?'✓ '+t('added'):t('addPlan')}</button></div></div>`}).join('')}
-   <div class="qnav"><button class="link" data-act="quiz">‹ ${t('retake')}</button><button class="link" data-act="tab" data-v="home">${t('goHome')}</button></div>`;
+   <div class="rbtns"><button class="btn pri" data-act="again">↻ ${t('again')}</button><button class="btn ghost" data-act="quiz">${t('changePref')}</button>
+    <button class="btn ghost full" data-act="copy">📋 ${t('copyRes')}</button></div>
+   <div style="text-align:center;margin-top:6px"><button class="link" data-act="tab" data-v="home">${t('goHome')}</button></div>`;
 };
+
+
+/* ===== 오름 도우미(챗봇): 오른쪽 아래 아이콘 → 대화창. 정보 질문엔 답만, 코스 부탁엔 조건을 묻고 카드로 코스를 보여 준다 (prompts/chat-system-prompt.md) ===== */
+let CHAT=[], CHATBUSY=false, CHATOPEN=false;
+let COURSE={known:{transport:null,availableMinutes:null,companion:null}};
+const chatUrl=()=>/^https?:\/\//.test(AI.chatEndpoint||'')?AI.chatEndpoint:'';
+const botB=(txt,id)=>`<div class="cm bot${id?' think':''}"${id?` id="${id}" role="status"`:''}>${avatar()}<div class="cb">${id?`<span class="dots">${esc(txt)}</span>`:esc(txt)}</div></div>`;
+const meB=txt=>`<div class="cm me"><div class="cb">${esc(txt)}</div></div>`;
+const fmtMin=m=>{const ko=isKo();return m>=60?(m%60===0?`${m/60}${ko?'시간':' h'}`:`${Math.floor(m/60)}${ko?'시간 ':' h '}${m%60}${ko?'분':' min'}`):`${m}${ko?'분':' min'}`};
+const condLine=c=>[c.transport,c.availableMinutes?fmtMin(c.availableMinutes):null,c.companion?(t('who')[c.companion]||c.companion):null].filter(Boolean).join(' · ')||t('condNone');
+const hasChk=(o,f)=>(o.needsCheck||[]).some(n=>n.field===f);
+const chkSpan=(o,f)=>hasChk(o,f)?` <span class="ck">(${t('chkTag')})</span>`:'';
+function planItemHTML(o,it,showNum){
+  const r=rng(o), approx=hasChk(o,'walk')?t('shareAbout'):'';
+  return `<div class="pc">${showNum?`<div class="pn">${it.order}</div>`:''}<div class="pb"><b>${nm(o)}</b>
+   <div class="pm"><span>⏱ ${t('climbL')} ${approx}${r.sTxt}${t('min')}${chkSpan(o,'walk')}</span><span>${t('diffL')} ${t('diff')[o.difficulty]}${chkSpan(o,'difficulty')}</span></div>
+   <div class="pr">${esc(it.reason)}</div></div></div>`;
+}
+function planBlock(m,idx){
+  const pl=m.plan, last=CHAT.map((x,i)=>x.plan?i:-1).filter(i=>i>=0).pop()===idx;
+  const cards=pl.items.map(it=>planItemHTML(byId(it.id),it,pl.kind==='plan')).join('');
+  const anyChk=pl.items.some(it=>{const o=byId(it.id);return hasChk(o,'walk')||hasChk(o,'difficulty')});
+  let foot='';
+  if(pl.picked) foot=`<div class="ppicked"><span>✓ ${t('coursePicked')}</span><button type="button" data-act="goPlan">${t('seePlan')}</button></div>`;
+  else if(last) foot=`<div class="pbtns">${pl.kind==='plan'?`<button class="btn pri" type="button" data-act="coursePick" data-v="${idx}">${t('coursePick')}</button>`:''}<button class="btn ghost" type="button" data-act="courseChange">${t('courseChange')}</button></div>`;
+  return `<div class="plan">${pl.kind==='plan'?`<div class="pcond">${esc(condLine(pl.conditions))}</div>`:`<div class="pcond">${t('altTitle')}</div>`}${cards}${anyChk?`<div class="pnote">${t('chkNote')}</div>`:''}<div class="pnote">${pl.src==='rule'?t('srcRule'):t('srcAi')}</div>${foot}</div>`;
+}
+function condChips(m){
+  if(m.cond==='menu') return `<div class="chips in">${[['transport',t('condT')],['time',t('condM')],['companion',t('condW')]].map(([k,l])=>`<button type="button" data-act="condKind" data-v="${k}">${l}</button>`).join('')}</div>`;
+  const opts=m.cond==='transport'?t('transports').map(v=>[v,v]):m.cond==='time'?t('times').map(([v,l])=>[v,l]):['혼자','커플','가족','친구'].map(v=>[v,t('who')[v]]);
+  return `<div class="chips in">${opts.map(([v,l])=>`<button type="button" data-act="condVal" data-k="${m.cond}" data-v="${esc(v)}">${esc(l)}</button>`).join('')}</div>`;
+}
+function flowOptions(step){
+  if(step==='transport') return t('transports').map(v=>[v,v]);
+  if(step==='time') return t('times').map(([v,l])=>[v,l]);
+  return ['혼자','커플','가족','친구'].map(v=>[v,t('who')[v]]);
+}
+function chatBody(){
+  const chips=CHAT.length?'':`<div class="chips">${t('chatEx').map(q=>`<button type="button" data-act="chatq" data-v="${esc(q)}">${esc(q)}</button>`).join('')}</div>`;
+  const msgs=CHAT.map((m,i)=>{
+    if(m.r==='u') return meB(m.t);
+    const last=i===CHAT.length-1;
+    if(m.cond) return botB(m.cond==='menu'?t('condAsk'):({transport:t('condT'),time:t('condM'),companion:t('condW')})[m.cond])+(last?condChips(m):'');
+    if(m.flow) return botB(t('flowQ')[m.flow])+(last?`<div class="chips in">${flowOptions(m.flow).map(([v,l])=>`<button type="button" data-act="flowVal" data-k="${m.flow}" data-v="${esc(v)}">${esc(l)}</button>`).join('')}</div>`:'');
+    return botB(m.t)+(m.src==='rule'&&!m.plan?`<div class="srcnote">${t('srcRuleAns')}</div>`:'')+(m.plan?planBlock(m,i):'');
+  }).join('');
+  return botB(t('chatGreet'))+chips+msgs+(CHATBUSY?botB(t('chatThink'),'thinking'):'');
+}
+function ensureChatUI(){
+  if($('#fab')) return;
+  document.body.insertAdjacentHTML('beforeend',
+   `<button id="fab" type="button" data-act="chatToggle" aria-expanded="false" aria-controls="chatpanel"></button>
+    <section id="chatpanel" role="dialog" hidden><div class="chathead"><b id="chattitle"></b><button type="button" id="chatclose" data-act="chatClose">✕</button></div>
+     <div class="chatlist" id="chatlist" aria-live="polite"></div>
+     <form class="chatbar" id="chatform" autocomplete="off"><input id="chatin" type="text" maxlength="300"><button class="btn pri" type="submit" id="chatsend"></button></form></section>`);
+}
+function renderChat(){
+  ensureChatUI();
+  const show=!!S.lang&&CUR!=='lang';
+  const fab=$('#fab'), panel=$('#chatpanel');
+  fab.style.display=show?'flex':'none';
+  fab.innerHTML=CHATOPEN?'✕':`<svg viewBox="70 12 160 165" aria-hidden="true"><use href="#head"/></svg>`;
+  fab.setAttribute('aria-label',CHATOPEN?t('chatCloseL'):t('chatOpenL')); fab.setAttribute('aria-expanded',CHATOPEN?'true':'false');
+  panel.hidden=!(show&&CHATOPEN); panel.setAttribute('aria-label',t('chatTitle'));
+  $('#chattitle').textContent=t('chatTitle'); $('#chatclose').setAttribute('aria-label',t('chatCloseL'));
+  const inp=$('#chatin'); inp.placeholder=t('chatPh'); inp.setAttribute('aria-label',t('chatPh')); inp.disabled=CHATBUSY;
+  const sb=$('#chatsend'); sb.textContent=t('chatSend'); sb.disabled=CHATBUSY;
+  $('#chatlist').innerHTML=chatBody();
+  chatScroll();
+}
+function chatToggle(open){
+  CHATOPEN=open===undefined?!CHATOPEN:open; renderChat();
+  if(CHATOPEN){ setTimeout(()=>{const i=$('#chatin'); if(i&&!i.disabled) i.focus()},50) } else { const f=$('#fab'); if(f&&f.offsetParent!==null) f.focus() }
+}
+const chatScroll=()=>{const l=$('#chatlist'); if(l) l.scrollTop=l.scrollHeight};
+const normCond=c=>{c=c||{};const co=['혼자','커플','가족','친구'];return {transport:typeof c.transport==='string'&&c.transport?c.transport:null,availableMinutes:Number.isFinite(+c.availableMinutes)&&+c.availableMinutes>0?+c.availableMinutes:null,companion:co.includes(c.companion)?c.companion:null}};
+/* ---- 규칙 기반 대화 (AI 연결이 없거나 AI가 답하지 못할 때) ---- */
+let FLOW=null;
+const COURSE_RE=/코스|일정|동선|하루|계획|짜 ?줘|짜 ?주|course|itinerary|route|plan/i;
+const flowKey={transport:'transport',time:'availableMinutes',companion:'companion'};
+const flowNext=()=>{const k=FLOW.known;return !k.transport?'transport':!k.availableMinutes?'time':!k.companion?'companion':null};
+const dongOf=o=>{ if(hasChk(o,'location')) return null; const tk=o.location.replace('제주특별자치도 ','').split(' ').find(x=>/[읍면동]$/.test(x)); return tk||null };
+const sunKey=o=>{const g=o.moodTags,up=g.includes('일출'),dn=g.includes('노을')||g.includes('일몰');return up&&!dn?0:dn&&!up?2:1};
+const TAGK={'일출':'일출 풍경','노을':'노을 풍경','일몰':'일몰 풍경','사진 명소':'사진 찍기 좋은 곳','산책':'산책하기 좋은 길','한적함':'한적한 분위기','삼나무':'삼나무 숲'};
+function ruleReason(o,i,n,adj){
+  const g=o.moodTags, up=g.includes('일출'), dn=g.includes('노을')||g.includes('일몰');
+  if(n>1&&i===0&&up&&!dn) return t('rrFirst');
+  if(n>1&&i===n-1&&dn&&!up) return t('rrLast');
+  if(up&&dn) return t('rrBoth');
+  if(hasChk(o,'moodTags')) return t('rrNone');
+  const ph=g.slice(0,2).map(x=>isKo()?(TAGK[x]||x):(TAG_EN[x]||x));
+  let r=t('rrTags',ph[0],ph[1]||'');
+  if(adj) r=isKo()?r.replace(/\.$/,'')+'고, '+t('rrAdj',adj):r+' '+t('rrAdj',adj);
+  return r;
+}
+function ruleCourse(k){
+  const car=/렌터카|택시|Rental|Taxi/i.test(k.transport||''), budget=(k.availableMinutes||240)/2, maxN=car?3:2, comp=k.companion;
+  const rt=o=>rng(o).r;
+  let pool=DATA.oreums.filter(o=>!comp||o.companions.includes(comp));
+  let kind='plan', alt=false;
+  if(!pool.length){ pool=DATA.oreums.slice(); kind='none'; alt=true }
+  pool.sort((a,b)=>(matches(b,'now')-matches(a,'now'))||rt(a)-rt(b)||a.id-b.id);
+  const grp=o=>car?o.region:dongOf(o);
+  const anchor=pool.find(o=>rt(o)<=budget)||pool[0];
+  let chosen=[anchor], total=rt(anchor);
+  if(kind==='plan') for(const c of pool){ if(chosen.length>=maxN) break; if(c.id===anchor.id) continue; const ga=grp(anchor); if(ga&&grp(c)===ga&&total+rt(c)<=budget){ chosen.push(c); total+=rt(c) } }
+  if(kind==='none') chosen=[anchor];
+  chosen.sort((a,b)=>sunKey(a)-sunKey(b));
+  const items=chosen.map((o,i)=>({order:i+1,id:o.id,reason:kind==='none'?t('altWhy'):ruleReason(o,i,chosen.length,i>0&&dongOf(o)&&dongOf(o)===dongOf(chosen[i-1])?dongOf(o):null)}));
+  return {summary:kind==='none'?t('noneSum'):t('courseSum',items.length),plan:{kind,conditions:normCond(k),items,picked:false,src:'rule'}};
+}
+function startFlow(){ FLOW={known:Object.assign({},COURSE.known)}; flowAsk() }
+function flowAsk(){
+  const step=flowNext();
+  if(step){ CHAT.push({r:'b',t:'',flow:step,src:'rule'}); renderChat(); }
+  else finishFlow();
+}
+function finishFlow(){
+  const res=ruleCourse(FLOW.known); COURSE.known=normCond(FLOW.known); FLOW=null;
+  CHAT.push({r:'b',t:res.summary,plan:res.plan,src:'rule'}); renderChat();
+  if(CHATOPEN){ const i=$('#chatin'); if(i) i.focus() }
+}
+function applyFlow(step,v){ FLOW.known[flowKey[step]]=v; flowAsk() }
+function flowFromText(text){
+  const step=flowNext(); let v=null;
+  if(step==='time'){ let m=text.match(/(\d+)\s*(시간|h)/i); if(m) v=+m[1]*60; else if((m=text.match(/(\d+)\s*분/))) v=+m[1]; else if(/하루|종일|all day/i.test(text)) v=480 }
+  else { const o=flowOptions(step).find(([val,l])=>text.includes(val)||text.toLowerCase().includes(String(l).toLowerCase())); if(o) v=o[0] }
+  if(v){ applyFlow(step,v); return }
+  const li=CHAT.map(m=>!!m.flow).lastIndexOf(true); if(li>=0) CHAT.splice(li,1);   // 마지막 질문 칸은 지우고 안내와 함께 다시 보여 줌
+  CHAT.push({r:'b',t:t('flowHint'),src:'rule'}); CHAT.push({r:'b',t:'',flow:step,src:'rule'}); renderChat();
+}
+function ruleInfo(text){
+  const low=text.toLowerCase();
+  const o=DATA.oreums.find(o=>{const base=o.name.replace(/\(.*\)/,''),alias=(o.name.match(/\((.*)\)/)||[])[1];
+    return [o.name,base,alias,base.replace(/오름$/,''),EN[o.id].name.toLowerCase()].filter(x=>x&&x.length>=3).some(x=>low.includes(x.toLowerCase()))});
+  if(!o) return null;
+  const r=rng(o), parts=[], used=[];
+  const want=re=>re.test(text);
+  if(want(/시간|걸려|얼마|분|오래|how long|time|minutes/i)){ parts.push(t('infoTime',r.sTxt,r.rTxt)); used.push('walk') }
+  if(want(/난이도|쉬워|쉬운|어려|difficult|easy|hard/i)){ parts.push(t('infoDiff',t('diff')[o.difficulty])); used.push('difficulty') }
+  if(want(/분위기|풍경|어때|태그|mood|like|view/i)){ parts.push(t('infoTags',o.moodTags.map(x=>isKo()?x:(TAG_EN[x]||x)).join(', '))); used.push('moodTags') }
+  if(want(/높이|몇 ?m|height|high/i)){ parts.push(t('infoHeight',o.heightAboveSeaM)); used.push('heightAboveSeaM') }
+  if(want(/계절|언제|season|when/i)) parts.push(t('infoSeason',o.bestSeasons.map(seasonTxt).join(', ')));
+  if(want(/비 |비와|비가|우천|rain/i)){ parts.push(o.rainOk?t('infoRainY'):t('infoRainN')); used.push('rainOk') }
+  if(want(/동행|누구|아이|가족|커플|혼자|친구|family|couple|solo|friend/i)) parts.push(t('infoComp',o.companions.map(x=>t('who')[x]).join(', ')));
+  if(!parts.length) parts.push(sumTxt(o));
+  const chk=used.some(f=>hasChk(o,f))?' '+t('infoChk'):'';
+  return `${nm(o)}: ${parts.join(' ')}${chk}`;
+}
+function chatFallback(text,why){
+  if(COURSE_RE.test(text)){ CHAT.push({r:'b',t:why==='off'?t('flowIntroOff'):t('flowIntroFail'),src:'rule'}); startFlow(); return }
+  CHAT.push({r:'b',t:ruleInfo(text)||t('ruleHelp'),src:'rule'}); renderChat();
+  if(CHATOPEN){ const i=$('#chatin'); if(i) i.focus() }
+}
+async function chatSend(text){
+  text=String(text||'').trim(); if(!text||CHATBUSY) return;
+  const history=CHAT.filter(m=>!m.cond&&!m.flow).slice(-6).map(m=>({role:m.r==='u'?'user':'bot',text:m.t+(m.plan?` [${m.plan.kind==='plan'?'코스 제안':'대안'}: ${m.plan.items.map(i=>byId(i.id).name).join(', ')}]`:'')}));
+  CHAT=CHAT.filter(m=>!m.cond);                     // 조건 바꾸기 선택 칸은 질문을 보내면 치움
+  CHAT.push({r:'u',t:text});
+  if(FLOW){ flowFromText(text); return }            // 버튼 질문이 진행 중이면 AI를 부르지 않고 규칙으로 이어 감
+  CHATBUSY=true; renderChat();
+  let ans, plan=null, ok=false;
+  const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),AI.chatTimeoutMs||20000);   // AI가 이 시간 안에 답이 없으면 규칙으로
+  try{
+    if(chatUrl()){
+      const res=await fetch(chatUrl(),{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,body:JSON.stringify({question:text,language:S.lang||'ko',history,known:COURSE.known})});
+      if(!res.ok) throw new Error('http');
+      const j=await res.json(); ans=typeof j.answer==='string'?j.answer.trim():'';
+      const list=j.type==='plan'?j.plan:j.type==='none'?j.alternatives:null;
+      if(Array.isArray(list)){
+        const items=list.map((p,i)=>({order:p.order||i+1,id:Number(p.id),reason:String(p.reason||'').trim()})).filter(p=>byId(p.id));
+        if(items.length){ plan={kind:j.type,conditions:normCond(j.conditions),items,picked:false,src:'ai'}; if(j.type==='plan') COURSE.known=plan.conditions }
+      }
+      ok=!!(ans||plan);
+    }
+  }catch(e){ ok=false }
+  finally{ clearTimeout(timer) }
+  CHATBUSY=false;
+  if(ok){ CHAT.push({r:'b',t:ans,plan}); renderChat(); if(CHATOPEN){ const i=$('#chatin'); if(i) i.focus() } return }
+  chatFallback(text,chatUrl()?'fail':'off');
+}
+function coursePick(idx){
+  const m=CHAT[idx]; if(!m||!m.plan||m.plan.picked) return;
+  m.plan.items.forEach(it=>{ if(!S.plan.some(p=>p.id===it.id)){ const last=S.plan.map(p=>p.time).sort().pop(); S.plan.push({id:it.id,time:last?addT(last,120):'09:00'}) } });
+  m.plan.picked=true; save(); renderChat(); toast('✓ '+t('added'));
+}
+document.addEventListener('submit',e=>{ if(e.target.id==='chatform'){ e.preventDefault(); const i=$('#chatin'); const v=i.value; i.value=''; chatSend(v) } });
 
 let QI=0;
 V.quiz=()=>{
@@ -1597,7 +2559,7 @@ V.map=()=>say(t('soon'));
 
 /* ===== 라우팅 ===== */
 let CUR='lang',STACK=['lang'];
-const TITLES={lang:'제주 길잡이',home:'제주 길잡이',quiz:{ko:'취향 고르기',en:'Your preferences'},result:{ko:'추천 3곳',en:'Top 3 picks'},cond:{ko:'조건 바꾸기',en:'Change conditions'},plan:{ko:'오늘 일정이에요',en:"Today's plan"},place:{ko:'장소 카드',en:'Place card'},map:{ko:'지도',en:'Map'}};
+const TITLES={lang:'제주 길잡이',home:'제주 길잡이',chat:{ko:'오름 도우미',en:'Oreum Helper'},quiz:{ko:'취향 고르기',en:'Your preferences'},result:{ko:'추천 3곳',en:'Top 3 picks'},cond:{ko:'조건 바꾸기',en:'Change conditions'},plan:{ko:'오늘 일정이에요',en:"Today's plan"},place:{ko:'장소 카드',en:'Place card'},map:{ko:'지도',en:'Map'}};
 function go(h,replace){ if(replace&&STACK.length)STACK[STACK.length-1]=h; else STACK.push(h); CUR=h; render(); window.scrollTo(0,0)}
 function back(){ if(STACK.length<=1){go('home',true);return} STACK.pop(); CUR=STACK[STACK.length-1]; render(); window.scrollTo(0,0)}
 function render(){
@@ -1609,6 +2571,7 @@ function render(){
   document.querySelectorAll('#langseg button').forEach(b=>b.classList.toggle('on',b.dataset.v===lang()));
   $('#langseg').style.display=n==='lang'?'none':'';
   $('#main').innerHTML=(V[n]||V.home)(a);
+  renderChat();
   document.querySelectorAll('#main [data-act]').forEach(e=>{if(!['BUTTON','INPUT'].includes(e.tagName)){e.tabIndex=0;e.setAttribute('role','button')}});
   const tabs=[['home','🏠',t('home')],['plan','🗓️',t('plan')]];
   $('#tabs').style.display=n==='lang'?'none':'flex';
@@ -1633,7 +2596,13 @@ document.addEventListener('click',e=>{
    case 'qprev': if(QI===0){go('home',true);STACK=['home']} else {QI--; render(); window.scrollTo(0,0)} break;
    case 'qpick': {const key=['who','time','total','scene'][QI]; S[key]=v; save();
      if(QI<3){QI++; render(); window.scrollTo(0,0)} else render(); break}
-   case 'qdone': S.season='now'; save(); STACK=['home','result']; CUR='result'; render(); window.scrollTo(0,0); break;
+   case 'qdone': S.season='now'; save(); RES.exclude=[]; RES.closest=false; AIS={st:'idle',picks:null,note:'',err:null,key:''}; STACK=['home','result']; CUR='result'; startResult(); break;
+   case 'again': {const left=DATA.oreums.filter(o=>(!S.rainOnly||o.rainOk)&&!RES.exclude.includes(o.id)&&!RES.shown.includes(o.id)).length;
+     if(left<3){RES.exclude=[];toast(t('againReset'))} else RES.exclude=[...new Set([...RES.exclude,...RES.shown])];
+     RES.closest=false; if(aiReady()&&AIS.st==='ok') askAI(); else {AIS={st:'idle',picks:null,note:'',err:null,key:''}; startResult()} break}
+   case 'copy': copyResult(); break;
+   case 'unrain': S.rainOnly=false; save(); RES.closest=false; startResult(); break;
+   case 'closest': RES.closest=true; render(); window.scrollTo(0,0); break;
    case 'who': S.who=v; save(); render(); break;
    case 'rain': S.rainOnly=(v==='1'); save(); render(); break;
    case 'relax': S.who='any'; S.rainOnly=false; S.time='any'; S.season='now'; S.total='any'; S.scene='any'; save(); render(); break;
@@ -1650,11 +2619,22 @@ document.addEventListener('click',e=>{
    case 'closeModal': $('#modal').classList.remove('show'); break;
    case 'loc': askLocation(); break;
    case 'retry': loadWeather(...(W.last||[JEJU.lat,JEJU.lon,false])); break;
-   case 'reset': S={lang:null,season:'now',time:'30',who:'any',rainOnly:false,total:'any',scene:'any',plan:[]}; pendingLang=null; save(); STACK=['lang']; CUR='lang'; render(); break;
+   case 'chatq': chatSend(v); break;
+   case 'flowVal': { if(!FLOW||CHATBUSY) break; const k=el.dataset.k; const lab=flowOptions(k).find(x=>String(x[0])===v)[1]; CHAT.push({r:'u',t:String(lab)}); applyFlow(k,k==='time'?+v:v); break }
+   case 'chatToggle': chatToggle(); break;
+   case 'coursePick': coursePick(+v); break;
+   case 'courseChange': CHAT.push({r:'b',t:'',cond:'menu'}); renderChat(); break;
+   case 'condKind': CHAT.pop(); CHAT.push({r:'b',t:'',cond:v}); renderChat(); break;
+   case 'condVal': {const k=el.dataset.k; const lab=k==='transport'?t('condT'):k==='time'?t('condM'):t('condW');
+      let shown=v; if(k==='time'){COURSE.known.availableMinutes=+v; shown=fmtMin(+v)} else if(k==='transport'){COURSE.known.transport=v} else {COURSE.known.companion=v; shown=t('who')[v]||v}
+      chatSend(t('changeMsg',lab,shown)); break}
+   case 'goPlan': chatToggle(false); STACK=['plan']; CUR='plan'; render(); window.scrollTo(0,0); break;
+   case 'chatClose': chatToggle(false); break;
+   case 'reset': CHAT=[]; FLOW=null; COURSE={known:{transport:null,availableMinutes:null,companion:null}}; CHATOPEN=false; S={lang:null,season:'now',time:'30',who:'any',rainOnly:false,total:'any',scene:'any',plan:[]}; pendingLang=null; save(); STACK=['lang']; CUR='lang'; render(); break;
   }
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){$('#modal').classList.remove('show');return}
+  if(e.key==='Escape'){$('#modal').classList.remove('show'); if(CHATOPEN) chatToggle(false); return}
   if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[role=button][data-act]')){e.preventDefault();e.target.click()}
 });
 document.addEventListener('change',e=>{

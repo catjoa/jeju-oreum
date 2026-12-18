@@ -29,3 +29,5 @@ __pycache__/
 *.pyc
 # Google 양식 ID가 들어 있는 Apps Script
 docs/*.gs
+# AI 추천 로컬 테스트가 만드는 요청·답 파일
+tools/ai_test/
