@@ -1,23 +1,34 @@
-# 제주 오름 소개 · 여행자 설문
+# 제주 길잡이 (오름 메이트)
 
-제주 오름을 소개하는 글과 데이터, 그리고 제주 여행자의 불편 사항을 알아보는 설문 사이트를 담은 저장소입니다.
+제주 오름 25곳을 취향과 계절에 맞게 추천하는 모바일 웹앱과, 그 기획·설문 자료를 담은 저장소입니다.
 
 ## 바로 보기
 
-**[제주 여행자 설문 열기](https://catjoa.github.io/jeju-oreum/)**
-휴대폰에서 한 문항씩 넘기며 응답하는 설문 사이트입니다. (10문항, 약 3분)
+- [제주 길잡이 앱](https://catjoa.github.io/jeju-oreum/) (GitHub Pages에서는 "로그인 없이 쓰기"만 됩니다)
+- [제주 여행자 설문](https://catjoa.github.io/jeju-oreum/survey.html)
 
 ## 구성
 
 | 파일 | 설명 |
 |---|---|
-| [survey.html](survey.html) | 설문 사이트 (한 화면에 한 문항, 진행 바, 제출 후 감사 화면) |
-| [index.html](index.html) | 사이트 첫 주소로 들어오면 설문으로 이동시키는 파일 |
-| [docs/설문지.md](docs/설문지.md) | 설문 문항 원문 (기본 정보 2, 객관식 7, 주관식 1) |
-| [오름소개.txt](오름소개.txt) | 제주 오름 6곳을 설문대할망 말투로 소개한 글 |
-| [oreums.json](oreums.json) | 오름 6곳의 위치·높이·걷는 시간·추천 계절 등을 담은 데이터 |
+| [index.html](index.html) | 앱 본체: 규칙 추천, AI 추천 카드, 오름 도우미(챗봇), 가입·로그인, 내 추천 기록 |
+| [oreums.json](oreums.json) | 오름 25곳 데이터 (확인이 필요한 값은 `needsCheck`로 표시) |
+| [prompts/](prompts) | AI에게 주는 지시문 |
+| [tools/ai_test_server.py](tools/ai_test_server.py) | 로컬 테스트 서버 (가입·로그인, 추천 기록, AI 테스트 연결) |
+| [docs/](docs) | 기획서, 설문, 페르소나, 추천 규칙, AI 연결 구조 등 |
+| [landing.html](landing.html), [survey.html](survey.html) | 소개 페이지, 설문 사이트 |
+
+**개발 내용과 이어서 작업하는 방법은 [docs/개발기록.md](docs/개발기록.md)에 있습니다.**
+
+## 로컬에서 실행
+
+```
+python tools/ai_test_server.py
+```
+
+http://127.0.0.1:8787/index.html 을 엽니다. 가입자와 기록은 `data/users.json`에 저장되고 GitHub에는 올라가지 않습니다.
 
 ## 참고
 
-- 설문 응답은 서버로 전송되지 않고, 응답한 기기의 브라우저에만 저장됩니다.
-- 오름의 높이와 걷는 시간은 자료마다 조금씩 다를 수 있습니다.
+- 오름의 높이와 걷는 시간은 자료마다 조금씩 다를 수 있습니다. 확인이 필요한 값은 앱에서도 말하지 않습니다.
+- 설문 응답 데이터는 AI가 만든 가짜 데이터입니다.
