@@ -89,6 +89,16 @@ h2{font-size:16px;margin:20px 2px 8px;color:var(--teal)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .lang-btn{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;font:inherit;font-size:18px;font-weight:800;cursor:pointer}
 .lang-btn small{display:block;font-size:13px;color:var(--sub);font-weight:400}.lang-btn.on{border-color:var(--teal);background:#e3f1f2}
+.choice{display:block;width:100%;text-align:left;border:2px solid var(--teal);border-radius:16px;padding:14px 16px;margin-bottom:10px;font:inherit;font-size:18px;font-weight:800;cursor:pointer;background:#fff;color:var(--teal)}
+.choice small{display:block;font-size:13px;font-weight:400;color:var(--sub);margin-top:2px}.choice.pri{background:var(--teal);color:#fff}.choice.pri small{color:#d7ecee}
+.atabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.atabs button{border:2px solid var(--line);background:#fff;border-radius:12px;min-height:46px;font:inherit;font-weight:800;font-size:15.5px;cursor:pointer}.atabs button.on{border-color:var(--teal);background:#e3f1f2;color:var(--teal)}
+.afield{margin-bottom:10px}.afield label{display:block;font-weight:800;margin-bottom:4px}.afield input{width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:16px;background:#fff}.afield input:focus{border-color:var(--teal);outline:none}.afield small{color:var(--sub)}
+.logc{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer}.logc .tg,.drow .tg{display:inline-block;background:#e3f1f2;color:var(--teal);border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:800;margin:0 4px 4px 0}
+.drow{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}.drow:last-child{border-bottom:0}.drow>span{min-width:0;flex:1;overflow-wrap:anywhere}.drow b{flex:none;width:84px;color:var(--sub);font-weight:700}
+.aerr{background:#fdecea;color:#9b1c1c;border-radius:10px;padding:8px 10px;margin-bottom:10px;font-weight:700;font-size:14px}
+.acct{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin-bottom:10px;font-size:13.5px}
+.acct .lk{background:none;border:0;color:var(--teal);font:inherit;font-weight:800;cursor:pointer;min-height:36px;padding:0 6px}
+
 .pick{background:linear-gradient(145deg,#0f5c66,#1b7480);color:#fff;border-radius:20px;padding:16px;margin-bottom:12px}
 .pick .tag{font-size:13px;background:rgba(255,255,255,.2);border-radius:999px;padding:2px 10px;display:inline-block}
 .pick h3{margin:8px 0 2px;font-size:24px}.pick .sub{color:#d3ecef}
@@ -1963,10 +1973,15 @@ en:{
 /* ===== 상태 ===== */
 const KEY='jeju-index';
 let S={lang:null,season:'now',time:'30',who:'any',rainOnly:false,total:'any',scene:'any',plan:[]};
-try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+try{localStorage.removeItem(KEY)}catch(e){}   // 예전에 브라우저에 남긴 기록은 지운다. 이제 기록은 로그인한 사람만, 서버에 저장한다.
 // 계절·걷는 시간 조건은 저장하지 않는다: 다시 열면 항상 "지금(현재 계절)"부터 시작
 S.season='now';S.time='30';
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({lang:S.lang,plan:S.plan}))}catch(e){}};
+/* ===== 계정: '로그인 없이 쓰기'는 아무것도 저장하지 않고, '로그인하고 쓰기'는 서버(data/users.json)에 일정·기록을 저장한다 ===== */
+let ACC={mode:null,id:null,server:null,tab:'login',msg:'',idv:'',busy:false};
+let saveT=null;
+const AJAX={'Content-Type':'application/json','X-Requested-With':'jeju'};
+const save=()=>{ if(ACC.mode!=='user') return;   // 로그인 없이 쓰기: 기록을 남기지 않는다
+  clearTimeout(saveT); saveT=setTimeout(()=>{fetch('/auth/records',{method:'POST',credentials:'same-origin',headers:AJAX,body:JSON.stringify({lang:S.lang,plan:S.plan})}).catch(()=>{})},300)};
 let pendingLang=null;
 const $=s=>document.querySelector(s);
 const lang=()=>S.lang||pendingLang||'ko';
@@ -1999,7 +2014,8 @@ function ranked(){
 }
 const addT=(tm,m)=>{const[h,mi]=tm.split(':').map(Number),x=h*60+mi+m;return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
 const seasonLabel=k=>k==='now'?t('seasonNow',curName()):L[lang()].sname[k];
-const condLabel=()=>[seasonLabel(S.season),S.time==='20'?t('t20'):S.time==='30'?t('t30'):t('tAny'),S.who!=='any'?t('who')[S.who]:null,S.rainOnly?t('rainOkChip'):null,S.total!=='any'?t('q3')[S.total][0]:null,S.scene!=='any'?t('q4')[S.scene][0]:null].filter(Boolean).join(' · ');
+const condLabelOf=s=>[seasonLabel(s.season),s.time==='20'?t('t20'):s.time==='30'?t('t30'):t('tAny'),s.who!=='any'?t('who')[s.who]:null,s.rainOnly?t('rainOkChip'):null,s.total!=='any'?t('q3')[s.total][0]:null,s.scene!=='any'?t('q4')[s.scene][0]:null].filter(Boolean).join(' · ');
+const condLabel=()=>condLabelOf(S);
 const sumTxt=o=>isKo()?o.summary:EN[o.id].summary;
 const rainTxt=o=>isKo()?o.rainNote:EN[o.id].rain;
 const tagTxt=x=>isKo()?x:(TAG_EN[x]||x);
@@ -2010,6 +2026,37 @@ const say=(txt,sub)=>`<div class="bubble">${avatar()}<div class="say">${txt}${su
 const walkChips=o=>{const r=rng(o);return `<span class="chip c-route">${r.sTxt}${t('min')} · ${t('summitS')}</span><span class="chip c-route">${r.rTxt}${t('min')} · ${t('roundTrip')}</span>`};
 const seasonChips=o=>o.bestSeasons.map(x=>`<span class="chip c-weather">${seasonTxt(x)}</span>`).join('');
 
+
+/* ===== 시작 선택·가입·로그인 문구 (처음엔 언어를 고르기 전이라 두 언어를 같이 보여 준다) ===== */
+const AT={
+ startTitle:['어떻게 쓰실래요?','How would you like to use it?'],
+ guest:['로그인 없이 쓰기','Use without logging in'], guestSub:['기록이 남지 않아요. 닫으면 모두 사라져요.','Nothing is saved. It all disappears when you close it.'],
+ user:['로그인하고 쓰기','Log in to use'], userSub:['일정과 기록이 서버에 저장돼요.','Your plan and history are saved on the server.'],
+ noServer:['로그인 서버에 연결되어 있지 않아요. 로그인 없이 쓰기를 이용해 주세요.','The login server is not connected. Please use it without logging in.'],
+ tabLogin:['로그인','Log in'], tabSignup:['가입','Sign up'], idL:['아이디','ID'], idHint:['영문 소문자·숫자·밑줄, 4~20자','4–20 characters: a–z, 0–9, _'],
+ pwL:['비밀번호','Password'], pwHint:['8자 이상','At least 8 characters'], pw2L:['비밀번호 확인','Confirm password'],
+ goLogin:['로그인하기','Log in'], goSignup:['가입하고 시작하기','Sign up and start'], backStart:['‹ 처음 화면으로','‹ Back to start'], working:['잠깐만요…','One moment…'],
+ only:['아이디와 비밀번호만 받아요. 이름, 전화번호, 이메일은 받지 않아요.','We only ask for an ID and a password. No name, phone number or email.'],
+ hashNote:['비밀번호는 되돌릴 수 없는 해시로 바꿔서 서버에만 저장해요.','Your password is stored on the server only as an irreversible hash.'],
+ mismatch:['비밀번호가 서로 달라요.','The passwords do not match.'],
+ e_bad_id:['아이디는 영문 소문자, 숫자, 밑줄로 4~20자예요.','The ID must be 4–20 characters: a–z, 0–9 or _.'],
+ e_bad_pw:['비밀번호는 8자 이상 64자 이하예요.','The password must be 8–64 characters.'],
+ e_exists:['이미 있는 아이디예요.','That ID is already taken.'],
+ e_bad_login:['아이디 또는 비밀번호가 맞지 않아요.','The ID or password is not correct.'],
+ e_locked:['여러 번 틀려서 잠시 막았어요. 5분 뒤에 다시 해 주세요.','Too many wrong tries. Please try again in 5 minutes.'],
+ e_too_many_users:['가입할 수 있는 인원이 다 찼어요.','No more sign-ups are possible.'],
+ e_server:['잘 안 됐어요. 잠시 뒤에 다시 해 주세요.','Something went wrong. Please try again.'],
+ guestBar:['로그인 없이 쓰는 중 · 기록이 남지 않아요','Not logged in · nothing is saved'], logout:['로그아웃','Log out'], myHist:['내 추천 기록','My history'],
+ histTitle:['내 추천 기록','My recommendation history'], histEmpty:['아직 기록이 없어요. 추천을 받으면 여기에 남아요.','Nothing yet. Recommendations you get will appear here.'],
+ histNote:['로그인한 동안 받은 추천이 서버에 저장돼요. 내 기록은 나만 볼 수 있어요.','Recommendations you get while logged in are saved on the server. Only you can see them.'],
+ histNeed:['로그인하면 추천 기록을 볼 수 있어요.','Log in to see your history.'], histFail:['기록을 불러오지 못했어요.','Could not load your history.'], loadingL:['불러오는 중…','Loading…'],
+ srcQuiz:['취향 고르기','Preference quiz'], srcAi:['AI 추천','AI picks'], srcHelper:['오름 도우미 코스','Course by the helper'], byRule:['규칙으로 골랐어요','Picked by rules'], byAi:['AI가 골랐어요','Picked by the AI'],
+ dTime:['날짜와 시간','Date and time'], dHow:['고른 방식','How picked'], dCond:['말한 조건','Your conditions'], dTransport:['이동수단','Transport'], dMinutes:['가능한 시간','Time available'], dComp:['동행','Companion'], dTaste:['취향','Preferences'],
+ dPicks:['추천된 오름','Recommended oreums'], dSummary:['요약','Summary'], dNone:['말하지 않았어요','not given'], delBtn:['이 기록 지우기','Delete this record'], delAsk:['정말 지울까요? 지운 기록은 되돌릴 수 없어요.','Delete it? This cannot be undone.'],
+ delYes:['지우기','Delete'], delNo:['취소','Cancel'], deleted:['기록을 지웠어요','Record deleted'], toList:['‹ 목록으로','‹ Back to list']
+};
+const ac=k=>{const v=AT[k]; if(!v) return k; return S.lang?v[S.lang==='en'?1:0]:`${v[0]}<small>${v[1]}</small>`};
+const acPlain=k=>{const v=AT[k]; return v?v[lang()==='en'?1:0]:k};
 
 /* ===== 오늘 날씨·요일·위치 ===== */
 const WX=c=>c===0?['☀️','맑음','Clear']:c<=2?['🌤️','구름 조금','Partly cloudy']:c===3?['☁️','흐림','Overcast']:(c===45||c===48)?['🌫️','안개','Fog']:
@@ -2074,6 +2121,98 @@ V.lang=()=>{
    <button class="btn pri block" style="margin-top:6px" data-act="start" data-v="${cur}">${L[cur].start}</button>
    <div class="sub" style="text-align:center;margin-top:10px">${L[cur].langHint}</div>`;
 };
+V.start=()=>{
+  return `<div class="hero"><svg viewBox="0 0 300 400"><use href="#char"/></svg>
+   <h2>${L.ko.hello}</h2><div class="sub" style="font-weight:700">${L.en.hello}</div></div>
+   <h2 style="text-align:center;margin-top:6px">${AT.startTitle[0]}<br><span class="sub" style="font-weight:400">${AT.startTitle[1]}</span></h2>
+   <button class="choice" data-act="guest">${AT.guest[0]}<small>${AT.guest[1]}</small><small>${AT.guestSub[0]}</small></button>
+   <button class="choice pri" data-act="goauth">${AT.user[0]}<small>${AT.user[1]}</small><small>${AT.userSub[0]}</small></button>
+   ${ACC.server===false?`<div class="aerr">${AT.noServer[0]}<br><span style="font-weight:400">${AT.noServer[1]}</span></div>`:''}`;
+};
+V.auth=()=>{
+  const su=ACC.tab==='signup';
+  return `<div class="atabs"><button class="${su?'':'on'}" data-act="atab" data-v="login">${acPlain('tabLogin')}</button><button class="${su?'on':''}" data-act="atab" data-v="signup">${acPlain('tabSignup')}</button></div>
+   ${ACC.msg?`<div class="aerr" role="alert">${esc(ACC.msg)}</div>`:''}
+   <form id="authform" autocomplete="on" novalidate>
+    <div class="afield"><label for="aid">${acPlain('idL')}</label><input id="aid" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" value="${esc(ACC.idv)}"><small>${acPlain('idHint')}</small></div>
+    <div class="afield"><label for="apw">${acPlain('pwL')}</label><input id="apw" name="password" type="password" autocomplete="${su?'new-password':'current-password'}" maxlength="64">${su?`<small>${acPlain('pwHint')}</small>`:''}</div>
+    ${su?`<div class="afield"><label for="apw2">${acPlain('pw2L')}</label><input id="apw2" type="password" autocomplete="new-password" maxlength="64"></div>`:''}
+    <button class="btn pri block" type="submit" ${ACC.busy?'disabled':''}>${ACC.busy?acPlain('working'):acPlain(su?'goSignup':'goLogin')}</button>
+   </form>
+   <div class="sub" style="margin-top:10px">${acPlain('only')}<br>${acPlain('hashNote')}</div>
+   <div style="text-align:center;margin-top:12px"><button class="link" data-act="toStart">${acPlain('backStart')}</button></div>`;
+};
+/* ===== 내 추천 기록 (서버의 data/users.json 안, 내 칸에 있는 기록만 불러온다) ===== */
+let HL={st:'idle',items:[],detail:null,dst:'idle',did:null,confirm:null};
+const REQH={'X-Requested-With':'jeju'};
+async function loadLogs(){
+  HL.st='loading';
+  try{ const r=await fetch('/auth/logs',{credentials:'same-origin',headers:REQH}); if(!r.ok) throw 0; HL.items=(await r.json()).logs||[]; HL.st='ok' }catch(e){ HL.st='fail' }
+  if(CUR==='hist') render();
+}
+async function loadLog(id){
+  HL.dst='loading'; HL.did=id; HL.detail=null;
+  try{ const r=await fetch('/auth/logs/'+encodeURIComponent(id),{credentials:'same-origin',headers:REQH}); if(!r.ok) throw 0; HL.detail=(await r.json()).log; HL.dst='ok' }catch(e){ HL.dst='fail' }
+  if(CUR==='log/'+id) render();
+}
+async function delLog(id){
+  try{ const r=await fetch('/auth/logs/'+encodeURIComponent(id),{method:'DELETE',credentials:'same-origin',headers:REQH}); if(!r.ok) throw 0;
+    HL.confirm=null; HL.st='idle'; HL.dst='idle'; HL.detail=null; toast('✓ '+acPlain('deleted')); STACK=['home','hist']; CUR='hist'; render(); window.scrollTo(0,0) }
+  catch(e){ toast(acPlain('e_server')) }
+}
+function logRec(source,by,conditions,picks,summary){          // 추천이 나올 때마다 부른다. 로그인 없이 쓰기에서는 아무것도 보내지 않는다.
+  if(ACC.mode!=='user'||!picks.length) return;
+  fetch('/auth/logs',{method:'POST',credentials:'same-origin',headers:AJAX,body:JSON.stringify({source,by,conditions,picks,summary:summary||''})}).catch(()=>{});
+  HL.st='idle';
+}
+const quizCond=()=>({transport:null,availableMinutes:null,companion:S.who==='any'?null:S.who,quiz:{season:curKey(),who:S.who,time:S.time,total:S.total,scene:S.scene,rainOnly:!!S.rainOnly}});
+const logChatPlan=(plan,summary,by)=>logRec('helper',by,{transport:plan.conditions.transport,availableMinutes:plan.conditions.availableMinutes,companion:plan.conditions.companion,quiz:null},plan.items.map(i=>({id:i.id,reason:i.reason})),summary);
+const srcName=l=>acPlain(l.source==='quiz'?'srcQuiz':l.source==='ai'?'srcAi':'srcHelper');
+const condText=c=>{
+  if(c.quiz) return condLabelOf(c.quiz);
+  const parts=[c.transport,c.availableMinutes?fmtMin(c.availableMinutes):null,c.companion?(t('who')[c.companion]||c.companion):null].filter(Boolean);
+  return parts.length?parts.join(' · '):acPlain('dNone');
+};
+V.hist=()=>{
+  if(ACC.mode!=='user') return say(acPlain('histNeed'));
+  if(HL.st==='idle') loadLogs();
+  let body;
+  if(HL.st==='fail') body=`<div class="aerr">${acPlain('histFail')}</div>`;
+  else if(HL.st!=='ok') body=`<div class="aiwait" role="status"><span class="spin" aria-hidden="true"></span><b>${acPlain('loadingL')}</b></div>`;
+  else body=HL.items.length?HL.items.map(l=>`<button class="card logc" data-act="logOpen" data-v="${esc(l.id)}">
+     <div class="sub">${esc(l.at.slice(0,16))}</div>
+     <div><span class="tg">${srcName(l)}</span><span class="tg">${acPlain(l.by==='ai'?'byAi':'byRule')}</span></div>
+     <div style="font-weight:800">${esc(condText(l.conditions))}</div>
+     <div>→ ${l.picks.map(esc).join(', ')}</div></button>`).join(''):`<div class="card">${acPlain('histEmpty')}</div>`;
+  return `${say(acPlain('histTitle'),acPlain('histNote'))}${body}`;
+};
+V.log=id=>{
+  if(ACC.mode!=='user') return say(acPlain('histNeed'));
+  if(HL.did!==id||HL.dst==='idle') loadLog(id);
+  const back=`<div style="margin-bottom:10px"><button class="link" data-act="back">${acPlain('toList')}</button></div>`;
+  if(HL.dst==='fail') return back+`<div class="aerr">${acPlain('histFail')}</div>`;
+  if(HL.dst!=='ok'||!HL.detail) return back+`<div class="aiwait" role="status"><span class="spin" aria-hidden="true"></span><b>${acPlain('loadingL')}</b></div>`;
+  const l=HL.detail, c=l.conditions, row=(k,v)=>`<div class="drow"><b>${acPlain(k)}</b><span>${v}</span></div>`;
+  const none=acPlain('dNone');
+  return back+`<div class="card">
+    ${row('dTime',esc(l.at))}
+    ${row('dHow',`<span class="tg">${srcName(l)}</span><br>${acPlain(l.by==='ai'?'byAi':'byRule')}`)}
+    ${c.quiz?row('dTaste',esc(condLabelOf(c.quiz))):''}
+    ${row('dTransport',c.transport?esc(c.transport):none)}
+    ${row('dMinutes',c.availableMinutes?esc(fmtMin(c.availableMinutes)):none)}
+    ${row('dComp',c.companion?esc(t('who')[c.companion]||c.companion):none)}
+    ${l.summary?row('dSummary',esc(l.summary)):''}</div>
+   <h2>${acPlain('dPicks')}</h2>
+   ${l.picks.map(p=>`<div class="card"><div style="display:flex;gap:10px;align-items:center"><span class="rank">${p.order}</span><b style="font-size:17px">${esc(byId(p.id)?nm(byId(p.id)):p.name)}</b></div>
+     ${p.reason?`<div style="margin-top:6px">${esc(p.reason)}</div>`:''}
+     <button class="link" style="margin-top:6px" data-act="go" data-v="place/${p.id}">${t('seeDetail')} →</button></div>`).join('')}
+   ${HL.confirm===l.id
+     ?`<div class="card stripe" style="border-left-color:#a32222"><b>${acPlain('delAsk')}</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><button class="btn ghost" data-act="logNo">${acPlain('delNo')}</button><button class="btn pri" style="background:#a32222;box-shadow:none" data-act="logDel" data-v="${esc(l.id)}">${acPlain('delYes')}</button></div></div>`
+     :`<button class="btn ghost block" style="color:#a32222;border-color:#a32222" data-act="logAsk" data-v="${esc(l.id)}">🗑 ${acPlain('delBtn')}</button>`}`;
+};
+const acctBar=()=>ACC.mode==='user'
+  ?`<div class="acct"><span>👤 <b>${esc(ACC.id)}</b></span><span><button class="lk" data-act="go" data-v="hist">${acPlain('myHist')}</button><button class="lk" data-act="logout">${acPlain('logout')}</button></span></div>`
+  :`<div class="acct"><span>${acPlain('guestBar')}</span><button class="lk" data-act="toStart">${acPlain('user')}</button></div>`;
 function rainBanner(){
   const hi=W.st==='ok'&&W.data&&W.data.rain>=50;
   if(!hi) return '';
@@ -2091,7 +2230,7 @@ V.home=()=>{
   } else {body=`<div class="empty">${t('noneFound2')}<br><button class="link" data-act="relax">${t('relax')}</button></div>`;charPose('think',6000)}
   const rest=list.slice(1);
   initWeather();
-  return weatherCard()+`<div class="homehero"><svg viewBox="0 0 300 400"><use href="#char"/></svg><div class="hsay">${t('sayHome',curName(),n)}<small>${t('sayAny')}</small></div></div>`+
+  return acctBar()+weatherCard()+`<div class="homehero"><svg viewBox="0 0 300 400"><use href="#char"/></svg><div class="hsay">${t('sayHome',curName(),n)}<small>${t('sayAny')}</small></div></div>`+
    `<div class="cond"><div class="grow"><div class="sub">${t('condTitle')}</div><b>${condLabel()}</b></div><button class="link" data-act="go" data-v="cond">${t('changeCond')}</button></div>
    <div style="height:12px"></div><button class="btn ghost block" style="margin-bottom:12px" data-act="quiz">🧭 ${t('quizBtn')}</button>${rainBanner()}${body}
    ${rest.length?`<h2>${t('others')}</h2>`+rest.slice(0,5).map(x=>listCard(x)).join('')+(rest.length>5?`<div class="sub" style="text-align:center">${t('moreHint',list.length)}</div>`:''):''}
@@ -2171,6 +2310,7 @@ async function askAI(){
     const parsed=parseAiAnswer(await res.json());
     if(aiKey()!==key) return;                       // 그 사이 취향이 바뀌었으면 버림
     AIS={st:'ok',picks:parsed.picks,note:parsed.note,err:null,key};
+    logRec('ai','ai',quizCond(),parsed.picks.map(x=>({id:x.o.id,reason:x.reason})),parsed.note);
   }catch(e){
     if(aiKey()!==key) return;
     AIS={st:'fail',picks:null,note:'',err:/badid|dup|reason|count|format/.test(e.message)?'bad':'fail',key};
@@ -2258,7 +2398,11 @@ document.addEventListener('error',e=>{            // 그림 파일이 없을 때
 },true);
 function startResult(){                       // 고르는 동안 로딩 화면을 잠깐 보여 준다
   RES.loading=true; render(); window.scrollTo(0,0);
-  setTimeout(()=>{RES.loading=false; if(CUR==='result') render()},1100);
+  setTimeout(()=>{RES.loading=false; if(CUR==='result') render();
+    if(!(aiReady()&&AIS.st==='ok')){                          // 화면에 규칙 추천이 보일 때 한 번 기록 (아무 곳도 못 고른 빈 화면이면 기록하지 않음)
+      const l=recommend(), chosen=l[0]&&l[0].max>PTS.season, base=l[0]?l[0].score-(l[0].hit.season?PTS.season:0):1;
+      if(l.length&&!(chosen&&base===0&&!RES.closest)) logRec('quiz','rule',quizCond(),l.map(x=>({id:x.o.id,reason:x.why})),'');
+    }},1100);
 }
 function loadingView(){
   charPose('walk',2500);
@@ -2439,6 +2583,7 @@ function flowAsk(){
 }
 function finishFlow(){
   const res=ruleCourse(FLOW.known); COURSE.known=normCond(FLOW.known); FLOW=null;
+  logChatPlan(res.plan,res.summary,'rule');
   CHAT.push({r:'b',t:res.summary,plan:res.plan,src:'rule'}); renderChat();
   if(CHATOPEN){ const i=$('#chatin'); if(i) i.focus() }
 }
@@ -2498,6 +2643,7 @@ async function chatSend(text){
   }catch(e){ ok=false }
   finally{ clearTimeout(timer) }
   CHATBUSY=false;
+  if(ok&&plan) logChatPlan(plan,ans,'ai');
   if(ok){ CHAT.push({r:'b',t:ans,plan}); renderChat(); if(CHATOPEN){ const i=$('#chatin'); if(i) i.focus() } return }
   chatFallback(text,chatUrl()?'fail':'off');
 }
@@ -2557,24 +2703,59 @@ V.place=id=>{
 };
 V.map=()=>say(t('soon'));
 
+/* ===== 가입·로그인 동작 ===== */
+function enterUser(j){                         // 서버가 알려 준 기록으로 이어서 쓴다
+  const r=j.records||{};
+  ACC.mode='user'; ACC.id=j.user; ACC.msg=''; ACC.idv=''; HL={st:'idle',items:[],detail:null,dst:'idle',did:null,confirm:null};
+  S.lang=r.lang||null; S.plan=Array.isArray(r.plan)?r.plan:[];
+  STACK=[S.lang?'home':'lang']; CUR=STACK[0]; render(); window.scrollTo(0,0);
+}
+async function authSubmit(){
+  if(ACC.busy) return;
+  const su=ACC.tab==='signup', id=$('#aid').value.trim().toLowerCase(), pw=$('#apw').value;
+  ACC.idv=id;
+  if(su&&pw!==$('#apw2').value){ ACC.msg=acPlain('mismatch'); render(); return }
+  ACC.busy=true; ACC.msg=''; render();
+  try{
+    const res=await fetch(su?'/auth/signup':'/auth/login',{method:'POST',credentials:'same-origin',headers:AJAX,body:JSON.stringify({id,password:pw})});
+    const j=await res.json().catch(()=>({}));
+    ACC.busy=false;
+    if(res.ok&&j.user){ enterUser(j); return }
+    ACC.msg=acPlain('e_'+(AT['e_'+j.error]?j.error:'server'));
+  }catch(e){ ACC.busy=false; ACC.msg=acPlain('noServer') }
+  if(CUR==='auth') render();
+}
+async function logout(){
+  clearTimeout(saveT);
+  try{ await fetch('/auth/logout',{method:'POST',credentials:'same-origin',headers:AJAX,body:'{}'}) }catch(e){}
+  ACC={mode:null,id:null,server:ACC.server,tab:'login',msg:'',idv:'',busy:false}; HL={st:'idle',items:[],detail:null,dst:'idle',did:null,confirm:null};
+  S={lang:null,season:'now',time:'30',who:'any',rainOnly:false,total:'any',scene:'any',plan:[]}; pendingLang=null;
+  CHAT=[]; FLOW=null; COURSE={known:{transport:null,availableMinutes:null,companion:null}}; CHATOPEN=false;
+  STACK=['start']; CUR='start'; render(); window.scrollTo(0,0);
+}
+document.addEventListener('submit',e=>{ if(e.target.id==='authform'){ e.preventDefault(); authSubmit() } });
+
 /* ===== 라우팅 ===== */
-let CUR='lang',STACK=['lang'];
-const TITLES={lang:'제주 길잡이',home:'제주 길잡이',chat:{ko:'오름 도우미',en:'Oreum Helper'},quiz:{ko:'취향 고르기',en:'Your preferences'},result:{ko:'추천 3곳',en:'Top 3 picks'},cond:{ko:'조건 바꾸기',en:'Change conditions'},plan:{ko:'오늘 일정이에요',en:"Today's plan"},place:{ko:'장소 카드',en:'Place card'},map:{ko:'지도',en:'Map'}};
+let CUR='start',STACK=['start'];
+const TITLES={start:'제주 길잡이',auth:{ko:'로그인',en:'Log in'},hist:{ko:'내 추천 기록',en:'My history'},log:{ko:'기록 자세히',en:'Record'},lang:'제주 길잡이',home:'제주 길잡이',chat:{ko:'오름 도우미',en:'Oreum Helper'},quiz:{ko:'취향 고르기',en:'Your preferences'},result:{ko:'추천 3곳',en:'Top 3 picks'},cond:{ko:'조건 바꾸기',en:'Change conditions'},plan:{ko:'오늘 일정이에요',en:"Today's plan"},place:{ko:'장소 카드',en:'Place card'},map:{ko:'지도',en:'Map'}};
 function go(h,replace){ if(replace&&STACK.length)STACK[STACK.length-1]=h; else STACK.push(h); CUR=h; render(); window.scrollTo(0,0)}
 function back(){ if(STACK.length<=1){go('home',true);return} STACK.pop(); CUR=STACK[STACK.length-1]; render(); window.scrollTo(0,0)}
 function render(){
-  if(!S.lang&&CUR!=='lang'){CUR='lang';STACK=['lang']}
+  const n0=CUR.split('/')[0];
+  if(!ACC.mode&&n0!=='start'&&n0!=='auth'){CUR='start';STACK=['start']}          // 처음 화면에서 쓰는 방법을 고르기 전에는 앱 화면을 보여 주지 않는다
+  else if(ACC.mode&&!S.lang&&n0!=='lang'){CUR='lang';STACK=['lang']}
   const [n,a]=CUR.split('/');
+  const plain=n==='lang'||n==='start'||n==='auth';
   document.documentElement.lang=lang();
   const tt=TITLES[n];$('#ttl').textContent=typeof tt==='string'?tt:(tt?tt[lang()]:'');
-  $('#back').hidden=(n==='home'||n==='lang'||n==='plan'); $('#back').setAttribute('aria-label',t('back'));
+  $('#back').hidden=(n==='home'||plain||n==='plan'); $('#back').setAttribute('aria-label',t('back'));
   document.querySelectorAll('#langseg button').forEach(b=>b.classList.toggle('on',b.dataset.v===lang()));
-  $('#langseg').style.display=n==='lang'?'none':'';
+  $('#langseg').style.display=plain?'none':'';
   $('#main').innerHTML=(V[n]||V.home)(a);
   renderChat();
   document.querySelectorAll('#main [data-act]').forEach(e=>{if(!['BUTTON','INPUT'].includes(e.tagName)){e.tabIndex=0;e.setAttribute('role','button')}});
   const tabs=[['home','🏠',t('home')],['plan','🗓️',t('plan')]];
-  $('#tabs').style.display=n==='lang'?'none':'flex';
+  $('#tabs').style.display=plain?'none':'flex';
   $('#tabs').innerHTML=tabs.map(([k,i,l])=>`<button class="${k===n||(k==='home'&&(n==='cond'||n==='place'||n==='quiz'||n==='result'))?'on':''}" data-act="tab" data-v="${k}"><span class="i" aria-hidden="true">${i}</span>${l}</button>`).join('');
 }
 function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1900)}
@@ -2583,6 +2764,15 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]'); if(!el)return;
   const a=el.dataset.act,v=el.dataset.v;
   switch(a){
+   case 'guest': ACC.mode='guest'; ACC.id=null; S.plan=[]; STACK=[S.lang?'home':'lang']; CUR=STACK[0]; render(); window.scrollTo(0,0); break;
+   case 'goauth': ACC.msg=''; ACC.tab='login'; STACK=['start','auth']; CUR='auth'; render(); break;
+   case 'toStart': ACC.msg=''; STACK=['start']; CUR='start'; render(); break;
+   case 'logOpen': HL.confirm=null; go('log/'+v); break;
+   case 'logAsk': HL.confirm=v; render(); break;
+   case 'logNo': HL.confirm=null; render(); break;
+   case 'logDel': delLog(v); break;
+   case 'atab': ACC.tab=v; ACC.msg=''; render(); break;
+   case 'logout': logout(); break;
    case 'pickLang': pendingLang=v; render(); break;
    case 'start': S.lang=v; save(); STACK=['home']; CUR='home'; render(); window.scrollTo(0,0); break;
    case 'lang': S.lang=v; save(); render(); toast(t('switched')); break;
@@ -2670,8 +2860,10 @@ setInterval(()=>{
   setPose(POSES[poseI].k);
 },3200);
 setPose('wave');
-if(S.lang){CUR='home';STACK=['home']}
+CUR='start';STACK=['start'];
 render();
+// 이미 로그인한 상태(서버가 기억하는 로그인표)면 바로 이어서 쓰고, 서버가 없으면(GitHub Pages 등) 로그인 없이 쓰기만 된다
+fetch('/auth/me',{credentials:'same-origin'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{ACC.server=true; if(j&&j.user) enterUser(j); else if(CUR==='start') render()}).catch(()=>{ACC.server=false; if(CUR==='start') render()});
 </script>
 </body>
 </html>

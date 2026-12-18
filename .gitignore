@@ -31,3 +31,7 @@ __pycache__/
 docs/*.gs
 # AI 추천 로컬 테스트가 만드는 요청·답 파일
 tools/ai_test/
+
+# 가입자·기록 (비밀번호 해시가 들어 있어 GitHub에 올리지 않는다)
+data/
+users.json
